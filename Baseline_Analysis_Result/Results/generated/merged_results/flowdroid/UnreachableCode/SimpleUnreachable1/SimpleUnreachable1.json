@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "7624bddfcb529b0a46d355a5027965fe737a3b0e7ed644249f08520adc0855d9",
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <droidbench.sit.fraunhofer.de.simpleunreachable1.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r4 = virtualinvoke r3.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <droidbench.sit.fraunhofer.de.simpleunreachable1.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> staticinvoke <android.util.Log: int d(java.lang.String,java.lang.String)>(\"DroidBench\", $r4)"
+    }
+  ]
+}

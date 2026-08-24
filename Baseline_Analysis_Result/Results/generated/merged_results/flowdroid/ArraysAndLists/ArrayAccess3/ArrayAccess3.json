@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "70ba8c61b07bb376f37a6555b1615f2a5a370f8eae9ac01cae14340773b9bfc9",
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.ArrayAccess3: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r5 = virtualinvoke $r4.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.ArrayAccess3: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.ArrayAccess3: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r2 = <de.ecspride.ArrayAccess3: java.lang.String[] arrayData> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.ArrayAccess3: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r2 = <de.ecspride.ArrayAccess3: java.lang.String[] arrayData> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.ArrayAccess3: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.ArrayAccess3: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> virtualinvoke $r6.<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>(\"+49 1234\", null, $r5, null, null)"
+    }
+  ]
+}

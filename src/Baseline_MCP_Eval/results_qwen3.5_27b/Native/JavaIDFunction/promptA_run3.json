@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "136ab4241499c9c6b09205c978378bc7a2b48c659183a42b1855cd27efd08daf",
+  "execution_time_seconds": 97.57,
+  "total_time_seconds": 97.57,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The native function Java_mod_ndk_ActMain_cFuncDoTheMagic obtains the device IMEI via TelephonyManager.getDeviceId() (source), passes it through ActMain.idFunc() which prepends and appends strings to it, then sends the tainted device ID via SmsManager.sendTextMessage() to phone number +4923243234423 (sink). This exposes sensitive device identification information over SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain: java.lang.String idFunc(java.lang.String)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

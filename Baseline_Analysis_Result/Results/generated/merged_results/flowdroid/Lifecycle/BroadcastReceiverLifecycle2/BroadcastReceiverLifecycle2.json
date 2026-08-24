@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "96d8cca5f17a10d1b432a5ab1e290e6303ed31d23b965b790268a0b8c1e98ea1",
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<de.ecspride.MainActivity: android.content.Intent registerReceiver(android.content.BroadcastReceiver,android.content.IntentFilter)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r7 = virtualinvoke $r6.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> specialinvoke $r8.<de.ecspride.MainActivity$MyReceiver: void <init>(de.ecspride.MainActivity,java.lang.String)>(r0, $r7) -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity$MyReceiver: void <init>(de.ecspride.MainActivity,java.lang.String)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> r0.<de.ecspride.MainActivity$MyReceiver: java.lang.String deviceId> = $r2 -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity$MyReceiver: void <init>(de.ecspride.MainActivity,java.lang.String)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> virtualinvoke r0.<de.ecspride.MainActivity: android.content.Intent registerReceiver(android.content.BroadcastReceiver,android.content.IntentFilter)>($r8, r2)"
+    }
+  ]
+}

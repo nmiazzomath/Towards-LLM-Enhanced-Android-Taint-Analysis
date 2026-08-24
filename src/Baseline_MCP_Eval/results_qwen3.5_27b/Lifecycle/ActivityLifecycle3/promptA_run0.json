@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4b19b169012196405e8d743ec312e421572df20e5a53d4dc299259b73833ff68",
+  "execution_time_seconds": 58.31,
+  "total_time_seconds": 58.31,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The getSubscriberId() method returns the device's IMSI (International Mobile Subscriber Identity), which is highly sensitive personal data. This tainted data is assigned to the instance field 's' in MainActivity's onSaveInstanceState() method. Later, onRestoreInstanceState() reads the tainted value from field 's' and passes it as the message body parameter to sendTextMessage(), which transmits the sensitive IMSI via SMS to the hardcoded number '+49 1234'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()> → <de.ecspride.MainActivity: void onSaveInstanceState(android.os.Bundle)> → <de.ecspride.MainActivity: java.lang.String s> → <de.ecspride.MainActivity: void onRestoreInstanceState(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

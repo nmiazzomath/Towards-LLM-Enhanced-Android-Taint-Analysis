@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e2773fe56fbdc52b44dd65ae751fbf0a6d0c58ac25a0881b518924ce1a54afe0",
+  "execution_time_seconds": 55.91,
+  "total_time_seconds": 55.91,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "The application retrieves the device's unique identifier (IMEI) using TelephonyManager.getDeviceId(), concatenates it into a string, and then transmits this sensitive data to an external component via an Intent using startActivity().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.deviceid_service.Service_deviceid: void onStart(android.content.Intent,int)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

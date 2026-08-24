@@ -1,0 +1,38 @@
+{
+  "apk_sha256": "7aa379cf1a2a759d621fbe0a126ac2e5111050a5f6ee00d1e837b8bbee1a9ace",
+  "execution_time_seconds": 157.46,
+  "total_time_seconds": 379.04,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application retrieves the device IMEI using TelephonyManager.getDeviceId(), hashes it (MD5/SHA1), and then transmits it to a remote server via an HTTPS POST request in a background thread.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.fyvhxny.iviuhpy100486.Validation$InfoData.a() → com.fyvhxny.iviuhpy100486.Validation$InfoData.setImeiInMd5() → com.fyvhxny.iviuhpy100486.h.a() → com.fyvhxny.iviuhpy100486.s.run() → <javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>"
+    },
+    {
+      "source": "<android.accounts.AccountManager: android.accounts.Account[] getAccounts()>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application collects user account names (e.g., email addresses) using AccountManager.getAccounts(), hashes them, and sends them to a remote server via HTTPS.",
+      "full_path": "<android.accounts.AccountManager: android.accounts.Account[] getAccounts()> → com.fyvhxny.iviuhpy100486.l.b() → com.fyvhxny.iviuhpy100486.l.a() → com.fyvhxny.iviuhpy100486.s.run() → <javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>"
+    },
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application obtains the device's location via LocationManager.getLastKnownLocation() or requestLocationUpdates(), stores it in a local database, and subsequently transmits it to a remote server via HTTPS.",
+      "full_path": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> → com.fyvhxny.iviuhpy100486.q.<init>() → com.fyvhxny.iviuhpy100486.LService$2.a() → com.fyvhxny.iviuhpy100486.LService$3.a() → com.fyvhxny.iviuhpy100486.s.run() → <javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application queries the device's browser bookmarks and history using the 'content://browser/bookmarks' URI and sends the retrieved URLs and titles to a remote server via HTTPS.",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → com.fyvhxny.iviuhpy100486.l$2.a() → com.fyvhxny.iviuhpy100486.s.run() → <javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>"
+    },
+    {
+      "source": "<android.content.pm.PackageManager: java.util.List getInstalledApplications(int)>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application retrieves a list of all installed packages on the device via PackageManager.getInstalledApplications() and transmits the list to a remote server via HTTPS.",
+      "full_path": "<android.content.pm.PackageManager: java.util.List getInstalledApplications(int)> → com.fyvhxny.iviuhpy100486.l$1$1.run() → com.fyvhxny.iviuhpy100486.s.run() → <javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>"
+    }
+  ]
+}

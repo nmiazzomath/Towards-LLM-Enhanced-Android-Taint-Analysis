@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "067affa25b5ec081d091a96a0fb642cc013973099c079f14a1a5caa625b3500a",
+  "execution_time_seconds": 94.08,
+  "total_time_seconds": 94.08,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "In MethodOverride1.attachBaseContext(), the TelephonyManager.getDeviceId() source method retrieves the device identifier (IMEI). This sensitive data is stored in the 'uid' variable and then directly passed as the second argument to Log.d() sink method, which logs the tainted device ID to Logcat where it can be observed by other processes or captured in system logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MethodOverride1.attachBaseContext() → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

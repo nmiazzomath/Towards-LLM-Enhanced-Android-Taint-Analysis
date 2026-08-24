@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "531fdd1fe8e1e97c2a308596615c7abd2c9c2a4816538218afcedafef2ea26b4",
+  "execution_time_seconds": 50.81,
+  "total_time_seconds": 50.81,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The latitude is retrieved from a Location object in the onLocationChanged callback of MyLocationListener and passed to LocationLeak3.setData, where it is stored in a private field. This sensitive data is subsequently leaked to the system log when the activity's onResume method is triggered.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MyLocationListener: void onLocationChanged(android.location.Location)> → <de.ecspride.LocationLeak3: void setData(java.lang.String)> → <de.ecspride.LocationLeak3: void onResume()> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The longitude is retrieved from a Location object in the onLocationChanged callback of MyLocationListener and passed to LocationLeak3.setData, where it is stored in a private field. This sensitive data is subsequently leaked to the system log when the activity's onResume method is triggered.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.MyLocationListener: void onLocationChanged(android.location.Location)> → <de.ecspride.LocationLeak3: void setData(java.lang.String)> → <de.ecspride.LocationLeak3: void onResume()> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

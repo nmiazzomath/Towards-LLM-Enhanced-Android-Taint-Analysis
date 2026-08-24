@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4199c6de779852083f8f06e5967c6cb73ba899fc10ef64fc396d7a6213d8357d",
+  "execution_time_seconds": 71.04,
+  "total_time_seconds": 71.04,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "The application retrieves the device's unique identifier (IMEI) via TelephonyManager.getDeviceId(), stores it in a SQLite database through a custom ContentProvider (contentProvider), then subsequently queries the database to retrieve this value and leaks it to external applications by broadcasting an implicit Intent with the action 'com.example.collector' via startActivity().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.deviceid_contentprovider1.MainActivity: void sendPort() → com.example.deviceid_contentprovider1.contentProvider: android.net.Uri insert(android.net.Uri,android.content.ContentValues) → com.example.deviceid_contentprovider1.contentProvider: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String) → com.example.deviceid_contentprovider1.MainActivity: void showAll() → com.example.deviceid_contentprovider1.MainActivity: void sendDeviceId() → <android.app.Activity: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

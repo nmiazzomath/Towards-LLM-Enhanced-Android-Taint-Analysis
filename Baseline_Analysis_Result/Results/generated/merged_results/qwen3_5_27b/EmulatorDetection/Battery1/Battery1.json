@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "123909db017111a6771b85144087038bdae9d6712e2e1d4f5086b62392a63af4",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string, android.app.pendingintent, java.lang.string, android.app.pendingintent, android.app.pendingintent)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <com.example.newedtester.mainactivity$1: void onreceive(android.content.context, android.content.intent)> → <android.telephony.smsmanager: void sendtextmessage(java.lang.string, android.app.pendingintent, java.lang.string, android.app.pendingintent, android.app.pendingintent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.857
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

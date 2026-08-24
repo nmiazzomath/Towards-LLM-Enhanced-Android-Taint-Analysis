@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "f68181252c7e07ca08bc91b5e2efaf8e88f869a002e3f9240818585170938205",
+  "execution_time_seconds": 116.29,
+  "total_time_seconds": 116.29,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "Tainted data (IMEI) is retrieved via TelephonyManager.getDeviceId() in MainActivity.onCreate. It is then assigned to the 'imei' field of a ConcreteClass instance and passed as an argument to the ConcreteClass.foo(String) method using Java reflection. Inside foo(String), the tainted data is leaked to the system log via Log.d().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <edu.wayne.cs.ConcreteClass: void foo(java.lang.String)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

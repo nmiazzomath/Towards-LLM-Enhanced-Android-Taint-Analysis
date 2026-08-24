@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "70e565d4f99c7b2ede705480ec394c562114b0a6905a294adff49a1bbd9e8f4b",
+  "execution_time_seconds": 116.55,
+  "total_time_seconds": 116.55,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The sensitive device IMEI is obtained using getDeviceId() and stored in SharedPreferences within InFlowActivity.writePreferences(). The stored value is subsequently retrieved from SharedPreferences and leaked via Log.i() in InFlowActivity.onCreate(). The leak occurs upon activity restart or multiple executions due to the persistence of the data in SharedPreferences.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → edu.mit.icc_event_ordering.InFlowActivity.writePreferences() → edu.mit.icc_event_ordering.InFlowActivity.onCreate() → android.util.Log.i(java.lang.String,java.lang.String)"
+    }
+  ]
+}

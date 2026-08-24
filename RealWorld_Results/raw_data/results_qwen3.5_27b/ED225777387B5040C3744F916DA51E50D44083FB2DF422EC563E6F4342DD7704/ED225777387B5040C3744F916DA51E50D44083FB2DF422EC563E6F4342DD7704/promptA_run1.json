@@ -1,0 +1,38 @@
+{
+  "apk_sha256": "ed225777387b5040c3744f916da51e50d44083fb2df422ec563e6f4342dd7704",
+  "execution_time_seconds": 296.85,
+  "total_time_seconds": 296.85,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.android.AndroidManagerImpl: java.lang.String getImei()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The getImei() method retrieves the device's IMEI from TelephonyManager.getDeviceId()/getImei(). This sensitive identifier is then passed to SendArbbackTask.doInBackground() where it replaces the {imei} placeholder in the arbback URL, and the complete URL with embedded IMEI is sent via HTTP GET request through RequestManagerImpl.sendRequest() to an external server.",
+      "full_path": "AndroidManagerImpl.getImei() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest()"
+    },
+    {
+      "source": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.google.GoogleManagerImpl: java.lang.String getAdvId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The getAdvId() method retrieves the Google Advertising ID (GAID) from AdvertisingIdClient via reflection. This advertising identifier is then passed to SendArbbackTask.doInBackground() where it replaces the {gaid} placeholder in the arbback URL, and the complete URL with embedded GAID is sent via HTTP GET request through RequestManagerImpl.sendRequest() to an external server.",
+      "full_path": "GoogleManagerImpl.getAdvId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest()"
+    },
+    {
+      "source": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.android.AndroidManagerImpl: java.lang.String getDeviceId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The getDeviceId() method retrieves a UUID-based device identifier stored in SharedPreferences (generated via UUID.randomUUID() on first run). This device identifier is then passed to SendArbbackTask.doInBackground() where it replaces the {device_id} placeholder in the arbback URL, and the complete URL with embedded device_id is sent via HTTP GET request through RequestManagerImpl.sendRequest() to an external server.",
+      "full_path": "AndroidManagerImpl.getDeviceId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest()"
+    },
+    {
+      "source": "<com.yandex.metrica.impl.ob.sr: java.lang.String b()>",
+      "sink": "<com.yandex.metrica.impl.ob.bg: void a(com.yandex.metrica.impl.ob.be)>",
+      "reasoning": "The sr.b() method retrieves the device's IMEI from TelephonyManager.getDeviceId() and is called by sr.d() which collects device identifiers. The collected data flows through Yandex Metrica's reporting pipeline and is ultimately sent via HttpURLConnection through bg.a() method to Yandex Metrica's external analytics servers.",
+      "full_path": "sr.b() → sr.d() → bg.a()"
+    },
+    {
+      "source": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.common.ClientMetadata: java.lang.String getDeviceIdFromContext(android.content.Context)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.network.TrackingRequest: void makeTrackingHttpRequest(java.lang.Iterable<java.lang.String>, android.content.Context)>",
+      "reasoning": "The getDeviceIdFromContext() method retrieves the Android ID from Settings.Secure and hashes it with SHA1 to create a device identifier stored in mUdid. This identifier is exposed via getDeviceId() and included in BaseEvent objects that are serialized by EventSerializer and sent via TrackingRequest.makeTrackingHttpRequest() to Mopub's external tracking servers.",
+      "full_path": "ClientMetadata.getDeviceIdFromContext() → ClientMetadata.getDeviceId() → EventSerializer.serializeAsJson() → TrackingRequest.makeTrackingHttpRequest()"
+    }
+  ]
+}

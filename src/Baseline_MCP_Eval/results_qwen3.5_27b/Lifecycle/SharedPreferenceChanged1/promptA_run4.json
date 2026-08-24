@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "00030955c0d359b3503fc348a7d76d242ba3ffa52ba151578bf9bff9b5b0647c",
+  "execution_time_seconds": 43.30,
+  "total_time_seconds": 43.30,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI (sensitive device identifier) is obtained from TelephonyManager.getDeviceId() in onCreate(), stored in SharedPreferences via editor.putString(). When SharedPreferences triggers onSharedPreferenceChanged(), the stored IMEI is retrieved and passed directly to Log.i() which logs it to Logcat, exposing sensitive device information.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.event_context_shared_pref_listener.MainActivity.onCreate() → edu.mit.event_context_shared_pref_listener.MainActivity.onSharedPreferenceChanged() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

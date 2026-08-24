@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9734fcf60b85e75b1a883cae7a405209243d9fb5387cfb33fa3fd4bcff7ea7b9",
+  "execution_time_seconds": 39.38,
+  "total_time_seconds": 39.38,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The device ID (IMEI/MEID) is retrieved from TelephonyManager.getDeviceId() which is a sensitive source, stored in local variable 'id', and then passed directly to Log.d() without any sanitization, leaking the device identifier to the Android logcat.",
+      "full_path": "TelephonyManager.getDeviceId() → (variable: id) → Log.d()"
+    }
+  ]
+}

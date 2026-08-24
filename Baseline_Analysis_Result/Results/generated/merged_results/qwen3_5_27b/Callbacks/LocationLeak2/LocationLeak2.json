@@ -1,0 +1,61 @@
+{
+  "apk_sha256": "1541b300e05b3883a695d0c3a1b4db7ec1854c8c0714a748cd30624214f442d7",
+  "results": [
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<android.util.log: int d(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.location: double getlatitude()> → <de.ecspride.locationleak2: void onlocationchanged(android.location.location)> → latitude field → <de.ecspride.locationleak2: void onresume()> → <android.util.log: int d(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.919
+    },
+    {
+      "source": "<android.location.location: double getlongitude()>",
+      "sink": "<android.util.log: int d(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.location: double getlongitude()> → <de.ecspride.locationleak2: void onlocationchanged(android.location.location)> → longtitude field → <de.ecspride.locationleak2: void onresume()> → <android.util.log: int d(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.918
+    },
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<android.widget.toast: android.widget.toast maketext(android.content.context, java.lang.charsequence, int)>",
+      "reason": "<android.location.location: double getlatitude()> → <de.ecspride.locationleak2: void onlocationchanged(android.location.location)> → latitude field → <de.ecspride.locationleak2: void onresume()> → <android.widget.toast: android.widget.toast maketext(android.content.context, java.lang.charsequence, int)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "avg_similarity": 0.876
+    },
+    {
+      "source": "<android.location.location: double getlongitude()>",
+      "sink": "<android.widget.toast: android.widget.toast maketext(android.content.context, java.lang.charsequence, int)>",
+      "reason": "<android.location.location: double getlongitude()> → <de.ecspride.locationleak2: void onlocationchanged(android.location.location)> → longtitude field → <de.ecspride.locationleak2: void onresume()> → <android.widget.toast: android.widget.toast maketext(android.content.context, java.lang.charsequence, int)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "avg_similarity": 0.875
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 4
+  }
+}

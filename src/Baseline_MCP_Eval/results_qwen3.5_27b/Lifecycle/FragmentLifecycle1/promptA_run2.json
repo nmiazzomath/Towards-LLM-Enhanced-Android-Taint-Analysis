@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "0f9454aef9b314307713663ce361089e62ec888fd4cf0ed4f8d261146602310c",
+  "execution_time_seconds": 57.60,
+  "total_time_seconds": 57.60,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingResult,android.app.PendingResult)>",
+      "reasoning": "The device IMEI (sensitive device identifier) is retrieved via TelephonyManager.getDeviceId() in MainActivity.onCreate() and stored in the static field MainActivity.imei. In ExampleFragment.onAttach(), this tainted value is copied to ExampleFragment.imei. Finally, in ExampleFragment.onActivityCreated(), the tainted IMEI is transmitted externally via SmsManager.sendTextMessage() to the phone number +49, constituting a data leakage vulnerability where sensitive device identifying information is exfiltrated via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.onCreate() → de.ecspride.ExampleFragment.onAttach() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingResult,android.app.PendingResult)>"
+    }
+  ]
+}

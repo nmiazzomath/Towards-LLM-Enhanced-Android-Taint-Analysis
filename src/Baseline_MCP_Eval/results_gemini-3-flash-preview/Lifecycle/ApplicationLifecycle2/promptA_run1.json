@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "3d3c523d39cbb8c429a85e1d9335f56063b0d7d1b9d6bd6c56dee192470e30ab",
+  "execution_time_seconds": 106.91,
+  "total_time_seconds": 106.91,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application captures the device's IMEI using TelephonyManager.getDeviceId() during the Application.onCreate() lifecycle event and stores it in a private field. This tainted data is later retrieved and sent to an external phone number via SMS when the Application.onLowMemory() callback is triggered, constituting a data leakage path.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.ApplicationLifecyle2: void onCreate()> → <de.ecspride.ApplicationLifecyle2: void onLowMemory()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "931869a4027306e41b627324ede694f77a882e14075525cd703769b1ae8f1b02",
+  "execution_time_seconds": 49.66,
+  "total_time_seconds": 49.66,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI is obtained from TelephonyManager.getDeviceId() in onCreate() and stored in the instance field 'imei'. In clickButton(), when counter is odd, the tainted IMEI is passed to DataLeak constructor, which stores it in NoDataLeak's 'data' field via super(data). When logData() is called, DataLeak.logData() retrieves the tainted data via super.getData() and passes it to Log.i(), exposing sensitive device identifier to external logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.VirtualDispatch1.onCreate() → de.ecspride.VirtualDispatch1.clickButton() → de.ecspride.DataLeak.<init>(String) → de.ecspride.NoDataLeak.<init>(String) → de.ecspride.NoDataLeak.getData() → de.ecspride.DataLeak.logData() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

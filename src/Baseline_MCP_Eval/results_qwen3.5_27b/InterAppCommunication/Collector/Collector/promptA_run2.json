@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8b12debd1f8e37823f0720ed91547f7532eaeca207840cb1568c2ee3e96d3823",
+  "execution_time_seconds": 108.84,
+  "total_time_seconds": 108.84,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.app.Activity:Intent getIntent()>",
+      "sink": "<java.io.FileOutputStream:FileOutputStream(java.io.File)>",
+      "reasoning": "The Activity.getIntent() method retrieves an Intent object that may contain sensitive data shared from external applications. This Intent is used to extract text data via getStringExtra(), which then flows to FileOutputStream constructor that writes the tainted data directly to external storage at /sdcard/LeakFile.txt without any sanitization or access controls.",
+      "full_path": "<android.app.Activity:Intent getIntent()> -> <android.content.Intent:String getExtraString(java.lang.String)> -> <java.io.FileOutputStream:FileOutputStream(java.io.File)> -> <java.io.OutputStreamWriter:void append(java.lang.CharSequence)>"
+    }
+  ]
+}

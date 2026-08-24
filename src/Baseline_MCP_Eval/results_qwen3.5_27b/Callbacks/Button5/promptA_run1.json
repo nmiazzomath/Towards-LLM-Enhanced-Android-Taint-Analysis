@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "0c5b890f74a2c7c7c8c8eee966cd56355d808d37f6b40850c57624fac350e0e3",
+  "execution_time_seconds": 95.65,
+  "total_time_seconds": 95.65,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.widget.TextView: void setHint(java.lang.CharSequence)>",
+      "reasoning": "In Button1.onCreate(), the device IMEI is obtained via TelephonyManager.getDeviceId() and stored in the static field 'imei'. In Button1.sendMessage(), this tainted 'imei' field is passed directly to Button.setHint(), exposing sensitive device identifier in the UI.",
+      "full_path": "TelephonyManager.getDeviceId() → Button1.onCreate() → Button1.imei (static field) → Button1.sendMessage() → Button.setHint()"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "f0ad141f3765c18f4204c518094dd67707f67aacad02aa3440543cd20099019a",
+  "execution_time_seconds": 121.25,
+  "total_time_seconds": 121.25,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is retrieved in MainActivity via TelephonyManager.getDeviceId() and stored in the custom MyApplication class's imei field. AnotherActivity subsequently accesses this stored value from the Application object and logs it using Log.i(), creating a leakage path through shared global state.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.application_modeling.MainActivity: void onCreate(android.os.Bundle)> → <edu.mit.application_modeling.AnotherActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

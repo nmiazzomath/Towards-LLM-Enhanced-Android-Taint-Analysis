@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8b8f0d004c33c6e8d554a5c3f99c2b351c6e92503037f12b67201de74adfb540",
+  "execution_time_seconds": 129.58,
+  "total_time_seconds": 129.58,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String,String,String,android.os.PendingIntent,android.os.PendingIntent)>",
+      "reasoning": "Device ID (IMEI) from TelephonyManager.getDeviceId() is tainted and flows to local object field a.b. The tainted object a is then aliased to this.b, and sendTextMessage transmits this.b.b as the SMS message parameter. This demonstrates an alias-based taint propagation from a privacy-sensitive source to an external communication sink.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <de.ecspride.MainActivity: void aliasFlowTest()> → <android.telephony.SmsManager: void sendTextMessage(String,String,String,android.os.PendingIntent,android.os.PendingIntent)>"
+    }
+  ]
+}

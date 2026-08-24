@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "37e00b6fa38b8095a94814662ce401ba04e9d7894cb09c0be0de2c26d51bd05c",
+  "execution_time_seconds": 35.15,
+  "total_time_seconds": 35.15,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The application retrieves the device's IMEI via TelephonyManager.getDeviceId(), which is sensitive personally identifiable information. This tainted IMEI string is passed to the constructor of class S and stored in the 'message' field. The object is then serialized to bytes and deserialized back, with the IMEI preserved through this process. Finally, S.toString() returns the tainted message field, which is passed as the log message to Log.i(), exposing the IMEI in the Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.serialization.S.<init>(java.lang.String) → edu.mit.serialization.S.toString() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

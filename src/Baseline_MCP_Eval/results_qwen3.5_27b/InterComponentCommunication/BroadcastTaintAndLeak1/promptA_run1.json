@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "d9a90263843b4ad82b36b9e44211301250484d61a6bc8d3673759207d703b8b3",
+  "execution_time_seconds": 46.56,
+  "total_time_seconds": 46.56,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "The device IMEI (IMEI number) is obtained from TelephonyManager.getDeviceId() in onDestroy(), stored as a string extra in a broadcast Intent, transmitted via sendBroadcast(), received by an anonymous BroadcastReceiver, extracted via getExtraString(\"imei\"), and finally logged to Log.i() which exposes the sensitive device identifier to the Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → edu.mit.icc_broadcast_programmatic_intentfilter.BroadcastTest.onDestroy() → <android.content.Intent: void putExtra(String, String)> → <android.content.Context: void sendBroadcast(Intent)> → <android.content.BroadcastReceiver: void onReceive(Context, Intent)> → <android.content.Intent: String getExtraString(String)> → <android.util.Log: int i(String, String)>"
+    }
+  ]
+}

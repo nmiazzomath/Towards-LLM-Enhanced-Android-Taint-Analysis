@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "29d345df0bdb04cb038b4f0585dbc59b0a6586c57ee01d7cee9536502525f07e",
+  "execution_time_seconds": 57.80,
+  "total_time_seconds": 57.80,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int v(java.lang.String,java.lang.String)>",
+      "reasoning": "The application captures sensitive user input from an EditText field specifically designated for passwords (android:inputType=\"textPassword\") and leaks this data to the system log via Log.v().",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.PrivateDataLeak2: void onCreate(android.os.Bundle)> → <android.util.Log: int v(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

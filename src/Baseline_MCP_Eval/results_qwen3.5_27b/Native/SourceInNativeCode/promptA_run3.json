@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "f41fbaf2d4a93042bdd7b030de65625f5b0643ecd34047d2f556ed9733c141dd",
+  "execution_time_seconds": 143.44,
+  "total_time_seconds": 143.44,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The native cFuncGetIMEI retrieves the device IMEI (sensitive identifier), which is concatenated into strOut in the anonymous click listener and passed to SmsManager.sendTextMessage(), exfiltrating the IMEI via SMS to an external number (+49 1234).",
+      "full_path": "<mod.ndk.ActMain: String cFuncGetIMEI(Context)> → mod.ndk.ActMain$1.onClick(View) → <android.telephony.SmsManager: void sendTextMessage(String, String, String, PendingIntent, PendingIntent)>"
+    },
+    {
+      "source": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)>",
+      "sink": "<log: void log(char*)>",
+      "reasoning": "The JNI function Java_mod_ndk_ActMain_cFuncGetIMEI retrieves the IMEI through JNI calls to TelephonyManager.getDeviceId(), formats it with sprintf, and calls an internal log() function that invokes __android_log_print, exposing the device identifier to Android system logs.",
+      "full_path": "<mod.ndk.ActMain: String cFuncGetIMEI(Context)> → Java_mod_ndk_ActMain_cFuncGetIMEI → log(char*) → __android_log_print(int, const char*, const char*, ...)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "009ab3254991d1acc08684e3d5dbec24cb88836e1a2bb7049082c885869c4477",
+  "execution_time_seconds": 145.41,
+  "total_time_seconds": 145.41,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<edu.wayne.cs.ParentClass: java.lang.String source(android.content.Context)>",
+      "sink": "<edu.wayne.cs.ParentClass: void sink(java.lang.String)>",
+      "reasoning": "The application dynamically loads 'edu.wayne.cs.ChildClass' from 'assets/dynamic.jar'. In MainActivity.onCreate, it calls pc.source(this) on the loaded instance to retrieve sensitive data (implied to be the device ID by the READ_PHONE_STATE permission) and passes it directly to pc.sink(String), which logs the data to the system log via Log.d as implemented in the ParentClass.",
+      "full_path": "<edu.wayne.cs.ParentClass: java.lang.String source(android.content.Context)> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <edu.wayne.cs.ParentClass: void sink(java.lang.String)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

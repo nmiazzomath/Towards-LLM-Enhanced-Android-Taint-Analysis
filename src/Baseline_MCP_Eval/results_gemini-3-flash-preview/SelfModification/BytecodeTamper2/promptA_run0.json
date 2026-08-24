@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9663ce6eb9d28705ada30f9526791e54268b56860a5b186a84330d1225d6219e",
+  "execution_time_seconds": 117.96,
+  "total_time_seconds": 117.96,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application uses a native method jniTest() to perform runtime self-modification of its DEX bytecode in memory. It patches the invoke-virtual instruction in MainActivity.onCreate() that originally called getOtherThings(), changing its method index to point to getSource() instead. getSource() retrieves the device ID via TelephonyManager.getDeviceId(), which is then returned to onCreate() and leaked through a call to Log.d().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.MainActivity: java.lang.String getSource()> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

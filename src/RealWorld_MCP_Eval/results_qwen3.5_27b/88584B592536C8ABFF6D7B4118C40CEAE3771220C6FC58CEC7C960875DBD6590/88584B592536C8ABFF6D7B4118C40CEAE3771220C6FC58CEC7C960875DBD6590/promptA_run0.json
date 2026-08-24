@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "88584b592536c8abff6d7b4118c40ceae3771220c6fc58cec7c960875dbd6590",
+  "execution_time_seconds": 303.49,
+  "total_time_seconds": 611.63,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "IMEI retrieved from TelephonyManager.getDeviceId() is used in AndroidManagerImpl.getImei(), then passed to SendArbbackTask.doInBackground() where it replaces {imei} placeholder in a URL. This URL with IMEI is transmitted via RequestManagerImpl.sendRequest() which uses OkHttp that internally calls HttpURLConnection.connect().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl: java.lang.String getImei()> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Google Advertising ID retrieved via reflection in GoogleManagerImpl.getAdvId() is passed to SendArbbackTask.doInBackground() where it replaces {gaid} placeholder in a URL. The URL containing the Gaid is sent via RequestManagerImpl.sendRequest() over HTTP.",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)> → <ru.FoodSoul.SpbMakisu.sdk.manager.google.GoogleManagerImpl: java.lang.String getAdvId()> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Android ID retrieved via Settings.Secure.getString(contentResolver, 'android_id') in TestIdManagerImpl.getTestId() is passed to SendArbbackTask.doInBackground() where it replaces {test_id0} or {test_id1} placeholder in a URL. The URL containing the Android ID is transmitted via RequestManagerImpl.sendRequest().",
+      "full_path": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)> → <ru.FoodSoul.SpbMakisu.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.net.wifi.WifiInfo: java.lang.String getMacAddress()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "WiFi MAC address retrieved from WifiInfo.getMacAddress() in TestIdManagerImpl.getTestId() with index 2 is passed to SendArbbackTask.doInBackground() where it replaces {test_id2} placeholder in a URL. The URL containing WiFi MAC is transmitted via RequestManagerImpl.sendRequest().",
+      "full_path": "<android.net.wifi.WifiInfo: java.lang.String getMacAddress()> → <ru.FoodSoul.SpbMakisu.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.bluetooth.BluetoothAdapter: java.lang.String getAddress()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Bluetooth MAC address retrieved from BluetoothAdapter.getAddress() in TestIdManagerImpl.getTestId() with index 3 is passed to SendArbbackTask.doInBackground() where it replaces {test_id3} placeholder in a URL. The URL containing Bluetooth MAC is transmitted via RequestManagerImpl.sendRequest().",
+      "full_path": "<android.bluetooth.BluetoothAdapter: java.lang.String getAddress()> → <ru.FoodSoul.SpbMakisu.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "IMEI retrieved from TelephonyManager.getDeviceId() is collected by Yandex Metrica SDK in class sr.b() method. The IMEI data is processed through Yandex Metrica's internal pipeline (class pq) and transmitted to Yandex servers via HttpURLConnection.connect() for analytics tracking.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.yandex.metrica.impl.ob.sr: java.lang.String b()> → <com.yandex.metrica.impl.ob.pq: void b(com.yandex.metrica.impl.ob.pq$a$a)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Android ID retrieved via Settings.Secure.getString(contentResolver, 'android_id') in class s.a.a() is collected by Yandex Metrica SDK. The Android ID is processed through Yandex Metrica's internal pipeline (class pq) and transmitted to Yandex servers via HttpURLConnection.connect() for analytics and device identification.",
+      "full_path": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)> → <com.yandex.metrica.impl.ob.s$a: java.lang.String a(android.content.Context)> → <com.yandex.metrica.impl.ob.pq: void b(com.yandex.metrica.impl.ob.pq$a$a)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.os.Build: java.lang.String getSerial()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Device serial number retrieved from Build.getSerial() (for SDK >= 28) or Build.SERIAL field in class lt.a() is collected by Yandex Metrica SDK. The device serial is packaged with other device info (manufacturer, model, screen size) and transmitted to Yandex servers via HttpURLConnection for device fingerprinting and analytics.",
+      "full_path": "<android.os.Build: java.lang.String getSerial()> → <com.yandex.metrica.impl.ob.lt: java.lang.String a(android.content.Context, java.lang.String, com.yandex.metrica.impl.ob.nq)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Android ID retrieved via Settings.Secure.getString(contentResolver, 'android_id') in Mopub's ClientMetadata.getDeviceIdFromContext() is used for mobile advertising identification. The Android ID (SHA1 hashed with 'sha:' prefix) is included in Mopub ad requests and transmitted to Mopub ad servers via HttpURLConnection for targeted advertising and ad attribution.",
+      "full_path": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)> → <ru.FoodSoul.SpbMakisu.lib.mopub.common.ClientMetadata: java.lang.String getDeviceIdFromContext(android.content.Context)> → <java.net.HttpURLConnection: void connect()>"
+    }
+  ]
+}

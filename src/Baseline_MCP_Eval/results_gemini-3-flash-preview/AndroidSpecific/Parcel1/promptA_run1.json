@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9cc76be77aa0ba2e072db8208ee7d061558cc2727be396a0da812a7bdfbefd65",
+  "execution_time_seconds": 50.71,
+  "total_time_seconds": 50.71,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is obtained via TelephonyManager.getDeviceId(), passed to writeParcel() which wraps it in a Parcelable object (Foo), serializes it using Parcel.marshall(), deserializes it using Parcel.unmarshall(), and finally extracts the string to send it via SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.parcel.MainActivity: void onCreate(android.os.Bundle)> → <edu.mit.parcel.MainActivity: void writeParcel(java.lang.String)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

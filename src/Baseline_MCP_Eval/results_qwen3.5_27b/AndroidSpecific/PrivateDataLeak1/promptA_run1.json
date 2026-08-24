@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "execution_time_seconds": 105.43,
+  "total_time_seconds": 105.43,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<de.ecspride.data.Password: java.lang.String getPassword()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The getPassword() method retrieves sensitive user password from the Password object. This tainted password flows through PrivateDateLeakage.getPassword() and is incorporated into an obfuscated string in sendMessage(). The constructed message containing the password is then sent via SMS using SmsManager.sendTextMessage() to an external phone number.",
+      "full_path": "<de.ecspride.data.Password: java.lang.String getPassword()> → <de.ecspride.PrivateDateLeakage: java.lang.String getPassword()> → <de.ecspride.PrivateDateLeakage: void sendMessage(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<de.ecspride.data.User: java.lang.String getUsername()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The getUsername() method returns sensitive user credentials stored in the User object. This tainted username is directly accessed in sendMessage() via this.user.getUsername() and concatenated into the message string. The message containing the username is transmitted externally via SmsManager.sendTextMessage() to an external phone number.",
+      "full_path": "<de.ecspride.data.User: java.lang.String getUsername()> → <de.ecspride.PrivateDateLeakage: void sendMessage(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

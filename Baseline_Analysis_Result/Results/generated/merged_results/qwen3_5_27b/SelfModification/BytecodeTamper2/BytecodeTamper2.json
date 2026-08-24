@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "9663ce6eb9d28705ada30f9526791e54268b56860a5b186a84330d1225d6219e",
+  "results": [],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 0
+  }
+}

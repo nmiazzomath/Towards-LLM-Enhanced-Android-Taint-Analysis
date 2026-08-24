@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4199c6de779852083f8f06e5967c6cb73ba899fc10ef64fc396d7a6213d8357d",
+  "execution_time_seconds": 46.72,
+  "total_time_seconds": 46.72,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Intent: void putExtra(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID (IMEI/MEID) retrieved via TelephonyManager.getDeviceId() is sensitive private data. This tainted data flows through MainActivity.sendPort() where it's concatenated into a message and stored in the ContentProvider. It's then retrieved in showAll() and passed to sendDeviceId(), where it's placed into an Intent extra as 'android.intent.extra.TEXT' and launched via startActivity(), potentially exposing the device ID to any app listening for the 'com.example.collector' intent action.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.sendPort() → ContentProvider.insert() → ContentProvider.query() → MainActivity.showAll() → MainActivity.sendDeviceId() → Intent.putExtra() → Activity.startActivity()"
+    }
+  ]
+}

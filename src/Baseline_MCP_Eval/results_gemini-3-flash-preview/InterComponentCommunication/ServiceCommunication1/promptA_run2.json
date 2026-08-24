@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "593ab62f6139aa49e9920563096ef4841ab8317bf4ef6ed521b94cc74e947ec9",
+  "execution_time_seconds": 54.07,
+  "total_time_seconds": 54.07,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device ID via TelephonyManager.getDeviceId() in ActivityMessenger. This sensitive data is passed as an argument in a Message object and sent to MessengerService using the Messenger IPC mechanism. The service's IncomingHandler receives the message and logs the device ID to the system log using Log.i().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_service_messages.ActivityMessenger: void sayHello(android.view.View)> → <android.os.Messenger: void send(android.os.Message)> → <edu.mit.icc_service_messages.MessengerService$IncomingHandler: void handleMessage(android.os.Message)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "0c5b890f74a2c7c7c8c8eee966cd56355d808d37f6b40850c57624fac350e0e3",
+  "execution_time_seconds": 83.30,
+  "total_time_seconds": 83.30,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() source returns the sensitive IMEI which is stored in the static 'imei' field in onCreate(). In sendMessage(), the tainted imei is set as the button's hint via setHint(). On subsequent calls, getHint() retrieves the tainted IMEI and passes it to Log.i() sink, leaking the device identifier to Android logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.button_object_allocation.Button1.onCreate() → edu.mit.button_object_allocation.Button1.imei → edu.mit.button_object_allocation.Button1.sendMessage() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

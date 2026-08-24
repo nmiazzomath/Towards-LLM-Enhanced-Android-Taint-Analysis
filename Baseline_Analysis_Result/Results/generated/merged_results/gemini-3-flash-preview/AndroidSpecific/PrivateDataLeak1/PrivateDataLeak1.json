@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "results": [
+    {
+      "source": "<android.widget.edittext: android.text.editable gettext()>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string,java.lang.string,java.lang.string,android.app.pendingintent,android.app.pendingintent)>",
+      "reason": "<android.widget.edittext: android.text.editable gettext()> → <de.ecspride.privatedateleakage: void onrestart()> → <de.ecspride.data.user: void <init>(java.lang.string,java.lang.string)> → <de.ecspride.data.password: void <init>(java.lang.string)> → <de.ecspride.privatedateleakage: void sendmessage(android.view.view)> → <de.ecspride.privatedateleakage: java.lang.string getpassword()> → <de.ecspride.data.user: de.ecspride.data.password getpwd()> → <de.ecspride.data.password: java.lang.string getpassword()> → <android.telephony.smsmanager: void sendtextmessage(java.lang.string,java.lang.string,java.lang.string,android.app.pendingintent,android.app.pendingintent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.861
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "apk_sha256": "b4bb396e7dd2b323548d620f4b668f5abf479d9f7784b5e566bd3eb71f8f0957",
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> r3 = virtualinvoke r12.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> virtualinvoke $r13.<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>(\"+49 1234\", null, r3, null, null)"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int v(java.lang.String,java.lang.String)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> r3 = virtualinvoke r12.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> staticinvoke <android.util.Log: int v(java.lang.String,java.lang.String)>(\"DROIDBENCH\", r3)"
+    }
+  ]
+}

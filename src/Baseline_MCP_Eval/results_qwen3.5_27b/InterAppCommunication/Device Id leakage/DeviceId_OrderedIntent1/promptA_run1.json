@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "929757119fcded11ddb220ee11f482c69f6c614b52e7f6f964ae4a2a7780615a",
+  "execution_time_seconds": 69.59,
+  "total_time_seconds": 69.59,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "Receiver3 obtains the device ID via TelephonyManager.getDeviceId() (source), concatenates it with initial data, and sets it as ordered broadcast result via setResultData(). Receiver2 (lower priority) retrieves the tainted data via getResultData(), packages it into an Intent extra with key 'android.intent.extra.TEXT', and transmits it externally by launching an Intent with action 'com.example.collector' via context.startActivity() (sink).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.deviceid_orderedintent.Receiver3: void onReceive(android.content.Context, android.content.Intent)> → <android.content.BroadcastReceiver: void setResultData(java.lang.String)> → <android.content.BroadcastReceiver: java.lang.String getResultData()> → <com.example.deviceid_orderedintent.Receiver2: void onReceive(android.content.Context, android.content.Intent)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

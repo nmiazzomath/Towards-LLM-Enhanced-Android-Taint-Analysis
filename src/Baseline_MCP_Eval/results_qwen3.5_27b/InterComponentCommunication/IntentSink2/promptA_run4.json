@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8f2d9616fe10f7a0155df2cc500f1ba79fa33373b764157a3ae4683605389541",
+  "execution_time_seconds": 92.09,
+  "total_time_seconds": 92.09,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "In de.ecspride.IntentSink2.startIntent(), the device ID (IMEI/MEID) obtained from TelephonyManager.getDeviceId() is stored in a String variable, then passed as the value to Intent.putExtra() which embeds it into the Intent's extras bundle, and finally startActivity() is called with the tainted Intent, exposing the sensitive device identifier to the target activity.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <android.content.Intent: android.content.Intent putExtra(java.lang.String, java.lang.String)> → <android.app.Activity: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e23ea4887f4866b494e194cd24e71d85bb075957ca9d0cfc1ef5f3469245b64b",
+  "execution_time_seconds": 157.53,
+  "total_time_seconds": 157.53,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device IMEI using getDeviceId(), extracts a substring, and converts it to an integer. This integer is used as a condition in an if-else statement that determines the value of a string variable ('data'). Although both branches currently assign the same constant value ('cool'), the execution flow that leads to the SMS transmission sink is influenced by the sensitive source data, constituting an implicit flow leakage path.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ImplicitFlow6.onCreate(android.os.Bundle) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

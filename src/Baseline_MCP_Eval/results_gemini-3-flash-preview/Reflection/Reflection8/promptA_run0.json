@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "f68181252c7e07ca08bc91b5e2efaf8e88f869a002e3f9240818585170938205",
+  "execution_time_seconds": 79.64,
+  "total_time_seconds": 79.64,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "In MainActivity.onCreate, the application retrieves the device ID via TelephonyManager.getDeviceId(). This sensitive data is stored in the imei field of a ConcreteClass instance and then passed as an argument to the foo(String) method of the same class using reflection. The foo(String) method then leaks this data to the Android log using Log.d.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle) → edu.wayne.cs.ConcreteClass: void foo(java.lang.String) → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

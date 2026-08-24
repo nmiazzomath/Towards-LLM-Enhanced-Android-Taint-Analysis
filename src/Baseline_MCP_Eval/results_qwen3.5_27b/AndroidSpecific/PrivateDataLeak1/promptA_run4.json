@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "execution_time_seconds": 75.22,
+  "total_time_seconds": 75.22,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: CharSequence getText()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, String, String, PendingIntent, PendingIntent)>",
+      "reasoning": "Password text from EditText.getText() is stored in User.pwd (Password.getPassword()) during onRestart(), then retrieved in getPassword() and embedded in message string that is sent via SmsManager.sendTextMessage() in sendMessage().",
+      "full_path": "EditText.getText() → PrivateDateLeakage.onRestart() → User.<init>() → Password.<init>() → Password.getPassword() → PrivateDateLeakage.getPassword() → PrivateDateLeakage.sendMessage() → SmsManager.sendTextMessage()"
+    },
+    {
+      "source": "<android.widget.EditText: String toString()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, String, String, PendingIntent, PendingIntent)>",
+      "reasoning": "Username from EditText.toString() (code bug, should be getText()) is stored in User.username during onRestart(), then retrieved via user.getUsername() and embedded in message string that is sent via SmsManager.sendTextMessage() in sendMessage().",
+      "full_path": "EditText.toString() → PrivateDateLeakage.onRestart() → User.<init>() → User.getUsername() → PrivateDateLeakage.sendMessage() → SmsManager.sendTextMessage()"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6d4b5ced4d8cfcfccb8f245015c31896fe361c31eeb1d34049f547485d1da22d",
+  "execution_time_seconds": 58.86,
+  "total_time_seconds": 58.86,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device IMEI using TelephonyManager.getDeviceId() in MainActivity and passes it to Activity2 via an Intent extra. Activity2 then sends this sensitive data to a hardcoded phone number using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.onlytelephony.MainActivity: void onCreate(android.os.Bundle)> → <com.example.onlytelephony.Activity2: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "f9d5dba507a05bff1c356bd6ca596796b8dbe563dfa610f5e9f764d559252185",
+  "execution_time_seconds": 136.02,
+  "total_time_seconds": 136.02,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "IMEI from getDeviceId() is passed to native cFuncRetString() and cFuncModString() functions, concatenated into strOut, and sent via SMS",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.1.onClick() → <mod.ndk.ActMain: java.lang.String cFuncRetString(java.lang.String)> → mod.ndk.ActMain.1.onClick() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "IMEI from getDeviceId() is passed to native cFuncModString() function, concatenated into strOut, and sent via SMS",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.1.onClick() → <mod.ndk.ActMain: java.lang.String cFuncModString(java.lang.String)> → mod.ndk.ActMain.1.onClick() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<mod.ndk.ActMain: void log()>",
+      "reasoning": "IMEI from getDeviceId() is passed to native cFuncRetString() which logs the tainted data via native log() function",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.1.onClick() → <mod.ndk.ActMain: java.lang.String cFuncRetString(java.lang.String)> → <mod.ndk.ActMain: void log()>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<mod.ndk.ActMain: void log()>",
+      "reasoning": "IMEI from getDeviceId() is passed to native cFuncModString() which logs the tainted data via native log() function",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.1.onClick() → <mod.ndk.ActMain: java.lang.String cFuncModString(java.lang.String)> → <mod.ndk.ActMain: void log()>"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "apk_sha256": "f9d5dba507a05bff1c356bd6ca596796b8dbe563dfa610f5e9f764d559252185",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<liblog.so: void __android_log_print(int,java.lang.string,java.lang.string)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <mod.ndk.actmain$1: void onclick(android.view.view)> → <mod.ndk.actmain: java.lang.string cfuncretstring(java.lang.string)> → <ndkmod.so: void log(char*)> → <liblog.so: void __android_log_print(int,java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.826
+    },
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string,java.lang.string,java.lang.string,android.app.pendingintent,android.app.pendingintent)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → mod.ndk.actmain.1.onclick() → <mod.ndk.actmain: java.lang.string cfuncmodstring(java.lang.string)> → mod.ndk.actmain.1.onclick() → <android.telephony.smsmanager: void sendtextmessage(java.lang.string,java.lang.string,java.lang.string,android.app.pendingintent,android.app.pendingintent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.81
+    },
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string, java.lang.string, java.lang.string, android.os.pendingintent, android.os.pendingintent)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <mod.ndk.actmain: java.lang.string cfuncretstring(java.lang.string)> / <mod.ndk.actmain: java.lang.string cfuncmodstring(java.lang.string)> → <android.telephony.smsmanager: void sendtextmessage(java.lang.string, java.lang.string, java.lang.string, android.os.pendingintent, android.os.pendingintent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.826
+    },
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.widget.toast: android.widget.toast maketext(android.content.context,int,int)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <mod.ndk.actmain$1: void onclick(android.view.view)> → <android.widget.toast: android.widget.toast maketext(android.content.context,int,int)>",
+      "support_runs": [
+        "1",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.804
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 4
+  }
+}

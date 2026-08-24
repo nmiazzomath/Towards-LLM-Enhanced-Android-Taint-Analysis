@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bf44bbf263b578f003cb07825e4015718828777aff70535132a6fc2f859b2adf",
+  "execution_time_seconds": 185.53,
+  "total_time_seconds": 185.53,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "The application retrieves the device's latitude in the onLocationChanged callback and stores it in the 'loc' instance field. This field is subsequently read in the onReceive method of the same BroadcastReceiver and transmitted to an external component via an implicit Intent in startActivity().",
+      "full_path": "<android.location.Location: double getLatitude()> → <com.example.location_broadcast.location_broadcast: void onLocationChanged(android.location.Location)> → <com.example.location_broadcast.location_broadcast: void onReceive(android.content.Context,android.content.Intent)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "The application retrieves the device's longitude in the onLocationChanged callback and stores it in the 'loc' instance field. This field is subsequently read in the onReceive method of the same BroadcastReceiver and transmitted to an external component via an implicit Intent in startActivity().",
+      "full_path": "<android.location.Location: double getLongitude()> → <com.example.location_broadcast.location_broadcast: void onLocationChanged(android.location.Location)> → <com.example.location_broadcast.location_broadcast: void onReceive(android.content.Context,android.content.Intent)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

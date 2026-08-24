@@ -1,0 +1,50 @@
+{
+  "apk_sha256": "ed225777387b5040c3744f916da51e50d44083fb2df422ec563e6f4342dd7704",
+  "execution_time_seconds": 554.96,
+  "total_time_seconds": 554.96,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RealCall:com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "TelephonyManager.getDeviceId() returns the device IMEI in AndroidManagerImpl.getImei(). This IMEI is substituted into a URL template in SendArbbackTask.doInBackground() as {imei} parameter. The URL containing the IMEI is then sent via OkHttp in RequestManagerImpl.sendRequest().",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → AndroidManagerImpl.getImei() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → RealCall.execute()"
+    },
+    {
+      "source": "<android.provider.Settings$Secure:java.lang.String getString(android.content.ContentResolver,java.lang.String)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RealCall:com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "Settings.Secure.getString() retrieves the android_id in ClientMetadata.getDeviceId(). This device ID is used as {device_id} parameter in SendArbbackTask.doInBackground() URL template and transmitted via OkHttp HTTP request.",
+      "full_path": "android.provider.Settings$Secure.getString() → ClientMetadata.getDeviceId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getSimOperator()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RealCall:com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "TelephonyManager.getSimOperator() and related methods collect SIM/carrier information in ClientMetadata constructor. This data flows into BaseEvent objects through ClientMetadata getters, gets serialized by EventSerializer, and is transmitted via MoPub Volley networking.",
+      "full_path": "android.telephony.TelephonyManager.getSimOperator() → ClientMetadata constructor → BaseEvent.getNetworkSimCode() → EventSerializer.serializeAsJson() → ScribeRequestManager.makeRequestInternal() → MoPubRequestQueue.add()"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient:com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RealCall:com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "AdvertisingIdClient.getAdvertisingIdInfo() retrieves the Google Advertising ID via reflection in GoogleManagerImpl.getAdvId(). This GAID is passed as {gaid} parameter to SendArbbackTask.doInBackground() and exfiltrated through OkHttp HTTP request.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo() → GoogleManagerImpl.getAdvId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → RealCall.execute()"
+    },
+    {
+      "source": "<android.os.Build:java.lang.String getManufacturer()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RealCall:com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "Build.MANUFACTURER and related fields are collected in ClientMetadata and SendArbbackTask.doInBackground() as {brand} and {model} parameters. This device fingerprint information is transmitted via HTTP to remote servers.",
+      "full_path": "android.os.Build.MANUFACTURER → ClientMetadata/Build class → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId(int)>",
+      "sink": "<com.yandex.metrica.impl.ob.pq:void a(java.util.List)>",
+      "reasoning": "Yandex Metrica's sr.c() method calls TelephonyManager.getDeviceId(i) for multiple SIM slots (API 23+), collecting all IMEIs. This data is stored and transmitted to Yandex Metrica's analytics servers for user tracking.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId(int) → com.yandex.metrica.impl.ob.sr.c() → Yandex Metrica data collection → HTTP transmission"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getNetworkOperator()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RealCall:com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "TelephonyManager.getNetworkOperator() retrieves the carrier/operator code in ClientMetadata. This network operator information flows through BaseEvent.getNetworkOperatorCode() into serialized events sent via MoPub Volley networking.",
+      "full_path": "android.telephony.TelephonyManager.getNetworkOperator() → ClientMetadata constructor → BaseEvent.getNetworkOperatorCode() → EventSerializer.serializeAsJson() → ScribeRequestManager.makeRequestInternal()"
+    }
+  ]
+}

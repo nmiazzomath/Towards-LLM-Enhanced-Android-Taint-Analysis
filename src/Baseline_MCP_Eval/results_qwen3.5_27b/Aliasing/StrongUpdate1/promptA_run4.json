@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e9ca4fed4c1e9afbd05dd5e7ce72bbe8d8dc6f4e10eae2552843eb9b0491fd17",
+  "execution_time_seconds": 85.28,
+  "total_time_seconds": 85.28,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device ID (IMEI/MEID) is retrieved via TelephonyManager.getDeviceId() and stored in the 'deviceId' variable. This tainted data is then assigned to the field 'a.b' of object 'A'. Through object aliasing where 'b.attr = a', the tainted field becomes accessible via 'b.attr.b'. The reference is retrieved with 'f = b.attr' and 'f.b' is passed as the message content parameter to SmsManager.sendTextMessage(), transmitting sensitive device identifier data via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> -> de.ecspride.MainActivity.aliasFlowTest() -> <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

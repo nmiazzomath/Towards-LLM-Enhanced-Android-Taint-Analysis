@@ -1,0 +1,38 @@
+{
+  "apk_sha256": "88584b592536c8abff6d7b4118c40ceae3771220c6fc58cec7c960875dbd6590",
+  "execution_time_seconds": 144.81,
+  "total_time_seconds": 144.81,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The device's IMEI is retrieved using TelephonyManager.getDeviceId() in AndroidManagerImpl.getImei(), embedded into a URL string within SendArbbackTask.doInBackground(), and then transmitted to an external server via RequestManager.sendRequest().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl.getImei() → ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask.doInBackground() → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The Google Advertising ID (GAID) is retrieved via AdvertisingIdClient$Info.getId() in GoogleManagerImpl.getAdvId(), incorporated into a tracking URL in SendArbbackTask.doInBackground(), and leaked to a remote server through RequestManager.sendRequest().",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()> → ru.FoodSoul.SpbMakisu.sdk.manager.google.GoogleManagerImpl.getAdvId() → ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask.doInBackground() → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is obtained and included in a URL string which is then logged to the system console (Logcat) via LogUtils.debug() using android.util.Log.d().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl.getImei() → ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask.doInBackground() → ru.FoodSoul.SpbMakisu.sdk.utils.LogUtils.debug(java.lang.String,java.lang.Object[]) → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String,java.lang.Class,java.lang.String,ru.FoodSoul.SpbMakisu.lib.okhttp3.RequestBody)>",
+      "reasoning": "The device IMEI is retrieved and added as a parameter named 'imei' to a POST request body in CryopiggyServerRepository.registerClient(), which is then sent to an external server via RequestManager.sendRequest().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl.getImei() → ru.FoodSoul.SpbMakisu.sdk.manager.url.UrlManagerImpl.ParameterStoreImpl.getValue(java.lang.String) → ru.FoodSoul.SpbMakisu.sdk.repository.server.CryopiggyServerRepository.registerClient() → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String,java.lang.Class,java.lang.String,ru.FoodSoul.SpbMakisu.lib.okhttp3.RequestBody)>"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String,java.lang.Class,java.lang.String,ru.FoodSoul.SpbMakisu.lib.okhttp3.RequestBody)>",
+      "reasoning": "The GAID is retrieved and added as a parameter named 'gaid' to a POST request body in CryopiggyServerRepository.registerClient(), which is then leaked to an external server.",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()> → ru.FoodSoul.SpbMakisu.sdk.manager.google.GoogleManagerImpl.getAdvId() → ru.FoodSoul.SpbMakisu.sdk.manager.url.UrlManagerImpl.ParameterStoreImpl.getValue(java.lang.String) → ru.FoodSoul.SpbMakisu.sdk.repository.server.CryopiggyServerRepository.registerClient() → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String,java.lang.Class,java.lang.String,ru.FoodSoul.SpbMakisu.lib.okhttp3.RequestBody)>"
+    }
+  ]
+}

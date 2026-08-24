@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "01783231079d900a12c065e434a38ac8519a88b580566d4e9b42bb33430e92e3",
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity$StaticInitClass1: void <clinit>()> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r3 = virtualinvoke $r2.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity$StaticInitClass1: void <clinit>()> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> <de.ecspride.MainActivity: java.lang.String im> = $r3 -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity$StaticInitClass1: void <clinit>()> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r2 = <de.ecspride.MainActivity: java.lang.String im> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> virtualinvoke $r4.<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>(\"+49 1234\", null, $r2, null, null)"
+    }
+  ]
+}

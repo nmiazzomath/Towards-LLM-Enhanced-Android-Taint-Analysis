@@ -1,0 +1,45 @@
+{
+  "apk_sha256": "8b12debd1f8e37823f0720ed91547f7532eaeca207840cb1568c2ee3e96d3823",
+  "results": [
+    {
+      "source": "<android.content.intent: string getstringextra(java.lang.string)>",
+      "sink": "<java.io.outputstreamwriter: java.io.outputstreamwriter append(java.lang.charsequence)>",
+      "reason": "<android.content.intent: string getstringextra(java.lang.string)> → <com.example.collector.mainactivity: void oncreate(android.os.bundle)> → <java.io.file: java.io.file(string)> → <java.io.fileoutputstream: java.io.fileoutputstream(file)> → <java.io.outputstreamwriter: java.io.outputstreamwriter(outputstream)> → <java.io.outputstreamwriter: java.io.outputstreamwriter append(java.lang.charsequence)>",
+      "support_runs": [
+        "0",
+        "1",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.837
+    },
+    {
+      "source": "<android.content.intent: android.os.parcelable getparcelableextra(java.lang.string)>",
+      "sink": "<android.widget.imageview: void setimageuri(android.net.uri)>",
+      "reason": "<android.content.intent: android.os.parcelable getparcelableextra(java.lang.string)> → <com.example.collector.mainactivity: void oncreate(android.os.bundle)> → <android.widget.imageview: void setimageuri(android.net.uri)>",
+      "support_runs": [
+        "1",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.915
+    },
+    {
+      "source": "<android.os.bundle: object get(java.lang.string)>",
+      "sink": "<android.widget.textview: void settext(java.lang.charsequence)>",
+      "reason": "<android.os.bundle: object get(java.lang.string)> → <com.example.collector.mainactivity: void oncreate(android.os.bundle)> → <android.net.uri: string getpath()> → <java.io.file: java.io.file(string)> → <java.io.file: string getname()> → <android.widget.textview: void settext(java.lang.charsequence)>",
+      "support_runs": [
+        "1",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.846
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 3
+  }
+}

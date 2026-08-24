@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "fee813be0990d47fb77b789ab21778f7adbe52e9bb2f32fbbaea71617fd43b6d",
+  "execution_time_seconds": 44.40,
+  "total_time_seconds": 44.40,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI device identifier obtained from TelephonyManager.getDeviceId() is stored in the 'imei' variable and directly passed to Log.d() without any sanitization, allowing sensitive device information to be leaked through Android's LogCat logging system which is externally accessible.",
+      "full_path": "<android.telephony.TelephonyManager: getDeviceId()> → <de.ecspride.MainActivity$MyReceiver: onReceive(Context,Intent)> → <android.util.Log: d(String,String)>"
+    }
+  ]
+}

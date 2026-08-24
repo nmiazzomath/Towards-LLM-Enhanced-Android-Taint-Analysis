@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "7aa379cf1a2a759d621fbe0a126ac2e5111050a5f6ee00d1e837b8bbee1a9ace",
+  "execution_time_seconds": 1118.42,
+  "total_time_seconds": 1118.42,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The device IMEI is retrieved via getDeviceId, hashed with MD5 and SHA-1, and stored in static fields within the w class. These values are later retrieved by f.b, included in a data map, and transmitted to a remote server over HTTPS in the run method of class s.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → com.fyvhxny.iviuhpy100486.Validation$InfoData.a() → com.fyvhxny.iviuhpy100486.Validation$InfoData.setImeiInMd5() → com.fyvhxny.iviuhpy100486.w.b() → com.fyvhxny.iviuhpy100486.w.g() → com.fyvhxny.iviuhpy100486.f.b() → com.fyvhxny.iviuhpy100486.s.run() → javax.net.ssl.HttpsURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Geographic coordinates are obtained from getLastKnownLocation, stored in the w class, added to a data map by f.b, and exfiltrated to a remote server via HTTPS in the run method of class s.",
+      "full_path": "android.location.LocationManager.getLastKnownLocation() → com.fyvhxny.iviuhpy100486.q.a() → com.fyvhxny.iviuhpy100486.w.f() → com.fyvhxny.iviuhpy100486.w.l() → com.fyvhxny.iviuhpy100486.f.b() → com.fyvhxny.iviuhpy100486.s.run() → javax.net.ssl.HttpsURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.accounts.AccountManager: android.accounts.Account[] getAccountsByType(java.lang.String)>",
+      "sink": "<javax.net.ssl.HttpsURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The user's primary account name is retrieved via AccountManager, hashed and stored in a data map by f.b, and sent to a remote server over HTTPS in the run method of class s.",
+      "full_path": "android.accounts.AccountManager.getAccountsByType() → com.fyvhxny.iviuhpy100486.w.b() → com.fyvhxny.iviuhpy100486.f.b() → com.fyvhxny.iviuhpy100486.s.run() → javax.net.ssl.HttpsURLConnection.getOutputStream()"
+    }
+  ]
+}

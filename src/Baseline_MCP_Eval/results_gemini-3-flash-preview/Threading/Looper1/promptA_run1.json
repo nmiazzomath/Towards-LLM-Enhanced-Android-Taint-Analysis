@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "04d53bfc37f3265fbaf4d5226078807da21bc9f311cf0bbe4eb7a40b2fb320bf",
+  "execution_time_seconds": 63.23,
+  "total_time_seconds": 63.23,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the sensitive device ID using TelephonyManager.getDeviceId() in MainActivity.onCreate(). This data is then encapsulated in a Message object and dispatched via a Handler to a background thread. The handleMessage method of the anonymous Handler in LooperThread extracts the device ID and logs it to the system log using Log.d, without any sanitization.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.os.Handler: void dispatchMessage(android.os.Message)> → <de.ecspride.LooperThread.AnonymousClass1: void handleMessage(android.os.Message)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

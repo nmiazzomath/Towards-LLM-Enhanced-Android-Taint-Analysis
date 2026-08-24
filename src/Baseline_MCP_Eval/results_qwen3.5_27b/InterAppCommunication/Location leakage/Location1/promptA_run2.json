@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "c190ddcd90fd3364bd95d5f1b6cf4a9d2328e60bccf44f4c51eb5b13a88ea0c1",
+  "execution_time_seconds": 109.97,
+  "total_time_seconds": 109.97,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.content.Intent: android.content.Intent putExtra(java.lang.String,java.lang.String)>",
+      "reasoning": "Latitude location data obtained from getLatitude() is converted to String via Double.toString(), concatenated into the loc field in onLocationChanged(), then passed as tainted data to Intent.putExtra() in onClick() method which transmits it to the com.example.collector component.",
+      "full_path": "<android.location.Location: double getLatitude()> → Double.toString(double) → String.concat(String) → com.example.location.MainActivity.onLocationChanged() → com.example.location.MainActivity.onClick() → <android.content.Intent: android.content.Intent putExtra(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.content.Intent: android.content.Intent putExtra(java.lang.String,java.lang.String)>",
+      "reasoning": "Longitude location data obtained from getLongitude() is converted to String via Double.toString(), concatenated into the loc field in onLocationChanged(), then passed as tainted data to Intent.putExtra() in onClick() method which transmits it to the com.example.collector component.",
+      "full_path": "<android.location.Location: double getLongitude()> → Double.toString(double) → String.concat(String) → com.example.location.MainActivity.onLocationChanged() → com.example.location.MainActivity.onClick() → <android.content.Intent: android.content.Intent putExtra(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

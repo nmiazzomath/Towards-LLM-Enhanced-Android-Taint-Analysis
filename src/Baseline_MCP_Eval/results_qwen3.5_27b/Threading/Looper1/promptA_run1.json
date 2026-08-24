@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "04d53bfc37f3265fbaf4d5226078807da21bc9f311cf0bbe4eb7a40b2fb320bf",
+  "execution_time_seconds": 91.92,
+  "total_time_seconds": 91.92,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "In MainActivity.onCreate(), the device ID (sensitive IMEI identifier) is retrieved from TelephonyManager.getDeviceId(), stored in a Message object's obj field, and dispatched to LooperThread's static Handler via dispatchMessage. The anonymous Handler's handleMessage() method extracts the tainted String from msg.obj and passes it directly to Log.d(), exposing the sensitive device identifier to Android logcat where it can be intercepted by other applications or attackers with logcat access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.onCreate() → android.os.Handler.dispatchMessage() → de.ecspride.LooperThread.AnonymousClass1.handleMessage() → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

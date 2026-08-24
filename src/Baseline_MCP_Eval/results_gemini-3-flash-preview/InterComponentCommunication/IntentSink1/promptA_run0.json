@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e5ebf2d5c4ca0b85d63091eab9acd51b57048a3fd254e0c5519ca4f33cd83703",
+  "execution_time_seconds": 80.53,
+  "total_time_seconds": 80.53,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity: void setResult(int,android.content.Intent)>",
+      "reasoning": "The application retrieves the device's IMEI using TelephonyManager.getDeviceId(), which is a sensitive identification source. This value is then added as an extra to an Intent with the key 'secret' and returned to the calling application via the setResult(int, Intent) method, constituting a data leakage path.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → de.ecspride.IntentSink1.onCreate(android.os.Bundle) → android.app.Activity.setResult(int, android.content.Intent)"
+    }
+  ]
+}

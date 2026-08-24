@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "c11b1a45603b16854c90a99b074b9a5728ef733ac63ddf3dca6b5fc4f64820c1",
+  "execution_time_seconds": 46.48,
+  "total_time_seconds": 46.48,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI device identifier is obtained from TelephonyManager.getDeviceId() in MainActivity.onCreate(), stored in SharedPreferences via editor.putString(\"imei\", imei), then retrieved in AnotherActivity.onCreate() via settings.getString(\"imei\", \"\") and logged through Log.i(\"DroidBench\", imei) exposing the sensitive device identifier.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.shared_preferences.MainActivity.onCreate → android.content.SharedPreferences.Editor.putString → android.content.SharedPreferences.getString → edu.mit.shared_preferences.AnotherActivity.onCreate → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

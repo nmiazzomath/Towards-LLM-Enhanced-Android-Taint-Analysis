@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "efdd4fe01bd01d05b5557d646cb6d30833da4ac05d22b3a69d7a0cc330bcfc00",
+  "execution_time_seconds": 205.38,
+  "total_time_seconds": 205.38,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device IMEI using TelephonyManager.getDeviceId() in the callMe() method and stores it in the 'imei' field. This field is then accessed and transmitted via SMS using SmsManager.sendTextMessage() in the catch block of the onCreate() method. While the exception that triggers this catch block (ArrayIndexOutOfBoundsException) appears to be unreachable in this specific implementation, a structural source-to-sink data flow exists between these methods.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Exceptions7: void callMe() → de.ecspride.Exceptions7: void onCreate(android.os.Bundle) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

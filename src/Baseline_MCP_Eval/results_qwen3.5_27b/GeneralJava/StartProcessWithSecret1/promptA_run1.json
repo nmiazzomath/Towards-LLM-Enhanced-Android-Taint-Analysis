@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "2136694d1e243d7952042cd1f9a5d515188c27ce08f0f41e8ad28843a72d66b7",
+  "execution_time_seconds": 40.14,
+  "total_time_seconds": 40.14,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.lang.ProcessBuilder: java.lang.ProcessBuilder command(java.lang.String[])>",
+      "reasoning": "The getDeviceId() method returns the device IMEI (sensitive identifier). This tainted data is stored in the 'imei' variable, which is then passed as an argument to ProcessBuilder.command(). The subprocess receives the IMEI as a command argument, exposing the sensitive data to an external process.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → MainActivity.onCreate → <java.lang.ProcessBuilder: java.lang.ProcessBuilder command(java.lang.String[])>"
+    }
+  ]
+}

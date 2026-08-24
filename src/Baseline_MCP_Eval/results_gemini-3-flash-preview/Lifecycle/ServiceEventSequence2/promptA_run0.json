@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "1ff2efd35ef94038bb39f73e06e72624d0abb06f5aa0d3c9943ff5e62b5c0223",
+  "execution_time_seconds": 131.16,
+  "total_time_seconds": 131.16,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the sensitive device ID via TelephonyManager.getDeviceId() in the onStartCommand() method of ServiceEventSequence2 and stores it in the field d1. During the service lifecycle, this value is moved from d1 to d2 in the first onBind() call, and then from d2 to d3 in the onUnbind() call. Upon a subsequent onBind() call, the tainted value in d3 (the device ID) is used as the message body in a call to SmsManager.sendTextMessage(), leaking the sensitive information via SMS to the number 5556.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.uta.ServiceEventSequence2: int onStartCommand(android.content.Intent,int,int)> → <edu.uta.ServiceEventSequence2: android.os.IBinder onBind(android.content.Intent)> → <edu.uta.ServiceEventSequence2: boolean onUnbind(android.content.Intent)> → <edu.uta.ServiceEventSequence2: android.os.IBinder onBind(android.content.Intent)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

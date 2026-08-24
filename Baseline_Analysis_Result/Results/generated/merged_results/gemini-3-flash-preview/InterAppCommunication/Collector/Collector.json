@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "8b12debd1f8e37823f0720ed91547f7532eaeca207840cb1568c2ee3e96d3823",
+  "results": [
+    {
+      "source": "<android.content.intent: java.lang.string getstringextra(java.lang.string)>",
+      "sink": "<java.io.outputstreamwriter: java.io.writer append(java.lang.charsequence)>",
+      "reason": "<android.content.intent: java.lang.string getstringextra(java.lang.string)> → <com.example.collector.mainactivity: void oncreate(android.os.bundle)> → <java.io.outputstreamwriter: java.io.writer append(java.lang.charsequence)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.935
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

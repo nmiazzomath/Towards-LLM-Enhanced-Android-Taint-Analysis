@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "823cba12d68137aa48fac3d6be555eb0c1041642a8260a9e35095cfe7743981f",
+  "execution_time_seconds": 80.32,
+  "total_time_seconds": 80.32,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the sensitive device ID using TelephonyManager.getDeviceId(). This value is stored in an object of class A, which is then nested within an object of class B. The data is retrieved through an alias of the original object A and transmitted externally via an SMS message using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.aliasFlowTest() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

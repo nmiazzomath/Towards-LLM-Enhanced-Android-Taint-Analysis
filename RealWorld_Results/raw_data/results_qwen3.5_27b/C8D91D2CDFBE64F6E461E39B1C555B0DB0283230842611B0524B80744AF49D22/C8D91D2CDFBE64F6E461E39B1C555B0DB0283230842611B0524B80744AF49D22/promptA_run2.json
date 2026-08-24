@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 321.02,
+  "total_time_seconds": 321.02,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.content.ContentResolver: query(android.net.Uri,String[],String,String[],String):android.database.Cursor>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "SMS messages are queried via ContentResolver from content://sms/ URIs in com.g.b.a(Context), data is stored locally via com.check.u.a(Context,String,String), then uploaded to remote server via com.check.r.a() which uses HttpURLConnection.openConnection() for exfiltration in com.services.InternetService.onStart() and com.check.f.run() execution paths",
+      "full_path": "ContentResolver.query → com.g.b.a → com.check.f.run → com.check.u.a → com.check.r.a → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.content.ContentResolver: query(android.net.Uri,String[],String,String[],String):android.database.Cursor>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "Call log records are queried via ContentResolver from CallLog.Calls.CONTENT_URI in com.c.b.a(Context), data is stored locally via com.check.u.a(Context,String,String), then uploaded to remote server via com.check.r.a() which uses HttpURLConnection.openConnection() for exfiltration in com.check.k.run() execution path",
+      "full_path": "ContentResolver.query → com.c.b.a → com.check.k.run → com.check.u.a → com.check.r.a → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.content.ContentResolver: query(android.net.Uri,String[],String,String[],String):android.database.Cursor>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "Contact records are queried via ContentResolver from ContactsContract.Contacts.CONTENT_URI in com.d.a.a(Context), data is stored locally via com.check.u.a(Context,String,String), then uploaded to remote server via com.check.r.a() which uses HttpURLConnection.openConnection() for exfiltration in com.check.j.run() execution path",
+      "full_path": "ContentResolver.query → com.d.a.a → com.check.j.run → com.check.u.a → com.check.r.a → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.content.ContentResolver: query(android.net.Uri,String[],String,String[],String):android.database.Cursor>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "Browser bookmarks are queried via ContentResolver from content://browser/bookmarks URI in com.b.a.a(Context), data is stored locally via com.check.u.a(Context,String,String), then uploaded to remote server via com.check.r.a() which uses HttpURLConnection.openConnection() for exfiltration in com.check.h.run() execution path",
+      "full_path": "ContentResolver.query → com.b.a.a → com.check.h.run → com.check.u.a → com.check.r.a → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.accounts.AccountManager: getAccounts():android.accounts.Account[]>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "User accounts are retrieved via AccountManager.getAccounts() in com.a.a.a(Context), data is stored locally via com.check.u.a(Context,String,String), then uploaded to remote server via com.check.r.a() which uses HttpURLConnection.openConnection() for exfiltration in com.check.i.run() execution path",
+      "full_path": "AccountManager.getAccounts → com.a.a.a → com.check.i.run → com.check.u.a → com.check.r.a → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.os.Environment: getExternalStorageDirectory():java.io.File>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "SD card files are listed and read via Environment.getExternalStorageDirectory() in com.e.a.a(String), data is stored locally via com.check.u.a(Context,String,String), then uploaded to remote server via com.check.r.a() which uses HttpURLConnection.openConnection() for exfiltration in com.check.n.run() execution path",
+      "full_path": "Environment.getExternalStorageDirectory → com.e.a.a → com.check.n.run → com.check.u.a → com.check.r.a → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: getDeviceId():java.lang.String>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "Device IMEI/ID is retrieved via TelephonyManager.getDeviceId() in com.check.u.a(Context), combined with phone number and device info, then uploaded to remote server via com.check.r.a() which uses HttpURLConnection.openConnection() for exfiltration in multiple execution paths including com.services.InternetService.onStart() and com.services.i.run()",
+      "full_path": "TelephonyManager.getDeviceId → com.check.u.a → com.services.InternetService.onStart/com.services.i.run → com.check.r.a → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: getSubscriberId():java.lang.String>",
+      "sink": "<java.net.HttpURLConnection: openConnection(java.net.URL):java.net.HttpURLConnection>",
+      "reasoning": "SIM card IMSI is retrieved via TelephonyManager.getSubscriberId() in com.baidu.location.bf.f(), data is used for Baidu location tracking and cell tower positioning, then potentially transmitted to Baidu location servers via HTTP connections in com.baidu.location.y class",
+      "full_path": "TelephonyManager.getSubscriberId → com.baidu.location.bf.f → com.baidu.location.y → HttpURLConnection.openConnection"
+    },
+    {
+      "source": "<android.content.ContentResolver: query(android.net.Uri,String[],String,String[],String):android.database.Cursor>",
+      "sink": "<org.apache.http.client.methods.HttpPost: setEntity(org.apache.http.HttpEntity):void>",
+      "reasoning": "Data collected from various sources is packaged and sent via HTTP POST requests to http://www.tughluq.net/Upload.aspx endpoint in com.til.utils.HttpHelper.queryStringForPost() method, exfiltrating sensitive user information to remote server",
+      "full_path": "ContentResolver.query → com.g.b.a/com.c.b.a/com.d.a.a → com.check.u.a → com.til.utils.HttpHelper.GetHTML1/QueryStringForPost → HttpPost.setEntity → HTTP transmission"
+    }
+  ]
+}

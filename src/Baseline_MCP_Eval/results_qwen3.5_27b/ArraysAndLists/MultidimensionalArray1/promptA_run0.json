@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "b8478e1c0221b954c28c5bc9ea314ed81c083c65ecc09f06ae9aedb3f7dff92c",
+  "execution_time_seconds": 32.52,
+  "total_time_seconds": 32.52,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is retrieved from TelephonyManager.getDeviceId() which is a privacy-sensitive source. The tainted IMEI string is stored in a 2D String array, then accessed via array slicing (array[0]), and finally passed to Log.i() which logs the sensitive data to Android's logcat, potentially exposing it to anyone with log access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.array_slice.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

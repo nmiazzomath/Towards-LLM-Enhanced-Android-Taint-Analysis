@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e34204a4adee224425c17eefef8a560457dde3ec674d84ee449b1fc3a5bf17fe",
+  "execution_time_seconds": 90.34,
+  "total_time_seconds": 90.34,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>",
+      "reasoning": "In MyApplication$ApplicationCallbacks.onActivityStarted(), the IMEI is retrieved from TelephonyManager.getDeviceId() and stored in the 'imei' field. In onActivityPaused(), this tainted IMEI value is passed as the message content to SmsManager.sendTextMessage(), which transmits the sensitive device identifier via SMS to the number '+49'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MyApplication$ApplicationCallbacks.onActivityStarted() → de.ecspride.MyApplication$ApplicationCallbacks.imei (field) → de.ecspride.MyApplication$ApplicationCallbacks.onActivityPaused() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>"
+    }
+  ]
+}

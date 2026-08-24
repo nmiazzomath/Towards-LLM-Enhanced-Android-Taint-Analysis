@@ -1,0 +1,69 @@
+{
+  "apk_sha256": "7aa379cf1a2a759d621fbe0a126ac2e5111050a5f6ee00d1e837b8bbee1a9ace",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → com.fyvhxny.iviuhpy100486.validation$infodata.a() → com.fyvhxny.iviuhpy100486.validation$infodata.setimeiinmd5() → com.fyvhxny.iviuhpy100486.w.b(java.lang.string) → com.fyvhxny.iviuhpy100486.f.b(android.content.context) → com.fyvhxny.iviuhpy100486.s.run() → <javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.943
+    },
+    {
+      "source": "<android.accounts.accountmanager: android.accounts.account[] getaccounts()>",
+      "sink": "<javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()>",
+      "reason": "<android.accounts.accountmanager: android.accounts.account[] getaccounts()> → com.fyvhxny.iviuhpy100486.l: java.lang.string b() → com.fyvhxny.iviuhpy100486.l: void a() → com.fyvhxny.iviuhpy100486.s: void run() → javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.96
+    },
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()>",
+      "reason": "<android.location.locationlistener: void onlocationchanged(android.location.location)> → com.fyvhxny.iviuhpy100486.q$1.onlocationchanged(android.location.location) → com.fyvhxny.iviuhpy100486.q.a(android.location.location, int) → com.fyvhxny.iviuhpy100486.w.g(java.lang.string) → com.fyvhxny.iviuhpy100486.f.b(android.content.context) → com.fyvhxny.iviuhpy100486.s.run() → <javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.841
+    },
+    {
+      "source": "<android.content.contentresolver: android.database.cursor query(android.net.uri,java.lang.string[],java.lang.string,java.lang.string[],java.lang.string)>",
+      "sink": "<javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()>",
+      "reason": "<android.content.contentresolver: android.database.cursor query(android.net.uri,java.lang.string[],java.lang.string,java.lang.string[],java.lang.string)> → com.fyvhxny.iviuhpy100486.l$2: void a() → com.fyvhxny.iviuhpy100486.s: void run() → javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.997
+    },
+    {
+      "source": "<android.content.pm.packagemanager: java.util.list getinstalledapplications(int)>",
+      "sink": "<javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()>",
+      "reason": "<android.content.pm.packagemanager: java.util.list getinstalledapplications(int)> → com.fyvhxny.iviuhpy100486.l$1$1: void run() → com.fyvhxny.iviuhpy100486.s: void run() → javax.net.ssl.httpsurlconnection: java.io.outputstream getoutputstream()",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.965
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 5
+  }
+}

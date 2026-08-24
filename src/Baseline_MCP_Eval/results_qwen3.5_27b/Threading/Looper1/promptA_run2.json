@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "04d53bfc37f3265fbaf4d5226078807da21bc9f311cf0bbe4eb7a40b2fb320bf",
+  "execution_time_seconds": 96.88,
+  "total_time_seconds": 96.88,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: void d(String, String)>",
+      "reasoning": "The MainActivity.onCreate() method obtains the device ID (IMEI) via TelephonyManager.getDeviceId(), which returns sensitive hardware identifier data. This tainted data is stored in a String variable, then placed into a Message object's obj field. The Message is dispatched via LooperThread.handler.dispatchMessage(msg) to an anonymous Handler's handleMessage() method, which casts and passes the device ID to android.util.Log.d() as the log message parameter. This leaks the device ID to the Android logcat, where it can be read by any app with log access or through device logs.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.MainActivity.onCreate() → LooperThread.handler.dispatchMessage() → LooperThread.handler.handleMessage() → <android.util.Log: void d(String, String)>"
+    }
+  ]
+}

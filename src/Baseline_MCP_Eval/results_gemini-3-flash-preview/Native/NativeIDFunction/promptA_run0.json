@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "f9d5dba507a05bff1c356bd6ca596796b8dbe563dfa610f5e9f764d559252185",
+  "execution_time_seconds": 80.43,
+  "total_time_seconds": 80.43,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is retrieved, passed through the native method cFuncRetString which returns it, and the resulting string is concatenated into a message sent via SMS to a hardcoded number.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain$1: void onClick(android.view.View)> → <mod.ndk.ActMain: java.lang.String cFuncRetString(java.lang.String)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is retrieved, passed through the native method cFuncModString which prepends 'PADDING_' to it and returns it, and the resulting string is concatenated into a message sent via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain$1: void onClick(android.view.View)> → <mod.ndk.ActMain: java.lang.String cFuncModString(java.lang.String)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is passed to the native method cFuncRetString, which internally logs the sensitive data to Logcat using the native __android_log_print function.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain$1: void onClick(android.view.View)> → <mod.ndk.ActMain: java.lang.String cFuncRetString(java.lang.String)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is passed to the native method cFuncModString, which internally logs the sensitive data to Logcat using the native __android_log_print function.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain$1: void onClick(android.view.View)> → <mod.ndk.ActMain: java.lang.String cFuncModString(java.lang.String)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

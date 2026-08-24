@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "9712025b163ce768306601411965997fc0830a4b67ffdf1df1ac422d63a013a2",
+  "execution_time_seconds": 83.75,
+  "total_time_seconds": 83.75,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves user-provided password data from an EditText component. This sensitive information is then used in a comparison (equals) that determines whether ClassA or ClassB is instantiated. Both classes implement an interface with a leakInfo method that writes different messages to the system log. Consequently, the sensitive input determines the observable log output, creating an implicit information leak.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.ImplicitFlow3: void leakData(android.view.View)> → <de.ecspride.ImplicitFlow3$ClassA: void leakInfo()> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "This path represents the alternative branch of the implicit flow where the user-provided password does not match the expected string, leading to the instantiation of ClassB and a different corresponding log message.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.ImplicitFlow3: void leakData(android.view.View)> → <de.ecspride.ImplicitFlow3$ClassB: void leakInfo()> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

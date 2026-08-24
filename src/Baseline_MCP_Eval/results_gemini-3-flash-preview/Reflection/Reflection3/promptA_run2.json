@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9d75b3cecc84c446e9d91008fbcaebde79cede7f4f2c0e442e977c575d665766",
+  "execution_time_seconds": 31.13,
+  "total_time_seconds": 31.13,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's IMEI using getDeviceId(), stores it in an instance of ReflectiveClass via a reflected call to setImei(), then retrieves it back using another reflected call to getImei(), and finally transmits the IMEI to a hardcoded phone number via an SMS message.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <de.ecspride.ReflectiveClass: void setImei(java.lang.String)> → <de.ecspride.ReflectiveClass: java.lang.String getImei()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

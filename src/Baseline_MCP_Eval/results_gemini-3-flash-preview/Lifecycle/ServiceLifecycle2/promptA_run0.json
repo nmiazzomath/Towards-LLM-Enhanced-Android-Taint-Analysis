@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4587bf36ef2e1f1b48a82fea0154af8c811dbf17753169e1840193c32f9735c3",
+  "execution_time_seconds": 60.34,
+  "total_time_seconds": 60.34,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID is retrieved via getDeviceId() and stored in the 'value' field of MyService during its first execution of onStartCommand. On a subsequent execution of onStartCommand (triggered by a second startService call in MainActivity), the previously stored device ID is passed to Log.i, leaking the sensitive data to the system log.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.service_lifecycle.MyService: int onStartCommand(android.content.Intent,int,int)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

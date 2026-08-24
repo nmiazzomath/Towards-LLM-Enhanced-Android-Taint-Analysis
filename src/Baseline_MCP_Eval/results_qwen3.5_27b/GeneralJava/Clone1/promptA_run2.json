@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "32596a90e0e3e02030824ed0505a2895807f43aa3515836af75562bcc5256ec0",
+  "execution_time_seconds": 47.24,
+  "total_time_seconds": 47.24,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The app obtains sensitive device IMEI via TelephonyManager.getDeviceId() (source). This tainted data is stored in a LinkedList, then cloned, retrieved, and finally logged via Log.i() (sink) which exposes the sensitive IMEI to Android's logcat, where it can be read by other apps or users with logcat access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.clone.MainActivity: void onCreate(android.os.Bundle)> [via list.add() → list.clone() → list2.get(0)] → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

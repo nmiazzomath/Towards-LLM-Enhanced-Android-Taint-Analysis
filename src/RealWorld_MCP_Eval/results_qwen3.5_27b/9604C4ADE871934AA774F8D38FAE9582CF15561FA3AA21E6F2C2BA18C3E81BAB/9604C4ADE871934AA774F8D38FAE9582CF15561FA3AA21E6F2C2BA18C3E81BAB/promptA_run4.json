@@ -1,0 +1,407 @@
+{
+  "apk_package": "com.wNewsfirst_16011662",
+  "apk_version": "1.0.2",
+  "analysis_summary": {
+    "total_sources": 8,
+    "total_sinks": 12,
+    "total_taint_flows": 15
+  },
+  "sources": [
+    {
+      "source_id": "SRC001",
+      "source_type": "device_identifier",
+      "class_name": "com.appsgeyser.sdk.deviceidparser.DeviceIdParser",
+      "method": "getAdvertisingIdInfo",
+      "description": "Retrieves Google Play Advertising ID using AdvertisingIdClient.getAdvertisingIdInfo(context)",
+      "api_call": "com.google.android.gms.ads.identifier.AdvertisingIdClient.getAdvertisingIdInfo()",
+      "data_collected": [
+        "advertising_id",
+        "limit_ad_tracking"
+      ]
+    },
+    {
+      "source_id": "SRC002",
+      "source_type": "device_identifier",
+      "class_name": "com.appsgeyser.sdk.deviceidparser.DeviceIdParser",
+      "method": "getAndroidId",
+      "description": "Retrieves Android ID using Settings.Secure.getString",
+      "api_call": "android.provider.Settings.Secure.getString(context.getContentResolver(), \"android_id\")",
+      "data_collected": [
+        "android_id"
+      ]
+    },
+    {
+      "source_id": "SRC003",
+      "source_type": "device_info",
+      "class_name": "com.appsgeyser.sdk.utils.DeviceInfoGetter",
+      "method": "getDeviceData",
+      "description": "Collects multiple device identifiers and hardware information",
+      "api_calls": [
+        "Build.MANUFACTURER",
+        "Build.DEVICE",
+        "Build.FINGERPRINT",
+        "Build.MODEL",
+        "TelephonyManager.getDeviceId()",
+        "TelephonyManager.getSubscriberId()"
+      ],
+      "data_collected": [
+        "manufacturer",
+        "device",
+        "fingerprint",
+        "model",
+        "IMEI",
+        "MSISDN"
+      ]
+    },
+    {
+      "source_id": "SRC004",
+      "source_type": "location",
+      "class_name": "com.onesignal.GMSLocationController",
+      "method": "GoogleApiClientListener.onConnected",
+      "description": "Retrieves device location using Google Fused Location Provider",
+      "api_call": "com.google.android.gms.location.FusedLocationApi.getLastLocation()",
+      "data_collected": [
+        "latitude",
+        "longitude",
+        "accuracy",
+        "timestamp"
+      ]
+    },
+    {
+      "source_id": "SRC005",
+      "source_type": "network_info",
+      "class_name": "com.onesignal.OSUtils",
+      "method": "getConnectType",
+      "description": "Retrieves network connection type and operator information",
+      "api_calls": [
+        "ConnectivityManager.getActiveNetworkInfo()",
+        "NetworkInfo.getSubtypeName()",
+        "TelephonyManager.getNetworkOperatorName()"
+      ],
+      "data_collected": [
+        "network_type",
+        "operator_name",
+        "wifi_status"
+      ]
+    },
+    {
+      "source_id": "SRC006",
+      "source_type": "bluetooth_beacon",
+      "class_name": "org.altbeacon.beacon.Beacon",
+      "method": "getBluetoothAddress",
+      "description": "Collects Bluetooth MAC addresses from detected beacons",
+      "data_collected": [
+        "bluetooth_mac_address",
+        "beacon_identifiers"
+      ]
+    },
+    {
+      "source_id": "SRC007",
+      "source_type": "install_id",
+      "class_name": "org.altbeacon.beacon.distance.ModelSpecificDistanceUpdater",
+      "method": "getInstallId",
+      "description": "Retrieves Android ID for beacon distance calculation configuration",
+      "api_call": "Settings.Secure.getString(context.getContentResolver(), \"android_id\")",
+      "data_collected": [
+        "android_id"
+      ]
+    },
+    {
+      "source_id": "SRC008",
+      "source_type": "app_usage",
+      "class_name": "com.yandex.metrica.impl.ob",
+      "method": "reportEvent",
+      "description": "Tracks user events and app usage metrics",
+      "api_call": "com.yandex.metrica.impl.ob.Dg.reportEvent(String)",
+      "data_collected": [
+        "event_name",
+        "session_duration",
+        "app_interactions"
+      ]
+    }
+  ],
+  "sinks": [
+    {
+      "sink_id": "SNK001",
+      "sink_type": "network_request",
+      "class_name": "com.onesignal.OneSignalRestClient",
+      "method": "GET/POST/PUT",
+      "description": "Sends HTTP requests to OneSignal API servers",
+      "target_url": "https://api.onesignal.com/",
+      "data_transmitted": [
+        "location",
+        "device_info",
+        "user_state",
+        "tags"
+      ]
+    },
+    {
+      "sink_id": "SNK002",
+      "sink_type": "network_request",
+      "class_name": "com.appsgeyser.sdk.server.StatController",
+      "method": "POST",
+      "description": "Sends analytics and tracking data to AppsGeyser servers",
+      "target_url": "https://stat.appsgeyser.com/",
+      "data_transmitted": [
+        "device_id",
+        "ad_id",
+        "installation_data"
+      ]
+    },
+    {
+      "sink_id": "SNK003",
+      "sink_type": "network_request",
+      "class_name": "org.altbeacon.beacon.distance.DistanceConfigFetcher",
+      "method": "GET",
+      "description": "Downloads beacon distance configuration from server with User-Agent containing device identifiers",
+      "target_url": "http://altbeacon.org/distance/...",
+      "data_transmitted": [
+        "android_id",
+        "device_model",
+        "package_name"
+      ]
+    },
+    {
+      "sink_id": "SNK004",
+      "sink_type": "network_request",
+      "class_name": "com.yandex.metrica.impl.ob.Yd",
+      "method": "POST",
+      "description": "Sends analytics data to Yandex Metrica servers",
+      "target_url": "https://mc.yandex.ru/",
+      "data_transmitted": [
+        "events",
+        "user_profile",
+        "revenue"
+      ]
+    },
+    {
+      "sink_id": "SNK005",
+      "sink_type": "network_request",
+      "class_name": "io.bidmachine.SessionTracker",
+      "method": "GET",
+      "description": "Sends ad tracking events to BidMachine servers",
+      "target_url": "various_ad_networks",
+      "data_transmitted": [
+        "ad_impressions",
+        "click_events",
+        "conversion_data"
+      ]
+    },
+    {
+      "sink_id": "SNK006",
+      "sink_type": "network_request",
+      "class_name": "com.google.firebase.messaging",
+      "method": "POST",
+      "description": "Firebase Cloud Messaging communication",
+      "target_url": "https://fcm.googleapis.com/",
+      "data_transmitted": [
+        "device_token",
+        "notification_data"
+      ]
+    },
+    {
+      "sink_id": "SNK007",
+      "sink_type": "file_write",
+      "class_name": "com.onesignal.OneSignalPrefs",
+      "method": "saveString",
+      "description": "Stores user state including location data in SharedPreferences",
+      "storage_location": "shared_prefs/onesignal.xml",
+      "data_stored": [
+        "user_location",
+        "user_state",
+        "session_data"
+      ]
+    },
+    {
+      "sink_id": "SNK008",
+      "sink_type": "network_request",
+      "class_name": "com.applovin.impl.mediation",
+      "method": "POST",
+      "description": "Sends device data to AppLovin ad network",
+      "target_url": "https://ad.xandr.com/",
+      "data_transmitted": [
+        "device_identifiers",
+        "location",
+        "app_info"
+      ]
+    },
+    {
+      "sink_id": "SNK009",
+      "sink_type": "network_request",
+      "class_name": "com.facebook.ads",
+      "method": "POST",
+      "description": "Sends event tracking data to Facebook Ads SDK",
+      "target_url": "https://graph.facebook.com/",
+      "data_transmitted": [
+        "event_name",
+        "device_id",
+        "user_actions"
+      ]
+    },
+    {
+      "sink_id": "SNK010",
+      "sink_type": "network_request",
+      "class_name": "com.ironsource.mediationsdk",
+      "method": "POST",
+      "description": "Sends tracking data to IronSource ad network",
+      "target_url": "https://api.ironsource.com/",
+      "data_transmitted": [
+        "device_id",
+        "app_events",
+        "session_data"
+      ]
+    },
+    {
+      "sink_id": "SNK011",
+      "sink_type": "network_request",
+      "class_name": "com.criteo.publisher",
+      "method": "GET",
+      "description": "Sends event data to Criteo advertising platform",
+      "target_url": "https://event.criteo.net/",
+      "data_transmitted": [
+        "device_id",
+        "event_type",
+        "context"
+      ]
+    },
+    {
+      "sink_id": "SNK012",
+      "sink_type": "network_request",
+      "class_name": "com.bytedance.sdk.openadsdk",
+      "method": "POST",
+      "description": "Sends analytics data to ByteDance/TikTok ad platform",
+      "target_url": "https://ssum.sina.com.cn/",
+      "data_transmitted": [
+        "device_id",
+        "ad_events",
+        "user_info"
+      ]
+    }
+  ],
+  "taint_flows": [
+    {
+      "flow_id": "FLOW001",
+      "source_id": "SRC001",
+      "sink_id": "SNK001",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Google Play Advertising ID collected and transmitted to OneSignal for user tracking and targeting"
+    },
+    {
+      "flow_id": "FLOW002",
+      "source_id": "SRC002",
+      "sink_id": "SNK001",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Android ID collected and transmitted to OneSignal for persistent device identification"
+    },
+    {
+      "flow_id": "FLOW003",
+      "source_id": "SRC004",
+      "sink_id": "SNK001",
+      "severity": "HIGH",
+      "data_type": "location",
+      "description": "Device GPS location collected and transmitted to OneSignal servers for location-based targeting"
+    },
+    {
+      "flow_id": "FLOW004",
+      "source_id": "SRC003",
+      "sink_id": "SNK002",
+      "severity": "CRITICAL",
+      "data_type": "device_identifier",
+      "description": "IMEI and MSISDN (SIM number) collected and sent to AppsGeyser - these are persistent unique identifiers"
+    },
+    {
+      "flow_id": "FLOW005",
+      "source_id": "SRC006",
+      "sink_id": "SNK003",
+      "severity": "MEDIUM",
+      "data_type": "location_and_identifier",
+      "description": "Bluetooth beacon MAC addresses and Android ID sent to beacon distance configuration server"
+    },
+    {
+      "flow_id": "FLOW006",
+      "source_id": "SRC007",
+      "sink_id": "SNK003",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Android ID transmitted in HTTP headers for beacon configuration"
+    },
+    {
+      "flow_id": "FLOW007",
+      "source_id": "SRC001",
+      "sink_id": "SNK004",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Advertising ID transmitted to Yandex Metrica for analytics and user profiling"
+    },
+    {
+      "flow_id": "FLOW008",
+      "source_id": "SRC004",
+      "sink_id": "SNK004",
+      "severity": "HIGH",
+      "data_type": "location",
+      "description": "GPS location sent to Yandex Metrica for location-based analytics"
+    },
+    {
+      "flow_id": "FLOW009",
+      "source_id": "SRC001",
+      "sink_id": "SNK005",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Advertising ID transmitted to BidMachine for ad attribution and tracking"
+    },
+    {
+      "flow_id": "FLOW010",
+      "source_id": "SRC001",
+      "sink_id": "SNK008",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Advertising ID sent to AppLovin ad network for user targeting"
+    },
+    {
+      "flow_id": "FLOW011",
+      "source_id": "SRC001",
+      "sink_id": "SNK009",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Advertising ID transmitted to Facebook for ad attribution and analytics"
+    },
+    {
+      "flow_id": "FLOW012",
+      "source_id": "SRC001",
+      "sink_id": "SNK010",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Advertising ID sent to IronSource for ad mediation and tracking"
+    },
+    {
+      "flow_id": "FLOW013",
+      "source_id": "SRC005",
+      "sink_id": "SNK001",
+      "severity": "MEDIUM",
+      "data_type": "network_info",
+      "description": "Mobile network operator information transmitted to OneSignal for device context"
+    },
+    {
+      "flow_id": "FLOW014",
+      "source_id": "SRC001",
+      "sink_id": "SNK011",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Advertising ID transmitted to Criteo for ad targeting"
+    },
+    {
+      "flow_id": "FLOW015",
+      "source_id": "SRC001",
+      "sink_id": "SNK012",
+      "severity": "HIGH",
+      "data_type": "device_identifier",
+      "description": "Advertising ID sent to ByteDance/TikTok for ad attribution"
+    }
+  ],
+  "apk_sha256": "9604c4ade871934aa774f8d38fae9582cf15561fa3aa21e6f2c2ba18c3e81bab",
+  "execution_time_seconds": 890.35,
+  "total_time_seconds": 890.35,
+  "attempt_count": 1
+}

@@ -1,0 +1,38 @@
+{
+  "apk_sha256": "ed225777387b5040c3744f916da51e50d44083fb2df422ec563e6f4342dd7704",
+  "execution_time_seconds": 340.87,
+  "total_time_seconds": 340.87,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.OkHttpClient: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call newCall(com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Request)>",
+      "reasoning": "The application retrieves the device ID using TelephonyManager.getDeviceId() within AndroidManagerImpl.getImei(). This sensitive identifier is then embedded into a URL string in SendArbbackTask.doInBackground() and transmitted to an external server via OkHttpClient.",
+      "full_path": "TelephonyManager.getDeviceId() → AndroidManagerImpl.getImei() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → OkHttpClient.newCall()"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.OkHttpClient: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call newCall(com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Request)>",
+      "reasoning": "The Android ID is retrieved via Settings.Secure.getString() and converted into a UUID in TestIdManagerImpl.getTestId(1). This derived unique identifier is then embedded into a tracking URL in SendArbbackTask.doInBackground() and sent over the network.",
+      "full_path": "Settings.Secure.getString() → TestIdManagerImpl.getTestId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → OkHttpClient.newCall()"
+    },
+    {
+      "source": "<android.net.wifi.WifiInfo: java.lang.String getMacAddress()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.OkHttpClient: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call newCall(com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Request)>",
+      "reasoning": "The device's Wi-Fi MAC address is accessed via WifiInfo.getMacAddress() and transformed into a UUID in TestIdManagerImpl.getTestId(2). This identifier is subsequently included as a parameter in a network request initiated by SendArbbackTask.doInBackground().",
+      "full_path": "WifiInfo.getMacAddress() → TestIdManagerImpl.getTestId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → OkHttpClient.newCall()"
+    },
+    {
+      "source": "<android.bluetooth.BluetoothAdapter: java.lang.String getAddress()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.OkHttpClient: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call newCall(com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Request)>",
+      "reasoning": "The Bluetooth hardware address is obtained through BluetoothAdapter.getAddress() and converted to a UUID in TestIdManagerImpl.getTestId(3). The application then leaks this persistent identifier by appending it to a URL in SendArbbackTask.doInBackground() which is then requested from a remote server.",
+      "full_path": "BluetoothAdapter.getAddress() → TestIdManagerImpl.getTestId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → OkHttpClient.newCall()"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.OkHttpClient: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call newCall(com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Request)>",
+      "reasoning": "The Google Advertising ID (GAID) is retrieved via reflection from AdvertisingIdClient.getId() in GoogleManagerImpl.getAdvId(). This ID is embedded into a tracking URL in SendArbbackTask.doInBackground() and transmitted over the network via the OkHttpClient sink.",
+      "full_path": "AdvertisingIdClient$Info.getId() → GoogleManagerImpl.getAdvId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → OkHttpClient.newCall()"
+    }
+  ]
+}

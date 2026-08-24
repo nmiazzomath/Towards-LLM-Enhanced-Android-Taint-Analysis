@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "7cad8b1a8ef2e835fe245b0cd9118a984a25aa339c204e4e4f3bf108b1b131cd",
+  "execution_time_seconds": 75.86,
+  "total_time_seconds": 75.86,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI is obtained via TelephonyManager.getDeviceId() in HeadlinesFragment.onListItemClick(), then passed as the second parameter (imei) to the callback method onArticleSelected(). MainActivity.onArticleSelected() forwards this tainted value to ArticleFragment.updateArticleView(), which logs the IMEI using Log.i(\"DroidBench\", value), exposing the sensitive device identifier to the system log.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.fragments.HeadlinesFragment.onListItemClick() → edu.mit.fragments.HeadlinesFragment.OnHeadlineSelectedListener.onArticleSelected() → edu.mit.fragments.MainActivity.onArticleSelected() → edu.mit.fragments.ArticleFragment.updateArticleView() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

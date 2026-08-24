@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4b19b169012196405e8d743ec312e421572df20e5a53d4dc299259b73833ff68",
+  "execution_time_seconds": 60.37,
+  "total_time_seconds": 60.37,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getSubscriberId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, PendingIntent, String, PendingIntent, PendingIntent)>",
+      "reasoning": "In onSaveInstanceState(), getSubscriberId() retrieves the user's MSISDN (phone number) and stores it in field 's'. In onRestoreInstanceState(), the tainted value from field 's' is passed as the message content to sendTextMessage(), transmitting sensitive PII via SMS to +49 1234.",
+      "full_path": "<android.telephony.TelephonyManager: String getSubscriberId()> → de.ecspride.MainActivity.onSaveInstanceState() → de.ecspride.MainActivity.s → de.ecspride.MainActivity.onRestoreInstanceState() → <android.telephony.SmsManager: void sendTextMessage(String, PendingIntent, String, PendingIntent, PendingIntent)>"
+    }
+  ]
+}

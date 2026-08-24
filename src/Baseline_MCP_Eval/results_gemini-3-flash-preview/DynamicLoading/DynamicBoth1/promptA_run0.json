@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "009ab3254991d1acc08684e3d5dbec24cb88836e1a2bb7049082c885869c4477",
+  "execution_time_seconds": 120.37,
+  "total_time_seconds": 120.37,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application dynamically loads 'edu.wayne.cs.ChildClass' from an asset file. It then calls the 'source' method on an instance of this class, which (given the READ_PHONE_STATE permission) retrieves the device ID. This tainted string is then passed to the 'sink' method of the same class, which logs it using Log.d.",
+      "full_path": "android.telephony.TelephonyManager: java.lang.String getDeviceId() → edu.wayne.cs.ChildClass: java.lang.String source(android.content.Context) → edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle) → edu.wayne.cs.ChildClass: void sink(java.lang.String) → android.util.Log: int d(java.lang.String,java.lang.String)"
+    }
+  ]
+}

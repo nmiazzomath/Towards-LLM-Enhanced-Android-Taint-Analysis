@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e7fb23b904d19657297824ac8b0b34bc485b7cbdd46f30323812ec17dac27ad0",
+  "execution_time_seconds": 77.75,
+  "total_time_seconds": 77.75,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager:getDeviceId():Ljava/lang/String;>",
+      "sink": "<android.telephony.gsm.SmsManager:sendTextMessage(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/app/PendingIntent;Landroid/app/PendingIntent;)V>",
+      "reasoning": "MainActivity retrieves the device IMEI via TelephonyManager.getDeviceId() using reflection, stores it in a local variable, passes it via an Intent extra 'imeino' to Activity2, where Activity2 extracts it through send.take() method and passes the tainted IMEI to SmsManager.sendTextMessage() which transmits the sensitive device identifier via SMS to phone number '555-4'.",
+      "full_path": "<android.telephony.TelephonyManager:getDeviceId():Ljava/lang/String;> → <com.example.sinkintentonly.MainActivity:onCreate(Landroid/os/Bundle;)V> → <com.example.sinkintentonly.Activity2:onCreate(Landroid/os/Bundle;)V> → <com.example.sinkintentonly.send:take(Landroid/content/Intent;)Ljava/lang/String;> → <android.telephony.gsm.SmsManager:sendTextMessage(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Landroid/app/PendingIntent;Landroid/app/PendingIntent;)V>"
+    }
+  ]
+}

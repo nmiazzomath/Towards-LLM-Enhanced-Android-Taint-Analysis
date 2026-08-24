@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "38561ca725f4206fbf133446294c7368b286df9710cc9b8f36e29c45fbbc07f2",
+  "execution_time_seconds": 52.13,
+  "total_time_seconds": 52.13,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID (IMEI) is obtained via TelephonyManager.getDeviceId() in the clickOnButton3 method and is immediately logged using Log.i().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is retrieved in clickOnButton3 and stored in the 'imei' field of the Button2 class. When the user clicks button1, the onClick method of the registered listener retrieves this tainted value and transmits it via an SMS message.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <de.ecspride.Button2$1: void onClick(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID is retrieved in clickOnButton3 and stored in the 'imei' field of the Button2 class. When the user clicks button1, the onClick method of the registered listener retrieves this tainted value and logs it.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <de.ecspride.Button2$1: void onClick(android.view.View)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

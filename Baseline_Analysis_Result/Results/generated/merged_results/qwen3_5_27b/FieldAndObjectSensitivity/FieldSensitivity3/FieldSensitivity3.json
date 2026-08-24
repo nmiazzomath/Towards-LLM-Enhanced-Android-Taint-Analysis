@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "94df28fb62b203dc3650946a42dd21ca1705802f99f4c65df394f6951307e941",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getsimserialnumber()>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string, java.lang.string, java.lang.string, android.app.pendingintent, android.app.pendingintent)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getsimserialnumber()> → de.ecspride.datacontainer.setsecret(java.lang.string) → de.ecspride.datacontainer.getsecret() → <android.telephony.smsmanager: void sendtextmessage(java.lang.string, java.lang.string, java.lang.string, android.app.pendingintent, android.app.pendingintent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.922
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

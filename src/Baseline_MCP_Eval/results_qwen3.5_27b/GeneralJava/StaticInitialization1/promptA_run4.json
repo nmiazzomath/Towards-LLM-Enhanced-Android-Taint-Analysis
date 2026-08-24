@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "2b4363a9412333a57b737140254b4e746a583aa873190e9d8c8032a78ce5a0d6",
+  "execution_time_seconds": 90.61,
+  "total_time_seconds": 90.61,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingResult, android.app.PendingResult)>",
+      "reasoning": "In MainActivity.onCreate(), the device ID (IMEI) is obtained from TelephonyManager.getDeviceId() and stored in the static field MainActivity.im. This tainted data is then accessed in StaticInitClass1's static initializer, where it is passed as the message body parameter to SmsManager.sendTextMessage(), which transmits the sensitive device identifier via SMS to an external recipient (+49 1234).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <de.ecspride.MainActivity$StaticInitClass1: void <clinit>()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingResult, android.app.PendingResult)>"
+    }
+  ]
+}

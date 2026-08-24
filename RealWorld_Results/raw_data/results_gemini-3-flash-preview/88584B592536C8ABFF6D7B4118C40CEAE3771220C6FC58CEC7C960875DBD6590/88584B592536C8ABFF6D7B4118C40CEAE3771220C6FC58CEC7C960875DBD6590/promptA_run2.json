@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "88584b592536c8abff6d7b4118c40ceae3771220c6fc58cec7c960875dbd6590",
+  "execution_time_seconds": 153.28,
+  "total_time_seconds": 153.28,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The application retrieves the device IMEI/ID using TelephonyManager.getDeviceId() via AndroidManagerImpl.getImei(). This sensitive hardware identifier is then embedded into a URL and transmitted to an external server by RequestManagerImpl.sendRequest().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl.getImei() → ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask.doInBackground() → ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl.sendRequest(java.lang.String)"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The application retrieves the Google Advertising ID (GAID) using the AdvertisingIdClient API via GoogleManagerImpl.getAdvId(). This identifier is included in the URL parameters of network requests sent to an external server via RequestManagerImpl.sendRequest().",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()> → ru.FoodSoul.SpbMakisu.sdk.manager.google.GoogleManagerImpl.getAdvId() → ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask.doInBackground() → ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl.sendRequest(java.lang.String)"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is retrieved and then logged to the Android system log using Log.d (via LogUtils.debug and CryoLogger.log) when constructing the request URL in SendArbbackTask.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl.getImei() → ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask.doInBackground() → ru.FoodSoul.SpbMakisu.sdk.utils.LogUtils.debug(java.lang.String,java.lang.Object[]) → ru.FoodSoul.SpbMakisu.sdk.utils.logger.CryoLogger.log(int,java.lang.String,java.lang.Throwable,java.lang.Object[]) → android.util.Log.d(java.lang.String,java.lang.String)"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.io.FileWriter: void write(java.lang.String)>",
+      "reasoning": "The device IMEI is retrieved and then written to a local log file on the device's filesystem via CryoLogger.log, which uses a FileWriter to persist log messages.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl.getImei() → ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask.doInBackground() → ru.FoodSoul.SpbMakisu.sdk.utils.LogUtils.debug(java.lang.String,java.lang.Object[]) → ru.FoodSoul.SpbMakisu.sdk.utils.logger.CryoLogger.log(int,java.lang.String,java.lang.Throwable,java.lang.Object[]) → java.io.FileWriter.write(java.lang.String)"
+    }
+  ]
+}

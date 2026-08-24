@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "943f8551ca6810832a08f30c7c1b73450a26267466b0f478755c51b35714ec70",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string,java.lang.string,java.lang.string,android.app.pendingintent,android.app.pendingintent)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <com.example.intentonly.mainactivity: void oncreate(android.os.bundle)> → <java.lang.reflect.constructor: java.lang.object newinstance(java.lang.object[])> → <java.lang.reflect.method: java.lang.object invoke(java.lang.object,java.lang.object[])> → <android.content.intent: java.lang.string getstringextra(java.lang.string)> → <android.telephony.smsmanager: void sendtextmessage(java.lang.string,java.lang.string,java.lang.string,android.app.pendingintent,android.app.pendingintent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.818
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

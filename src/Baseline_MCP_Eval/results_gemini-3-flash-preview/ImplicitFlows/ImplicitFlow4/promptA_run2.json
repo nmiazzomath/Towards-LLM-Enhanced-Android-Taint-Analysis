@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "5f21ff8b97d1418cb3e4a09049d8ede86a069c8397cbc34f44433eefa2748598",
+  "execution_time_seconds": 112.33,
+  "total_time_seconds": 112.33,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The user-entered password is retrieved from an EditText field and passed to the lookup method for comparison. The result of this comparison determines whether 'password correct' or 'password not correct' is logged, implicitly leaking the password's validity through the Log.i sink.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.ImplicitFlow4: void checkUsernamePassword(android.view.View)> → <de.ecspride.ImplicitFlow4: boolean lookup(java.lang.String,java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The user-entered username is retrieved from an EditText field and used in the lookup method. If the username does not match a hardcoded value, an exception is thrown, resulting in the log message 'username not available'. This constitutes an implicit flow leak regarding the username's validity.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.ImplicitFlow4: void checkUsernamePassword(android.view.View)> → <de.ecspride.ImplicitFlow4: boolean lookup(java.lang.String,java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

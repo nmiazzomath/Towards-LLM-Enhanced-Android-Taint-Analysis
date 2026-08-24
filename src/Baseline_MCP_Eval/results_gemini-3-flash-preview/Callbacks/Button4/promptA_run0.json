@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "55618cbe77d5ebf9176f2736f17c0d729378a759165a30b114486873483e8ee2",
+  "execution_time_seconds": 56.20,
+  "total_time_seconds": 56.20,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device's IMEI (sensitive data) is retrieved using TelephonyManager.getDeviceId() in the onCreate() method and stored in a static field named 'imei'. When the user interacts with the UI button, the sendMessage() method is invoked via an onClick handler. This method reads the stored IMEI from the static field and transmits it to an external phone number ('+49') using the SmsManager.sendTextMessage() method, constituting a data leakage path.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button4: void onCreate(android.os.Bundle)> → <de.ecspride.Button4: void sendMessage(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

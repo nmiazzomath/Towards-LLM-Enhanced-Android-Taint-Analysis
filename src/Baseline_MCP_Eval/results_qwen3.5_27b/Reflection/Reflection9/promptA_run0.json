@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4685ab837ad1f00261368e1a76ea4c4d68884a5ce2ba9e2e6fb2950c21469256",
+  "execution_time_seconds": 102.66,
+  "total_time_seconds": 102.66,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "In MainActivity.onCreate(), the device ID (IMEI) obtained from TelephonyManager.getDeviceId() is stored in BaseClass.imei field. Using reflection, this tainted IMEI value is passed as a parameter to ConcreteClass.foo() method, which then logs it via android.util.Log.d(), exposing the sensitive device identifier to logcat where it can be observed by external parties.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.wayne.cs.MainActivity.onCreate() → edu.wayne.cs.ConcreteClass.foo() → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

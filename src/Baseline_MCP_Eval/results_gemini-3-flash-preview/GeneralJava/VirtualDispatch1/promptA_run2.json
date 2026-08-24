@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "931869a4027306e41b627324ede694f77a882e14075525cd703769b1ae8f1b02",
+  "execution_time_seconds": 98.42,
+  "total_time_seconds": 98.42,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is retrieved via getDeviceId() in onCreate and stored in the 'imei' field. When clickButton is called, this sensitive data is passed to the DataLeak constructor, which stores it in the 'data' field of the NoDataLeak superclass. Finally, the logData() method of the DataLeak class is called, which retrieves the IMEI via super.getData() and leaks it to the system log using Log.i.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.VirtualDispatch1: void onCreate(android.os.Bundle)> → <de.ecspride.VirtualDispatch1: void clickButton(android.view.View)> → <de.ecspride.DataLeak: void <init>(java.lang.String)> → <de.ecspride.NoDataLeak: void <init>(java.lang.String)> → <de.ecspride.DataLeak: void logData()> → <de.ecspride.NoDataLeak: java.lang.String getData()> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "d29cc58986f22c0e3c576346b09e5e91ec829e3147443a5cef995cb94712dd1a",
+  "execution_time_seconds": 54.32,
+  "total_time_seconds": 54.32,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device IMEI (sensitive identifier) is obtained via TelephonyManager.getDeviceId() in ApplicationLifecyle1.onCreate(), stored in the static field imei, then retrieved and sent via SMS in MainActivity.onResume() using SmsManager.sendTextMessage(). The sensitive device identifier is transmitted externally without sanitization.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ApplicationLifecyle1.onCreate() → de.ecspride.ApplicationLifecyle1.imei (static field) → de.ecspride.MainActivity.onResume() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

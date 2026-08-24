@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "08478bcc28cfe14c0d55913b88a5b0e792272094a2da9619b7b720041da76418",
+  "execution_time_seconds": 68.56,
+  "total_time_seconds": 68.56,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI returned by getDeviceId() is stored in variable 'imei'. The while loop analyzes 'imei' to compute 'zeroPos', which is then used to extract a substring from 'msg' creating 'newImei'. This tainted 'newImei' is passed as the second argument to Log.d() which logs it externally.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The IMEI returned by getDeviceId() is stored in variable 'imei'. The while loop analyzes 'imei' to compute 'zeroPos', which is then used to extract a substring from 'msg' creating 'newImei'. This tainted 'newImei' is passed as the third argument (message content) to SmsManager.sendTextMessage() which transmits it via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

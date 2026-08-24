@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "d6ad89e8fbef3d44131e8f7337cc193cdabd2d9730ada36b54269cf61c4be397",
+  "execution_time_seconds": 55.13,
+  "total_time_seconds": 55.13,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI (sensitive PII) is retrieved via getDeviceId(), stored in the 'imei' variable, then passed to Formatter.format() which writes it to a StringBuffer. The StringBuffer's toString() result containing the IMEI is then passed to Log.i(), which outputs the sensitive data to the Android system log where it can be intercepted by other applications or users with log access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <java.util.Formatter: java.util.Formatter format(java.lang.String, java.lang.Object...)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

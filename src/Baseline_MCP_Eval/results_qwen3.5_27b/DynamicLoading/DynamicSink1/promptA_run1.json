@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "d398348e2d9dec9d69a9296de03a07c44319ed1d0be4c97207c7ef454a32dcf1",
+  "execution_time_seconds": 36.91,
+  "total_time_seconds": 36.91,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The MainActivity.onCreate() method calls TelephonyManager.getDeviceId() to retrieve the device's IMEI/IMSI identifier, which is sensitive private data. This tainted data is stored in variable 'info' and passed directly to ParentClass.sink(info). The sink method then calls Log.d() which writes the sensitive device identifier to Android logcat, where it can be intercepted via ADB or read by other applications with logcat permissions.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.wayne.cs.MainActivity.onCreate() → edu.wayne.cs.ParentClass.sink() → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

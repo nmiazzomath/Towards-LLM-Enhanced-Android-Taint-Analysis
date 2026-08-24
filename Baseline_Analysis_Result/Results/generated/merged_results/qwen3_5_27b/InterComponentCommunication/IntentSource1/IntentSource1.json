@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "7c82df959493443dfe828331aef807b56f46170f17c99798441111ddb3d3a32a",
+  "results": [
+    {
+      "source": "<android.content.intent: android.os.bundle getextras()>",
+      "sink": "<android.util.log: int i(java.lang.string, java.lang.string)>",
+      "reason": "<android.content.intent: android.os.bundle getextras()> → <android.os.bundle: java.lang.object get(java.lang.string)> → lu.uni.snt.serval.intentsource1.onactivityresult(int,int,android.content.intent) → <android.util.log: int i(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.787
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

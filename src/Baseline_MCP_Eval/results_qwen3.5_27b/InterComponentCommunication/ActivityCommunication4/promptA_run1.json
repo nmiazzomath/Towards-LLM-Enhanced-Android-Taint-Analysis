@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "353e7048c53ae1fa9f53b7f4d4094ec97ce926381cb9fa42ed141c8b1daead2b",
+  "execution_time_seconds": 46.19,
+  "total_time_seconds": 46.19,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() method returns the device's IMEI (sensitive identifier). In OutFlowActivity.onCreate(), this tainted data is stored in variable 'imei', then passed to Intent.putExtra(\"DroidBench\", imei) and sent via startActivity(). InFlowActivity.onCreate() receives the Intent, extracts the tainted IMEI via getExtraString(\"DroidBench\"), and passes it directly to Log.i() which logs the sensitive data to the system log, creating a data leakage vulnerability.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_concat_action_string.OutFlowActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: android.content.Intent putExtra(java.lang.String, java.lang.String)> → <android.app.Activity: void startActivity(android.content.Intent)> → <edu.mit.icc_concat_action_string.InFlowActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: java.lang.String getExtraString(java.lang.String)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

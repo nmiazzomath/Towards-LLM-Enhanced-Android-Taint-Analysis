@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8f2d9616fe10f7a0155df2cc500f1ba79fa33373b764157a3ae4683605389541",
+  "execution_time_seconds": 116.11,
+  "total_time_seconds": 116.11,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Intent: void putExtra(java.lang.String, java.lang.String)>",
+      "reasoning": "The TelephonyManager.getDeviceId() method returns the device's unique identifier (IMEI), which is sensitive data. This tainted device ID is stored in a String variable 'deviceId' and then passed to Intent.putExtra() as the value for the 'id' extra parameter. The Intent is subsequently started with startActivity() to transmit this sensitive data to another activity. Since the target activity class is dynamically specified by user input from an EditText field, this creates a data leakage vulnerability where the device identifier can be sent to arbitrary components.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.IntentSink2: void startIntent(android.view.View)> → <android.content.Intent: void putExtra(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "743f56c2a0a3ebc60c59762a068679fc78160e7c58d136f2c3a63aae4a5050b5",
+  "execution_time_seconds": 64.02,
+  "total_time_seconds": 64.02,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The sensitive device ID is retrieved via TelephonyManager.getDeviceId() and stored in the class field 'imei' during the onLowMemory() callback. Because the logging of this field occurs at the beginning of the same callback before it is updated, the tainted data is leaked to the system log only during subsequent invocations of onLowMemory().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.event_ordering.MainActivity: void onLowMemory()> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

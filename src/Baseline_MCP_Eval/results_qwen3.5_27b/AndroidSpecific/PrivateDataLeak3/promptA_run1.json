@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "da460f21321c85ccc8ee4f33596dfc78a1f5cc1ea80c4e385431c97396f0a673",
+  "execution_time_seconds": 55.01,
+  "total_time_seconds": 55.01,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.Parcelable, android.os.Parcelable)>",
+      "reasoning": "The device IMEI obtained from TelephonyManager.getDeviceId() is stored to a file (out.txt) in onCreate(). In onResume(), the file content is read back and transmitted via SMS to external number +49 using SmsManager.sendTextMessage(). This constitutes unauthorized exfiltration of device identifier.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.MainActivity.onCreate() → FileOutputStream.write() → FileInputStream.read() → de.ecspride.MainActivity.onResume() → <android.telephony.SmsManager: void sendTextMessage(String, String, String, Parcelable, Parcelable>>"
+    }
+  ]
+}

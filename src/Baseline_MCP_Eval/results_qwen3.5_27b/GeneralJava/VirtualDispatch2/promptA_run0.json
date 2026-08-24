@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e3badffc3982b93a8fa65b1ef908d91b713fa10066bb0ba8578fb258ec62c97c",
+  "execution_time_seconds": 68.48,
+  "total_time_seconds": 68.48,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.os.PendingIntent,android.os.PendingIntent)>",
+      "reasoning": "The getDeviceId() method in B.f() returns the device's IMEI/MEID (sensitive data). This tainted data flows through B.f() which is invoked via dynamic dispatch when Test.method() is called with a B instance (polymorphically assigned to reference type A). The tainted device identifier is then passed as the message parameter to SmsManager.sendTextMessage() which transmits it via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.dynamic_dispatch.B: java.lang.String f()> → <edu.mit.dynamic_dispatch.Test: java.lang.String method(edu.mit.dynamic_dispatch.A)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.os.PendingIntent,android.os.PendingIntent)>"
+    }
+  ]
+}

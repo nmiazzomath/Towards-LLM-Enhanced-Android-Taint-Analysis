@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "dd5f23a2e18bed4108cf19a0bdcaf59453bf49cd27111fec3210ad585f1c1d85",
+  "execution_time_seconds": 75.76,
+  "total_time_seconds": 75.76,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.lang.PendingIntent, java.lang.PendingIntent)>",
+      "reasoning": "The app retrieves the device's IMEI (a unique hardware identifier) via TelephonyManager.getDeviceId() in onCreate(), stores it in the 'imei' field, then a scheduled TimerTask reads this tainted value and transmits it via SMS to an external phone number (+49 1234) using SmsManager.sendTextMessage() without any sanitization or user consent.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.onCreate() → (field: imei) → de.ecspride.MainActivity.MyTask.run() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.lang.PendingIntent, java.lang.PendingIntent)>"
+    }
+  ]
+}

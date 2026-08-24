@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "4c4773cc9a5a4ccc5a6f815bca3735adcf2e385708c2883120cae85b76041a6b",
+  "results": [
+    {
+      "source": "<android.widget.edittext: android.text.editable gettext()>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.widget.edittext: android.text.editable gettext()> → <de.ecspride.implicitflow2: void checkpassword(android.view.view)> → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.987
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

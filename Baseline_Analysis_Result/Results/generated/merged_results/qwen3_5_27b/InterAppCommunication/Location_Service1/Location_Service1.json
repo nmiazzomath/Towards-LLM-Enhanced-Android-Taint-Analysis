@@ -1,0 +1,37 @@
+{
+  "apk_sha256": "93e3daad559e6af22e0981ca45df9991edc181544bafde7e7f960bac032d56ee",
+  "results": [
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<android.content.context: void startactivity(android.content.intent)>",
+      "reason": "<android.location.location: double getlatitude()> → <com.example.location_service.locationservice: void onlocationchanged(android.location.location)> → <com.example.location_service.locationservice: java.lang.string loc> → <com.example.location_service.locationservice: void ondestroy()> → <android.content.context: void startactivity(android.content.intent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.823
+    },
+    {
+      "source": "<android.location.location: double getlongitude()>",
+      "sink": "<android.content.context: void startactivity(android.content.intent)>",
+      "reason": "<android.location.location: double getlongitude()> → <com.example.location_service.locationservice: void onlocationchanged(android.location.location)> → <com.example.location_service.locationservice: java.lang.string loc> → <com.example.location_service.locationservice: void ondestroy()> → <android.content.context: void startactivity(android.content.intent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.824
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

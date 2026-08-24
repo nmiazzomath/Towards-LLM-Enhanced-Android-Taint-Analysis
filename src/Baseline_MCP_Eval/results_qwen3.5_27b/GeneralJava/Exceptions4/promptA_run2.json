@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "079738c519851031ab2bd995f58ff743af11cc35f3dc70785acb07496203dd10",
+  "execution_time_seconds": 64.98,
+  "total_time_seconds": 64.98,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager:void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "In de.ecspride.Exceptions4.onCreate(), the device ID (IMEI) obtained from TelephonyManager.getDeviceId() is stored in variable 'imei', then passed to RuntimeException constructor. The exception is caught and ex.getMessage() retrieves the tainted device ID, which is then sent externally via SmsManager.sendTextMessage() to phone number +49 1234.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → de.ecspride.Exceptions4.onCreate(android.os.Bundle) → java.lang.RuntimeException.<init>(java.lang.String) → java.lang.Exception.getMessage() → <android.telephony.SmsManager:void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

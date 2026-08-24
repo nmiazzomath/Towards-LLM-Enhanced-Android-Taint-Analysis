@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "b248ad2cde9f8c91454ed27b045ded87d888ba0bb1aef356fb63b4d36111bf0d",
+  "execution_time_seconds": 42.59,
+  "total_time_seconds": 42.59,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingResult, android.os.PendingResult)>",
+      "reasoning": "The TelephonyManager.getDeviceId() method retrieves the device's unique identifier (IMEI/MEID), which is sensitive privacy data. This tainted data is assigned to the 'message' variable in MainActivity.onCreate() (through a ternary expression where 33 == b evaluates to false since b = 76). The tainted 'message' variable containing the device ID is then passed as an argument to the sendSMS() helper method, which subsequently passes it directly to SmsManager.sendTextMessage() that transmits the sensitive device identifier via SMS to the hardcoded phone numbers.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.onCreate() → de.ecspride.MainActivity.sendSMS() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingResult, android.os.PendingResult)>"
+    }
+  ]
+}

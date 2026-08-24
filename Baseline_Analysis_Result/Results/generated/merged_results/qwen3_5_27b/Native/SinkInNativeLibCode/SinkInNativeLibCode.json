@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "ebf217a347d54f5a68dbc14491b1b915978390a18f0cfd17515640ef4c9f9ccf",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<mod.ndk.actmain: void cfuncsenddata(java.lang.string)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <mod.ndk.actmain: void cfuncsenddata(java.lang.string)> → write() syscall to 192.168.43.148:80",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.824
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

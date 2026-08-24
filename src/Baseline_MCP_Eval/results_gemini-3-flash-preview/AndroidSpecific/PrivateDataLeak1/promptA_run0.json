@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "execution_time_seconds": 92.15,
+  "total_time_seconds": 92.15,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "Sensitive user input (password) is retrieved from an EditText field in onRestart, stored within a User/Password object hierarchy, subsequently retrieved in sendMessage, obfuscated, and leaked via an SMS message.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → de.ecspride.PrivateDateLeakage.onRestart() → de.ecspride.data.User.<init>(java.lang.String, java.lang.String) → de.ecspride.data.Password.<init>(java.lang.String) → de.ecspride.PrivateDateLeakage.sendMessage(android.view.View) → de.ecspride.PrivateDateLeakage.getPassword() → de.ecspride.data.Password.getPassword() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

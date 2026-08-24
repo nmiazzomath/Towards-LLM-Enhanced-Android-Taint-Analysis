@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "40a67d4aaf9610a055bfee659b434464f06510a456e01ee3b25cacce3de521db",
+  "execution_time_seconds": 66.12,
+  "total_time_seconds": 66.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application obtains the device's unique identifier (IMEI) using TelephonyManager.getDeviceId() and stores it in the 'imei' field of a BaseClass instance (dynamically instantiated as ConcreteClass). This tainted data is then passed as the message body to SmsManager.sendTextMessage(), which transmits the sensitive identifier to a hardcoded phone number via SMS.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → de.ecspride.MainActivity.onCreate(android.os.Bundle) → android.telephony.SmsManager.sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)"
+    }
+  ]
+}

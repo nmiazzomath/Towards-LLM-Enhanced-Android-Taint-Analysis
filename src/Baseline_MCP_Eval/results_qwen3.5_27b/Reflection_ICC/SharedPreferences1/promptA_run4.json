@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "8eb019569c8f53af32273fcd25b73b32ad41280259c7b80d910101f0a09efde2",
+  "execution_time_seconds": 71.55,
+  "total_time_seconds": 71.55,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "The IMEI obtained from getDeviceId() is passed to write.write_pref() which stores it in SharedPreferences, then read.leak() retrieves it and passes it directly to Log.i() for logging without sanitization.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <edu.mit.shared_preferences.write: void write_pref(SharedPreferences, String)> → <edu.mit.shared_preferences.read: String leak(SharedPreferences)> → <android.util.Log: int i(String, String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.widget.Toast: Toast makeText(Context, CharSequence, int)>",
+      "reasoning": "The IMEI from getDeviceId() flows through write.write_pref() to SharedPreferences storage, is retrieved by read.leak(), and is concatenated with a string then displayed publicly via Toast.makeText().",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <edu.mit.shared_preferences.write: void write_pref(SharedPreferences, String)> → <edu.mit.shared_preferences.read: String leak(SharedPreferences)> → <edu.mit.shared_preferences.AnotherActivity: void onCreate(Bundle)> → <android.widget.Toast: Toast makeText(Context, CharSequence, int)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int d(String, String)>",
+      "reasoning": "The IMEI retrieved by getDeviceId() is stored in SharedPreferences via write.write_pref(), retrieved by read.leak(), and passed to Log.d() for logging without any sanitization.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <edu.mit.shared_preferences.write: void write_pref(SharedPreferences, String)> → <edu.mit.shared_preferences.read: String leak(SharedPreferences)> → <edu.mit.shared_preferences.AnotherActivity: void onCreate(Bundle)> → <android.util.Log: int d(String, String)>"
+    }
+  ]
+}

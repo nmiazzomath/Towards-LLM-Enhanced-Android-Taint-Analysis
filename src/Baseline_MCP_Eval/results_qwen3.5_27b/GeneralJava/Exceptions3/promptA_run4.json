@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e7d47b421ddcc4d6753dd396f9eaef34ec74da0dae9c77e8cf49f41666f88f2f",
+  "execution_time_seconds": 81.70,
+  "total_time_seconds": 81.70,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>",
+      "reasoning": "In Exceptions3.onCreate(), the TelephonyManager.getDeviceId() method is called to retrieve the device IMEI (sensitive identifier). The returned IMEI value is stored in the 'imei' variable (tainted data). Within a RuntimeException catch block, SmsManager.getDefault().sendTextMessage() is invoked with the tainted 'imei' variable as the message content, transmitting the sensitive device identifier to the external number '+49 1234' via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Exceptions3.onCreate(android.os.Bundle) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>"
+    }
+  ]
+}

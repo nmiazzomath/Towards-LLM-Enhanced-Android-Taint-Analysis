@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4f8751cc7b1f61805e7ce0b67e7b6a83de5af88a79abba83bb5c344ff49f2342",
+  "execution_time_seconds": 42.07,
+  "total_time_seconds": 42.07,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI (device ID) obtained from TelephonyManager.getDeviceId() in OutFlowActivity is stored in a tainted variable 'imei'. This tainted data is then passed via Intent.putExtra() and startActivity() to InFlowActivity, where it is retrieved through Intent.getStringExtra() and subsequently exposed via android.util.Log.i() without sanitization.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.icc_non_constant_class_object.OutFlowActivity.onCreate → android.content.Intent.putExtra → android.app.Activity.startActivity → edu.mit.icc_non_constant_class_object.InFlowActivity.onCreate → android.content.Intent.getStringExtra → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

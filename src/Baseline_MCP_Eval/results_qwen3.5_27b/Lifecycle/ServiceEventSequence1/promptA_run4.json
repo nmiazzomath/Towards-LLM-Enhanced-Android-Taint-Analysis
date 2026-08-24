@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4d49b4f388ff29fda9e97e8b8202708239e3f08e62d559abe0c207939f33aab8",
+  "execution_time_seconds": 93.06,
+  "total_time_seconds": 93.06,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String,android.app.PendingIntent,String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The getDeviceId() method in onStartCommand returns the device's IMEI (sensitive identifier) which is stored in field d1. When the service is bound, onBind transfers the tainted value from d1 to d2. On subsequent calls to onStartCommand, the tainted d2 (now containing the device ID) is passed to sendTextMessage() as the message body, exfiltrating the device identifier via SMS to number 5556.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → edu.uta.ServiceEventSequence1.onStartCommand → edu.uta.ServiceEventSequence1.onBind → edu.uta.ServiceEventSequence1.onStartCommand → <android.telephony.SmsManager: void sendTextMessage(String,android.app.PendingIntent,String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

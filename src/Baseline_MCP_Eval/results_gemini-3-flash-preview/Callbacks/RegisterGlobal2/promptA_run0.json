@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "fc4ff3ab13bf2685a77948382be3a6606de86690cef5ad0df011266cb21764e0",
+  "execution_time_seconds": 59.44,
+  "total_time_seconds": 59.44,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "Sensitive device IMEI data is obtained via TelephonyManager.getDeviceId() within the onLowMemory() callback of an anonymous ComponentCallbacks2 class and stored in an instance field. This data is later leaked by sending it as an SMS message body through SmsManager.sendTextMessage() in the onConfigurationChanged() callback of the same class instance.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MyApplication$1: void onLowMemory()> → <de.ecspride.MyApplication$1: void onConfigurationChanged(android.content.res.Configuration)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

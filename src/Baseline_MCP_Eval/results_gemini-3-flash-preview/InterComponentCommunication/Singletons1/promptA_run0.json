@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "797fdba02afa73d1dea56f0bdd85f2dfa0d4cd1f6646503732c916ba804c318c",
+  "execution_time_seconds": 51.89,
+  "total_time_seconds": 51.89,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the sensitive device ID in AnotherActivity via TelephonyManager.getDeviceId() and stores it in a public field of a shared Singleton instance. This data is subsequently accessed and logged by MainActivity within its onStop() lifecycle method, resulting in a data leakage to the system log.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.to_components_share_memory.AnotherActivity: void onCreate(android.os.Bundle)> → <edu.mit.to_components_share_memory.MainActivity: void onStop()> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

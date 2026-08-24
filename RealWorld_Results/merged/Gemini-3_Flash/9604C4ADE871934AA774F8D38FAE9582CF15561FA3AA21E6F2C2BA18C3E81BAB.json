@@ -1,0 +1,46 @@
+{
+  "apk_sha256": "9604c4ade871934aa774f8d38fae9582cf15561fa3aa21e6f2c2ba18c3e81bab",
+  "results": [
+    {
+      "source": "<android.provider.settings$secure: java.lang.string getstring(android.content.contentresolver,java.lang.string)>",
+      "sink": "<com.appsgeyser.sdk.server.network.networkmanager: void sendrequestasync(java.lang.string,java.lang.integer,android.content.context,com.appsgeyser.sdk.server.implementation.onrequestdonelistener,com.android.volley.response$errorlistener)>",
+      "reason": "android.provider.settings$secure.getstring() → com.appsgeyser.sdk.deviceidparser.deviceidparser.getandroidid() → com.appsgeyser.sdk.deviceidparser.deviceidparser$parserthread.doinbackground() → com.appsgeyser.sdk.internalentrypoint.ondeviceidparametersobtained() → com.appsgeyser.sdk.server.implementation.appsgeyserserverclient.getconfigphp() → com.appsgeyser.sdk.server.network.networkmanager.sendrequestasync()",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.789
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.advertisingidclient$info: java.lang.string getid()>",
+      "sink": "<com.appsgeyser.sdk.server.network.networkmanager: void sendrequestasync(java.lang.string,java.lang.integer,android.content.context,com.appsgeyser.sdk.server.implementation.onrequestdonelistener,com.android.volley.response$errorlistener)>",
+      "reason": "com.google.android.gms.ads.identifier.advertisingidclient$info: java.lang.string getid() → com.appsgeyser.sdk.deviceidparser.deviceidparser$parserthread: deviceidparameters doinbackground(context[]) → com.appsgeyser.sdk.deviceidparser.deviceidparameters: string getadvid() → com.appsgeyser.sdk.server.implementation.appsgeyserserverclient: void getconfigphp(context,deviceidparameters,configphprequestlistener) → com.appsgeyser.sdk.server.network.networkmanager: void sendrequestasync(string,integer,context,onrequestdonelistener,response$errorlistener)",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.883
+    },
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getnetworkoperatorname()>",
+      "sink": "<com.appsgeyser.sdk.server.network.networkmanager: void sendrequestasync(java.lang.string,java.lang.integer,android.content.context,com.appsgeyser.sdk.server.implementation.onrequestdonelistener,com.android.volley.response$errorlistener)>",
+      "reason": "android.telephony.telephonymanager: java.lang.string getnetworkoperatorname() → com.appsgeyser.sdk.utils.deviceinfogetter: string getoperatorname(context) → com.appsgeyser.sdk.utils.deviceinfogetter: string getdeviceinfo(context) → com.appsgeyser.sdk.server.implementation.appsgeyserserverclient: void sendrequestwithallargs(string,int,context) → com.appsgeyser.sdk.server.network.networkmanager: void sendrequestasync(java.lang.string,java.lang.integer,android.content.context,com.appsgeyser.sdk.server.implementation.onrequestdonelistener,com.android.volley.response$errorlistener)",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.878
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 3
+  }
+}

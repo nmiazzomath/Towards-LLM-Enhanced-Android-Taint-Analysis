@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "bc10420305a1b4c76b502ff0dec78cb535245c1aa2dbb1a2c17c72c7aa9056be",
+  "execution_time_seconds": 82.66,
+  "total_time_seconds": 82.66,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The onClick handler in MainActivity retrieves the device IMEI via TelephonyManager.getDeviceId(), stores it in a String variable named 'imei', and then passes this tainted data directly to Log.i() which logs it to Logcat with the format 'sendIMEI: {imei}'. This exposes sensitive device-identifying information through the logging channel where it can be intercepted by other apps or attackers with log access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity$1.onClick() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

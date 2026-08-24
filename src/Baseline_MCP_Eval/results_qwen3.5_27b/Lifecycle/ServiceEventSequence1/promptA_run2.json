@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4d49b4f388ff29fda9e97e8b8202708239e3f08e62d559abe0c207939f33aab8",
+  "execution_time_seconds": 67.53,
+  "total_time_seconds": 67.53,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, android.os.PendingResult, java.lang.String, android.os.PendingResult, android.os.PendingResult)>",
+      "reasoning": "Device ID retrieved by getDeviceId() is stored in field d1. In ServiceEventSequence1, MainActivity calls startService followed by bindService. When onBind() executes before the second startService call, it copies d1 to d2. The subsequent onStartCommand() then transmits d2 (containing the device ID) via SMS to phone number 5556.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.uta.ServiceEventSequence1: java.lang.String d1> → <edu.uta.ServiceEventSequence1: void onBind(android.content.Intent)> → <edu.uta.ServiceEventSequence1: java.lang.String d2> → <edu.uta.ServiceEventSequence1: int onStartCommand(android.content.Intent,int,int)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, android.os.PendingResult, java.lang.String, android.os.PendingResult, android.os.PendingResult)>"
+    }
+  ]
+}

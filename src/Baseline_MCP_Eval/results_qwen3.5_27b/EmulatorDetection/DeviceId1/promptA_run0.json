@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8ea19e1b9a35890115825e3a5d9efcd13817105ecbfb059a8554dcbb8672d5a4",
+  "execution_time_seconds": 75.78,
+  "total_time_seconds": 75.78,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String,String,String,PendingIntent,PendingIntent)>",
+      "reasoning": "The IMEI number obtained from TelephonyManager.getDeviceId() is stored in the local variable 'imei' in MainActivity.onCreate(). This tainted data flows directly to SmsManager.sendTextMessage() as the third parameter (message content), sending the device identifier to phone number '+49 1234' via SMS without any sanitization.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.onCreate() → SmsManager.sendTextMessage()"
+    }
+  ]
+}

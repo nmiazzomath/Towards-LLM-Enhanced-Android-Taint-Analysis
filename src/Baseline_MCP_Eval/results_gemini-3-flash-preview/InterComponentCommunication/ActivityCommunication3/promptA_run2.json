@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "666bcef762823a0633134d423be9ce663fefe7a7c7ebd619b8b76296147bf74c",
+  "execution_time_seconds": 56.82,
+  "total_time_seconds": 56.82,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "OutFlowActivity obtains the device IMEI via TelephonyManager.getDeviceId() and passes it to InFlowActivity through an Intent extra. InFlowActivity then retrieves this value and writes it to the system log using Log.i(), resulting in a data leak.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_componentname_class_constant.OutFlowActivity: void onCreate(android.os.Bundle)> → <edu.mit.icc_componentname_class_constant.InFlowActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

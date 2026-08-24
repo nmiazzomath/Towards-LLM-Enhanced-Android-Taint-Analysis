@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "88584b592536c8abff6d7b4118c40ceae3771220c6fc58cec7c960875dbd6590",
+  "execution_time_seconds": 260.26,
+  "total_time_seconds": 600.34,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The IMEI device identifier is obtained from TelephonyManager.getDeviceId() (for Android < 26) or getImei() (for Android >= 26) in AndroidManagerImpl.getImei(). This tainted data is then passed to SendArbbackTask.doInBackground() where it replaces the {imei} placeholder in the arbback URL. The URL containing the IMEI is finally transmitted over the network via RequestManagerImpl.sendRequest() which uses OkHttp to make an HTTP GET request to a remote server.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl: String getImei()> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>"
+    },
+    {
+      "source": "<java.util.UUID: String toString()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "A unique device identifier is generated using UUID.randomUUID().toString() in AndroidManagerImpl.getDeviceId() when no existing device_id is stored in SharedPreferences. This generated UUID is then passed to SendArbbackTask.doInBackground() where it replaces the {device_id} placeholder in the arbback URL. The tainted data is exfiltrated via RequestManagerImpl.sendRequest() using OkHttp.",
+      "full_path": "<java.util.UUID: String toString()> → <ru.FoodSoul.SpbMakisu.sdk.manager.android.AndroidManagerImpl: String getDeviceId()> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>",
+      "reasoning": "The Google Advertising ID (GAID) is obtained via reflection from AdvertisingIdClient.getAdvertisingIdInfo() in GoogleManagerImpl.getAdvId(). The getId() method on the returned Info object extracts the advertising identifier. This tainted GAID is then passed to SendArbbackTask.doInBackground() where it replaces the {gaid} placeholder in the arbback URL and exfiltrated via RequestManagerImpl.sendRequest().",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)> → <ru.FoodSoul.SpbMakisu.sdk.manager.google.GoogleManagerImpl: String getAdvId()> → <ru.FoodSoul.SpbMakisu.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <ru.FoodSoul.SpbMakisu.sdk.manager.request.RequestManagerImpl: boolean sendRequest(java.lang.String)>"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.mopub.volley.toolbox.BasicNetwork: com.mopub.volley.Response execute(com.mopub.volley.Request)>",
+      "reasoning": "The Android ID is retrieved from Settings.Secure.getString(contentResolver, \"android_id\") in ClientMetadata.getDeviceIdFromContext(). The returned Android ID is then SHA1 hashed and prefixed with \"sha:\". This device identifier is stored in the ClientMetadata singleton instance (mUdid field) and used in MoPub ad network requests via Volley framework. The data is transmitted through BasicNetwork.execute() when MoPub makes ad requests.",
+      "full_path": "<android.provider.Settings$Secure: String getString(android.content.ContentResolver, java.lang.String)> → <ru.FoodSoul.SpbMakisu.lib.mopub.common.ClientMetadata: java.lang.String getDeviceIdFromContext(android.content.Context)> → <ru.FoodSoul.SpbMakisu.lib.mopub.common.ClientMetadata: void <init>(android.content.Context)> → <com.mopub.volley.toolbox.BasicNetwork: com.mopub.volley.Response execute(com.mopub.volley.Request)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getNetworkOperator()>",
+      "sink": "<com.mopub.volley.toolbox.BasicNetwork: com.mopub.volley.Response execute(com.mopub.volley.Request)>",
+      "reasoning": "The mobile network operator code is retrieved via TelephonyManager.getNetworkOperator() in the ClientMetadata constructor. This information, along with SIM operator details and other device metadata, is collected for ad targeting purposes. The tainted carrier/network data flows through the MoPub advertising SDK and is transmitted in ad requests via Volley's BasicNetwork.execute().",
+      "full_path": "<android.telephony.TelephonyManager: String getNetworkOperator()> → <ru.FoodSoul.SpbMakisu.lib.mopub.common.ClientMetadata: void <init>(android.content.Context)> → <com.mopub.volley.toolbox.BasicNetwork: com.mopub.volley.Response execute(com.mopub.volley.Request)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<com.yandex.metrica.impl.ob.pq: void a(com.yandex.metrica.impl.ob.rz)>",
+      "reasoning": "The IMEI is collected via TelephonyManager.getDeviceId() in the Yandex Metrica SDK's sr class (method b()). This device identifier is part of the device fingerprinting data that Yandex Metrica collects for analytics. The tainted IMEI data is eventually transmitted to Yandex Metrica's analytics servers through their internal reporting mechanism.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <com.yandex.metrica.impl.ob.sr: java.lang.String b()> → <com.yandex.metrica.impl.ob.sr: java.util.List<java.lang.String> d()> → <com.yandex.metrica.impl.ob.pq: void a(com.yandex.metrica.impl.ob.rz)>"
+    }
+  ]
+}

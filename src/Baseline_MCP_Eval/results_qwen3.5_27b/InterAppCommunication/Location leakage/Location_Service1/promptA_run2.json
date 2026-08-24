@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "93e3daad559e6af22e0981ca45df9991edc181544bafde7e7f960bac032d56ee",
+  "execution_time_seconds": 50.40,
+  "total_time_seconds": 50.40,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "Latitude value from Location object is extracted in onLocationChanged(), concatenated to the loc field string, then in onDestroy() the tainted loc string is added to an Intent via putExtra() and broadcast externally via startActivity(), exposing the sensitive location data.",
+      "full_path": "<android.location.Location: double getLatitude()> → <com.example.location_service.Locationservice: void onLocationChanged(android.location.Location)> → <com.example.location_service.Locationservice: java.lang.String loc> → <com.example.location_service.Locationservice: void onDestroy()> → <android.content.Context: void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "Longitude value from Location object is extracted in onLocationChanged(), concatenated to the loc field string, then in onDestroy() the tainted loc string is added to an Intent via putExtra() and broadcast externally via startActivity(), exposing the sensitive location data.",
+      "full_path": "<android.location.Location: double getLongitude()> → <com.example.location_service.Locationservice: void onLocationChanged(android.location.Location)> → <com.example.location_service.Locationservice: java.lang.String loc> → <com.example.location_service.Locationservice: void onDestroy()> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "0fda3910a95c08297ea31c3fd370451fe997e430fe67171fdfb9de62d9b789c8",
+  "execution_time_seconds": 59.08,
+  "total_time_seconds": 59.08,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "The device IMEI is obtained from TelephonyManager.getDeviceId() in ActivityLifecycle1.onCreate(), concatenated to the static URL field, and then transmitted over the network when HttpURLConnection.connect() is called from the connect() method invoked in onStart().",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → de.ecspride.ActivityLifecycle1.onCreate() → [static URL field] → de.ecspride.ActivityLifecycle1.connect() → java.net.HttpURLConnection.connect()"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bf44bbf263b578f003cb07825e4015718828777aff70535132a6fc2f859b2adf",
+  "execution_time_seconds": 100.56,
+  "total_time_seconds": 100.56,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location:double getLatitude()>",
+      "sink": "<android.content.Context:void startActivity(android.content.Intent)>",
+      "reasoning": "Latitude from getLatitude() is converted to String via Double.toString(), concatenated to the tainted 'this.loc' field in onLocationChanged(). The tainted loc field containing latitude is then added as an Intent extra via putExtra() and exposed externally when context.startActivity() launches a new activity with the location data.",
+      "full_path": "<android.location.Location:double getLatitude()> → <java.lang.Double:String toString(double)> → <java.lang.String:String concat(String)> → com.example.location_broadcast.location_broadcast.onLocationChanged() → com.example.location_broadcast.location_broadcast.onReceive() → <android.content.Intent:void putExtra(String,String)> → <android.content.Context:void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.location.Location:double getLongitude()>",
+      "sink": "<android.content.Context:void startActivity(android.content.Intent)>",
+      "reasoning": "Longitude from getLongitude() is converted to String via Double.toString(), concatenated to the tainted 'this.loc' field in onLocationChanged(). The tainted loc field containing longitude is then added as an Intent extra via putExtra() and exposed externally when context.startActivity() launches a new activity with the location data.",
+      "full_path": "<android.location.Location:double getLongitude()> → <java.lang.Double:String toString(double)> → <java.lang.String:String concat(String)> → com.example.location_broadcast.location_broadcast.onLocationChanged() → com.example.location_broadcast.location_broadcast.onReceive() → <android.content.Intent:void putExtra(String,String)> → <android.content.Context:void startActivity(android.content.Intent)>"
+    }
+  ]
+}

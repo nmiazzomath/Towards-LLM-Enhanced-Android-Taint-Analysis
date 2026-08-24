@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "b248ad2cde9f8c91454ed27b045ded87d888ba0bb1aef356fb63b4d36111bf0d",
+  "execution_time_seconds": 42.15,
+  "total_time_seconds": 42.15,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The getDeviceId() method returns sensitive device identifier data (e.g., IMEI) which is assigned to the message variable via a ternary operator. Since b equals 76 (33+43), the condition 33==b is false, so the tainted device ID is used. This tainted message is then passed to sendSMS() which iterates over phone numbers and calls sendTextMessage(), exfiltrating the device ID via SMS to external hardcoded phone numbers (+49 123456, +49 654321, +49 111111, +49 222222, +49 333333).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <de.ecspride.MainActivity: void sendSMS(java.util.Set, java.lang.String)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

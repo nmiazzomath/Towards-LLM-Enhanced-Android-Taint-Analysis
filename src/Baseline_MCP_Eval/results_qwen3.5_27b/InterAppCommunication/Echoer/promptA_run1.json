@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bdb8d9b3128ed0352348797a7d5ecc5ce957a61088e92e5419c56c5834153f13",
+  "execution_time_seconds": 68.13,
+  "total_time_seconds": 68.13,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.app.Activity: android.content.Intent getIntent()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The getIntent() method returns an Intent containing a secret string extra, which is retrieved via getExtras().getString(\"secret\") and directly logged to LogCat via Log.i() without any sanitization, exposing the secret data externally.",
+      "full_path": "<android.app.Activity: android.content.Intent getIntent()> → <android.content.Intent: android.os.Bundle getExtras()> → <android.os.Bundle: java.lang.String getString(java.lang.String)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.app.Activity: android.content.Intent getIntent()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The getIntent() method returns an Intent containing URI data, which is retrieved via getData() and converted to a string, then directly logged to LogCat via Log.i() without any sanitization, exposing the URI data externally.",
+      "full_path": "<android.app.Activity: android.content.Intent getIntent()> → <android.content.Intent: android.net.Uri getData()> → <java.lang.String: java.lang.String toString()> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

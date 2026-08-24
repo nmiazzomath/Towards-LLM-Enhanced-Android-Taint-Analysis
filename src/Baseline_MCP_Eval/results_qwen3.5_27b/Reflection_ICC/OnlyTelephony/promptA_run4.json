@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6d4b5ced4d8cfcfccb8f245015c31896fe361c31eeb1d34049f547485d1da22d",
+  "execution_time_seconds": 98.52,
+  "total_time_seconds": 98.52,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,android.app.PendingIntent,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is obtained via TelephonyManager.getDeviceId() called through reflection in MainActivity.onCreate(). The tainted IMEI is stored in field 'id', then passed to Activity2 via Intent.putExtra('imei'). Activity2 retrieves the tainted value and transmits it externally via SmsManager.sendTextMessage() to phone number 555-4.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.onCreate() [reflective invoke, stores to this.id] → Intent.putExtra('imei') → Activity2.onCreate() [retrieves via getExtras().getString] → SmsManager.sendTextMessage()"
+    }
+  ]
+}

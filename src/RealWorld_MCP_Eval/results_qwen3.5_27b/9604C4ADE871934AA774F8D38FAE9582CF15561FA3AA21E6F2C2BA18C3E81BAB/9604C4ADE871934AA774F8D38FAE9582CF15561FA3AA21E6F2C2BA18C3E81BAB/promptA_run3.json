@@ -1,0 +1,50 @@
+{
+  "apk_sha256": "9604c4ade871934aa774f8d38fae9582cf15561fa3aa21e6f2c2ba18c3e81bab",
+  "execution_time_seconds": 419.06,
+  "total_time_seconds": 858.19,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.android.volley.RequestQueue: com.android.volley.Request<T> add(com.android.volley.Request<T>)>",
+      "reasoning": "Advertising ID obtained from Google Play Services flows through DeviceIdParser.getAdvertisingIdInfo() -> DeviceIdParser.ParserThread.doInBackground() -> InternalEntryPoint.onDeviceIdParametersObtained() -> AppsgeyserServerClient.getConfigPhp() -> NetworkManager.sendRequestAsync() -> Volley RequestQueue.add() for HTTP transmission to servers at appsgeyser.com/statistics.php and similar endpoints.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo -> DeviceIdParser.getAdvertisingIdInfo -> DeviceIdParser.ParserThread.doInBackground -> DeviceIdParser.ParserThread.onPostExecute -> InternalEntryPoint.onDeviceIdParametersObtained -> AppsgeyserServerClient.getConfigPhp -> NetworkManager.sendRequestAsync -> RequestQueue.add"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.android.volley.RequestQueue: com.android.volley.Request<T> add(com.android.volley.Request<T>)>",
+      "reasoning": "Android ID obtained from Settings.Secure flows through DeviceIdParser.getAndroidId() -> DeviceIdParser.ParserThread.doInBackground() -> DeviceIdParser.ParserThread.onPostExecute() -> InternalEntryPoint.onDeviceIdParametersObtained() -> AppsgeyserServerClient.getConfigPhp() -> NetworkManager.sendRequestAsync() -> Volley RequestQueue.add() for HTTP transmission.",
+      "full_path": "Settings.Secure.getString -> DeviceIdParser.getAndroidId -> DeviceIdParser.ParserThread.doInBackground -> DeviceIdParser.ParserThread.onPostExecute -> InternalEntryPoint.onDeviceIdParametersObtained -> AppsgeyserServerClient.getConfigPhp -> NetworkManager.sendRequestAsync -> RequestQueue.add"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getNetworkOperatorName()>",
+      "sink": "<com.android.volley.RequestQueue: com.android.volley.Request<T> add(com.android.volley.Request<T>)>",
+      "reasoning": "Carrier/operator name obtained from TelephonyManager flows through DeviceInfoGetter.getOperatorName() -> DeviceInfoGetter.getDeviceInfo() -> AppsgeyserServerClient.sendRequestWithAllArgs() -> NetworkManager.sendRequestAsync() -> Volley RequestQueue.add() for HTTP transmission.",
+      "full_path": "TelephonyManager.getNetworkOperatorName -> DeviceInfoGetter.getOperatorName -> DeviceInfoGetter.getDeviceInfo -> AppsgeyserServerClient.sendRequestWithAllArgs -> NetworkManager.sendRequestAsync -> RequestQueue.add"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.android.volley.RequestQueue: com.android.volley.Request<T> add(com.android.volley.Request<T>)>",
+      "reasoning": "Advertising ID flows through DeviceIdParser -> InternalEntryPoint.onDeviceIdParametersObtained -> AdsLoader.createBannerUrl() -> NetworkManager.loadHeaders() and ad display URL construction, causing advertising identifier transmission to ad servers.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo -> DeviceIdParser.getAdvertisingIdInfo -> DeviceIdParser.ParserThread.doInBackground -> InternalEntryPoint.onDeviceIdParametersObtained -> AdsLoader.createBannerUrl -> NetworkManager.loadHeaders -> RequestQueue.add"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.android.volley.RequestQueue: com.android.volley.Request<T> add(com.android.volley.Request<T>)>",
+      "reasoning": "Advertising ID flows through DeviceIdParser -> FullScreenBanner.initWithDeviceIdParameters() which constructs banner URLs containing the advertising identifier that are sent to splash.appsgeyser.com ad servers via WebView.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo -> DeviceIdParser.getAdvertisingIdInfo -> DeviceIdParser.ParserThread.doInBackground -> InternalEntryPoint.onDeviceIdParametersObtained -> FullScreenBanner.initWithDeviceIdParameters -> WebView.loadUrl"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.android.volley.RequestQueue: com.android.volley.Request<T> add(com.android.volley.Request<T>)>",
+      "reasoning": "Android ID is sent when advertising ID is unavailable through the same path as advertising ID, being used as an alternative device identifier sent to advertising servers.",
+      "full_path": "Settings.Secure.getString -> DeviceIdParser.getAndroidId -> DeviceIdParser.ParserThread.doInBackground -> InternalEntryPoint.onDeviceIdParametersObtained -> AppsgeyserServerClient.getConfigPhp -> NetworkManager.sendRequestAsync -> RequestQueue.add"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.android.volley.RequestQueue: com.android.volley.Request<T> add(com.android.volley.Request<T>)>",
+      "reasoning": "Advertising ID flows through FullScreenBanner and StatController for ad click/impression tracking - the identifier is included in tracking URLs sent to analytics servers when banner interactions occur.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo -> DeviceIdParser.getAdvertisingIdInfo -> InternalEntryPoint.onDeviceIdParametersObtained -> FullScreenBanner.initWithDeviceIdParameters -> StatController.sendRequestAsyncByKey -> NetworkManager.sendRequestAsync -> RequestQueue.add"
+    }
+  ]
+}

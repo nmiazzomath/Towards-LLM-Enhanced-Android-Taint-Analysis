@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "37e00b6fa38b8095a94814662ce401ba04e9d7894cb09c0be0de2c26d51bd05c",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.util.log: int i(java.lang.string, java.lang.string)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → edu.mit.serialization.s.<init>(java.lang.string) → java.io.objectoutputstream.writeobject(java.lang.object) → java.io.objectinputstream.readobject() → edu.mit.serialization.s.tostring() → <android.util.log: int i(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.943
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

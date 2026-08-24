@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "743f56c2a0a3ebc60c59762a068679fc78160e7c58d136f2c3a63aae4a5050b5",
+  "execution_time_seconds": 61.98,
+  "total_time_seconds": 61.98,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device's IMEI is retrieved via getDeviceId() and stored in a class field during the onLowMemory callback. In subsequent invocations of the same callback, the stored sensitive data is retrieved and passed to the Log.i() sink.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.event_ordering.MainActivity.onLowMemory() → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

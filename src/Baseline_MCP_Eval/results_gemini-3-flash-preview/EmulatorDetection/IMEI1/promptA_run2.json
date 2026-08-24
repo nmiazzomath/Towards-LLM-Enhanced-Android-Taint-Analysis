@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "08478bcc28cfe14c0d55913b88a5b0e792272094a2da9619b7b720041da76418",
+  "execution_time_seconds": 84.69,
+  "total_time_seconds": 84.69,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID (IMEI) is retrieved and its content (specifically whether it consists only of zeros and its length) is used to determine the start index for a substring operation on a constant string. This derived substring is then leaked to the system log.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID (IMEI) is retrieved and its content is used to calculate an index for extracting a substring from a constant string. This substring, which is influenced by the IMEI value, is kemudian sent as an SMS message to a hardcoded phone number.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

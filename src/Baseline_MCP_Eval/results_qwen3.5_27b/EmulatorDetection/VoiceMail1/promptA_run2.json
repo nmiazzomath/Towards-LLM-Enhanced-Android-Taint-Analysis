@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "59789a96f467b735c173d821ea38f6c7a50a3015162600a71694324cc04b56ba",
+  "execution_time_seconds": 45.33,
+  "total_time_seconds": 45.33,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String,android.app.PendingIntent,String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The TelephonyManager.getDeviceId() source returns the device IMEI (sensitive identifier), which is stored in the 'imei' variable and directly passed as the message content to SmsManager.sendTextMessage() without any sanitization or user consent, leaking the IMEI via SMS to external number '+49 1234'.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → com.example.newedtester.MainActivity.onCreate() → <android.telephony.SmsManager: void sendTextMessage(String,android.app.PendingIntent,String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

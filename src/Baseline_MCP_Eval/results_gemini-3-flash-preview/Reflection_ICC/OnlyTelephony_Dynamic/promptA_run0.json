@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "d7570a9406897e049521c86c7e7a25b460be032a08def244a762f0ba826fdfa8",
+  "execution_time_seconds": 49.08,
+  "total_time_seconds": 49.08,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is obtained using TelephonyManager.getDeviceId() via reflection in MainActivity.onCreate, passed to Activity2 through Intent extras, and then transmitted externally to a hardcoded phone number via SMS in Activity2.onCreate.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.onlytelephony.MainActivity.onCreate(android.os.Bundle) → com.example.onlytelephony.Activity2.onCreate(android.os.Bundle) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is obtained using TelephonyManager.getDeviceId() via reflection in MainActivity.onCreate, passed to Activity2 through Intent extras, and then logged to the system console using Log.d in Activity2.onCreate.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.onlytelephony.MainActivity.onCreate(android.os.Bundle) → com.example.onlytelephony.Activity2.onCreate(android.os.Bundle) → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

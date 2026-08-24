@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "1c71514e5470b17b31fc5109b863e3972e49f2649a46919f7264bbbc1676e981",
+  "execution_time_seconds": 32.34,
+  "total_time_seconds": 32.34,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The device ID (IMEI) obtained from TelephonyManager.getDeviceId() is assigned to variable 'id' and then passed directly to Log.d() without sanitization, leaking sensitive device identifier to logcat",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "96d8cca5f17a10d1b432a5ab1e290e6303ed31d23b965b790268a0b8c1e98ea1",
+  "execution_time_seconds": 86.23,
+  "total_time_seconds": 86.23,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The app retrieves the device IMEI via TelephonyManager.getDeviceId() in MainActivity.onCreate(). This tainted data is passed to the MyReceiver constructor, stored in the deviceId field, and then leaked via Log.d() in onReceive(), exposing the device identifier to logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.onCreate() → de.ecspride.MainActivity.MyReceiver.<init>(java.lang.String) → de.ecspride.MainActivity.MyReceiver.onReceive() → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

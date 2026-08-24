@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "948d8b70d0ebc47f10c2336dce274ab3e2a86a133d03cbadd3d1620ac558b6fa",
+  "execution_time_seconds": 76.35,
+  "total_time_seconds": 76.35,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, String, String, android.os.Parcelable, android.os.Parcelable)>",
+      "reasoning": "The device IMEI obtained from TelephonyManager.getDeviceId() is stored in the BaseClass.imei field. ConcreteClass.foo() retrieves and returns this tainted IMEI value. The returned value is then passed as the message parameter to SmsManager.sendTextMessage(), which transmits the sensitive device identifier via SMS to an external number (+49 1234).",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.ConcreteClass.foo() → <android.telephony.SmsManager: void sendTextMessage(String, String, String, android.os.Parcelable, android.os.Parcelable)>"
+    }
+  ]
+}

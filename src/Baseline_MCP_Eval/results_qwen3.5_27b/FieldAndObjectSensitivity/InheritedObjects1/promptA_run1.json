@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e73300479a03a55c789ec44f7cb71b839b1eb56db80d903d9905b652fc4f3dbf",
+  "execution_time_seconds": 61.31,
+  "total_time_seconds": 61.31,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.Parcelable, android.os.Parcelable)>",
+      "reasoning": "The device ID obtained from TelephonyManager.getDeviceId() flows through VarA.getInfo() which returns the tainted data, and is then passed as the message content to SmsManager.sendTextMessage() that sends it externally via SMS. Note: 46==46 is always true, so VarA (not VarB) is instantiated, making the leak path deterministic.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.VarA.getInfo() → de.ecspride.InheritedObjects1.onCreate() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.Parcelable, android.os.Parcelable)>"
+    }
+  ]
+}

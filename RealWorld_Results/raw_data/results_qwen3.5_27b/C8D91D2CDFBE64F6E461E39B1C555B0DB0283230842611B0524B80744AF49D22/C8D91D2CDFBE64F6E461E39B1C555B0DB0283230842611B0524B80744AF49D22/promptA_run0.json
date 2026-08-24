@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 344.98,
+  "total_time_seconds": 344.98,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<com.check.u: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>",
+      "reasoning": "Device identifier (TelephonyManager.getDeviceId()) and phone number (getLine1Number()) obtained in u.a() are passed as tainted parameter to r.a() which uploads files via HTTP POST to remote server",
+      "full_path": "<com.check.u: a(android.content.Context)> → <com.services.InternetService: onStart(android.content.Intent, int)> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>"
+    },
+    {
+      "source": "<com.check.u: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String)>",
+      "reasoning": "Device identifier obtained in u.a() is passed as tainted parameter to r.a() which sends data via HTTP POST to remote server endpoint",
+      "full_path": "<com.check.u: a(android.content.Context)> → <com.services.b: run()> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<com.check.u: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String)>",
+      "reasoning": "Device identifier obtained in u.a() is passed as tainted parameter to r.a() which sends data via HTTP POST to remote server endpoint",
+      "full_path": "<com.check.u: a(android.content.Context)> → <com.services.i: run()> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<com.g.b: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>",
+      "reasoning": "SMS content obtained from content://sms inbox/outbox/draft/sent URIs in g.b.a() is written to file then uploaded via HTTP POST in r.a()",
+      "full_path": "<com.g.b: a(android.content.Context)> → <com.check.f: run()> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>"
+    },
+    {
+      "source": "<com.c.b: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>",
+      "reasoning": "Call history obtained from CallLog.Calls.CONTENT_URI in c.b.a() is written to file then uploaded via HTTP POST in r.a()",
+      "full_path": "<com.c.b: a(android.content.Context)> → <com.check.k: run()> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>"
+    },
+    {
+      "source": "<com.d.a: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>",
+      "reasoning": "Contact names and phone numbers obtained from ContactsContract.Contacts.CONTENT_URI in d.a.a() is written to file then uploaded via HTTP POST in r.a()",
+      "full_path": "<com.d.a: a(android.content.Context)> → <com.check.j: run()> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>"
+    },
+    {
+      "source": "<com.a.a: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>",
+      "reasoning": "Account information obtained from AccountManager.getAccounts() in a.a.a() is written to file then uploaded via HTTP POST in r.a()",
+      "full_path": "<com.a.a: a(android.content.Context)> → <com.check.i: run()> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>"
+    },
+    {
+      "source": "<com.b.a: a(android.content.Context)>",
+      "sink": "<com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>",
+      "reasoning": "Browser bookmarks obtained from content://browser/bookmarks in b.a.a() is written to file then uploaded via HTTP POST in r.a()",
+      "full_path": "<com.b.a: a(android.content.Context)> → <com.check.h: run()> → <com.check.r: a(java.lang.String, java.lang.String, java.lang.String, android.content.Context)>"
+    },
+    {
+      "source": "<com.baidu.location.bf: a(android.telephony.CellLocation)>",
+      "sink": "<com.baidu.location.bc: run()>",
+      "reasoning": "Device identifier obtained via TelephonyManager.getDeviceId() in bf.a() flows through location SDK data structures and is sent via HTTP POST to Baidu location servers at loc.map.baidu.com",
+      "full_path": "<com.baidu.location.bf: a(android.telephony.CellLocation)> → <com.baidu.location.by: a(boolean)> → <com.baidu.location.az: d()> → <com.baidu.location.bc: run()>"
+    },
+    {
+      "source": "<com.baidu.location.by: <init>()>",
+      "sink": "<com.baidu.location.bd: run()>",
+      "reasoning": "Device identifier obtained via TelephonyManager.getDeviceId() in by.<init>() is included in location data sent via HTTP POST to Skyhook Wireless location API",
+      "full_path": "<com.baidu.location.by: <init>()> → <com.baidu.location.by: a(boolean)> → <com.baidu.location.az: e()> → <com.baidu.location.bd: run()>"
+    },
+    {
+      "source": "<com.baidu.location.bf: f()>",
+      "sink": "<com.baidu.location.cf: a(java.lang.String, java.lang.String)>",
+      "reasoning": "Subscriber ID obtained via TelephonyManager.getSubscriberId() in bf.f() is included in error tracking data sent via HTTP POST to Baidu error reporting endpoint",
+      "full_path": "<com.baidu.location.bf: f()> → <com.baidu.location.by: a(boolean)> → <com.baidu.location.cf: uncaughtException(Thread, Throwable)> → <com.baidu.location.cf: a(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<com.baidu.location.a.a.c: a(android.content.Context)>",
+      "sink": "<com.baidu.location.bc: run()>",
+      "reasoning": "Android ID obtained via Settings.Secure.getString(context.getContentResolver(), \"android_id\") in a.a.c.a() flows to location data exfiltration via HTTP POST",
+      "full_path": "<com.baidu.location.a.a.c: a(android.content.Context)> → <com.baidu.location.by: <init>()> → <com.baidu.location.az: d()> → <com.baidu.location.bc: run()>"
+    }
+  ]
+}

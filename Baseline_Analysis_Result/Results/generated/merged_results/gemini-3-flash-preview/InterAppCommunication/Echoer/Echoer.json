@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "bdb8d9b3128ed0352348797a7d5ecc5ce957a61088e92e5419c56c5834153f13",
+  "results": [
+    {
+      "source": "<android.app.activity: android.content.intent getintent()>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.app.activity: android.content.intent getintent()> → <org.cert.echoer.mainactivity: void getdatafromintent()> → <android.content.intent: android.os.bundle getextras()> → <android.os.bundle: java.lang.string getstring(java.lang.string)> → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.82
+    },
+    {
+      "source": "<android.app.activity: android.content.intent getintent()>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.app.activity: android.content.intent getintent()> → <org.cert.echoer.mainactivity: void getdatafromintent()> → <android.content.intent: android.net.uri getdata()> → <android.net.uri: java.lang.string tostring()> → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.904
+    },
+    {
+      "source": "<android.app.activity: android.content.intent getintent()>",
+      "sink": "<android.app.activity: void setresult(int,android.content.intent)>",
+      "reason": "<android.app.activity: android.content.intent getintent()> → <org.cert.echoer.mainactivity: void getdatafromintent()> → <org.cert.echoer.button1listener: void onclick(android.view.view)> → <android.app.activity: void setresult(int,android.content.intent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.995
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 3
+  }
+}

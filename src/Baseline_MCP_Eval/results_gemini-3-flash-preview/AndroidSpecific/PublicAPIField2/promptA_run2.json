@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "27c24074ee54d184bfa0033d0824fa222e4e07b5d94c70a85f3c9ce971d35cc7",
+  "execution_time_seconds": 59.03,
+  "total_time_seconds": 59.03,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device's IMEI using TelephonyManager.getDeviceId(). This sensitive data is then stored as the action of an Intent object via Intent.setAction(). Subsequently, the data is retrieved from the Intent using Intent.getAction() and passed to the Log.i() method, which leaks the sensitive information to the system logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <android.content.Intent: android.content.Intent setAction(java.lang.String)> → <android.content.Intent: java.lang.String getAction()> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

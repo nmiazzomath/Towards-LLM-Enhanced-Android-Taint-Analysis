@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "caa124375dc91c46568b8cab8ffa64fc9fa20411c5cb278c033cccc97eff5f50",
+  "execution_time_seconds": 74.02,
+  "total_time_seconds": 74.02,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimSerialNumber()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "In onStartCommand(), the SIM serial number (sensitive PII) is obtained via getSimSerialNumber() and stored in the secret field. Later, in onLowMemory(), this tainted secret value is passed as the message content to sendTextMessage(), transmitting the SIM serial number via SMS to an external recipient (+49 1234).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSimSerialNumber()> -> de.ecspride.MainService.onStartCommand() -> de.ecspride.MainService.secret -> de.ecspride.MainService.onLowMemory() -> <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

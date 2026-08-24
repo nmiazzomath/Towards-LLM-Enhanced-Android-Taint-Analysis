@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "c190ddcd90fd3364bd95d5f1b6cf4a9d2328e60bccf44f4c51eb5b13a88ea0c1",
+  "execution_time_seconds": 96.07,
+  "total_time_seconds": 96.07,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.content.Intent: void putExtra(java.lang.String, java.lang.String)>",
+      "reasoning": "The latitude value from getLatitude() is converted to string via Double.toString(), concatenated with other text into the 'loc' field in onLocationChanged(), then passed to Intent.putExtra() in onClick(), sending location data to external component 'com.example.collector'.",
+      "full_path": "<android.location.Location: double getLatitude()> → com.example.location.MainActivity.onLocationChanged → com.example.location.MainActivity.onClick → <android.content.Intent: void putExtra(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.content.Intent: void putExtra(java.lang.String, java.lang.String)>",
+      "reasoning": "The longitude value from getLongitude() is converted to string via Double.toString(), concatenated with other text into the 'loc' field in onLocationChanged(), then passed to Intent.putExtra() in onClick(), sending location data to external component 'com.example.collector'.",
+      "full_path": "<android.location.Location: double getLongitude()> → com.example.location.MainActivity.onLocationChanged → com.example.location.MainActivity.onClick → <android.content.Intent: void putExtra(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

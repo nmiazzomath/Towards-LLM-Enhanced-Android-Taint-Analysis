@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "execution_time_seconds": 97.33,
+  "total_time_seconds": 97.33,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "User-entered password from EditText in onRestart() is stored in Password object, retrieved via getPassword() helper method that calls user.getPwd().getPassword(), then concatenated into a message string and transmitted via SmsManager.sendTextMessage().",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.data.Password: java.lang.String getPassword()> → <de.ecspride.PrivateDateLeakage: java.lang.String getPassword()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "User-entered username from EditText in onRestart() is stored in User object, retrieved via user.getUsername() in sendMessage(), then concatenated into a message string and transmitted via SmsManager.sendTextMessage().",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.data.User: java.lang.String getUsername()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

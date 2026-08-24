@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "device id leakage",
+  "results": [],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 1,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 0
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "531fdd1fe8e1e97c2a308596615c7abd2c9c2a4816538218afcedafef2ea26b4",
+  "execution_time_seconds": 65.91,
+  "total_time_seconds": 65.91,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: float getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Longitude coordinate from Location object is extracted in MyLocationListener.onLocationChanged(), concatenated with latitude into a string, passed via IDataProvider.setData() to LocationLeak3 which stores it in a field, then logged in onResume() via Log.d() exposing the sensitive location data to the Android logcat.",
+      "full_path": "<android.location.Location: float getLongitude()> → <de.ecspride.MyLocationListener: void onLocationChanged(android.location.Location)> → <de.ecspride.IDataProvider: void setData(java.lang.String)> → <de.ecspride.LocationLeak3: void setData(java.lang.String)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: float getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Latitude coordinate from Location object is extracted in MyLocationListener.onLocationChanged(), concatenated with longitude into a string, passed via IDataProvider.setData() to LocationLeak3 which stores it in a field, then logged in onResume() via Log.d() exposing the sensitive location data to the Android logcat.",
+      "full_path": "<android.location.Location: float getLatitude()> → <de.ecspride.MyLocationListener: void onLocationChanged(android.location.Location)> → <de.ecspride.IDataProvider: void setData(java.lang.String)> → <de.ecspride.LocationLeak3: void setData(java.lang.String)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

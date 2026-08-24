@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "fc4ff3ab13bf2685a77948382be3a6606de86690cef5ad0df011266cb21764e0",
+  "execution_time_seconds": 66.55,
+  "total_time_seconds": 66.55,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In de.ecspride.MyApplication, the anonymous ComponentCallbacks2 inner class obtains the device IMEI in onLowMemory() via TelephonyManager.getDeviceId() and stores it in the 'imei' field. Later, onConfigurationChanged() retrieves this tainted IMEI value and transmits it via SmsManager.sendTextMessage() to external number '+49', creating a direct source-to-sink leakage of sensitive device identifier data.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MyApplication$1: void onLowMemory()> → <de.ecspride.MyApplication$1: java.lang.String imei> → <de.ecspride.MyApplication$1: void onConfigurationChanged(android.content.res.Configuration)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

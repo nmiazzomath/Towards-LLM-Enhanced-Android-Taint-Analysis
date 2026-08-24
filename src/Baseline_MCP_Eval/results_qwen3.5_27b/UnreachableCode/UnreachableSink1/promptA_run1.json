@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "1c71514e5470b17b31fc5109b863e3972e49f2649a46919f7264bbbc1676e981",
+  "execution_time_seconds": 56.14,
+  "total_time_seconds": 56.14,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() method returns sensitive device identifier (IMEI/serial) which is stored in variable 'id'. This tainted data flows through the onCreate method and is passed as the message parameter to Log.d(), exposing the device ID to Android logcat where it can be intercepted or read by other applications.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.wayne.cs.MainActivity.onCreate → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "067affa25b5ec081d091a96a0fb642cc013973099c079f14a1a5caa625b3500a",
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MethodOverride1: void attachBaseContext(android.content.Context)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r4 = virtualinvoke r3.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <de.ecspride.MethodOverride1: void attachBaseContext(android.content.Context)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> staticinvoke <android.util.Log: int d(java.lang.String,java.lang.String)>(\"EX\", $r4)"
+    }
+  ]
+}

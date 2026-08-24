@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "f8065adb50dddc4bb59382dc9450700e3b4d36a65c7bc1b4dc725065383d9f30",
+  "execution_time_seconds": 63.76,
+  "total_time_seconds": 63.76,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() source returns the IMEI which flows into obfuscateIMEI() that applies a reversible character substitution (digits 0-9 mapped to letters a-j), then writeToLog() passes this pseudo-obfuscated IMEI to Log.i() sink, exposing the transformed sensitive data to Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ImplicitFlow1.obfuscateIMEI(java.lang.String):java.lang.String → de.ecspride.ImplicitFlow1.writeToLog(java.lang.String):void → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() source returns the IMEI which flows into copyIMEI() that performs a character-to-integer mapping transformation without proper sanitization, then writeToLog() passes this transformed IMEI to Log.i() sink, exposing the sensitive device identifier to Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ImplicitFlow1.copyIMEI(java.lang.String):java.lang.String → de.ecspride.ImplicitFlow1.writeToLog(java.lang.String):void → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

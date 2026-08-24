@@ -1,0 +1,10 @@
+{
+  "apk_sha256": "27c24074ee54d184bfa0033d0824fa222e4e07b5d94c70a85f3c9ce971d35cc7",
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Intent: android.content.Intent setAction(java.lang.String)>",
+      "reason": "[main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <edu.mit.icc_intent_class_modeling.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> $r5 = virtualinvoke r4.<android.telephony.TelephonyManager: java.lang.String getDeviceId()>() -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t -> <edu.mit.icc_intent_class_modeling.MainActivity: void onCreate(android.os.Bundle)> -> [main] INFO soot.jimple.infoflow.android.SetupApplication$InPlaceInfoflow - \t\t -> virtualinvoke r2.<android.content.Intent: android.content.Intent setAction(java.lang.String)>($r5)"
+    }
+  ]
+}

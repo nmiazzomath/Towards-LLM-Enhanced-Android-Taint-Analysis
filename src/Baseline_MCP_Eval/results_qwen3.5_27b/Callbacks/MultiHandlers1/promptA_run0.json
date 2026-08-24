@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bb1be5cbf1aa7a72eec3ab534b85531fe048c45dec63a2b11a6377d625721777",
+  "execution_time_seconds": 68.94,
+  "total_time_seconds": 68.94,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: float getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Longitude coordinate from Location.getLongitude() is extracted in MyLocationListener1.onLocationChanged(), concatenated into a string with latitude, passed to IDataProvider.setData(), stored in MultiHandlers2.data field, and then logged to Log.d() when MultiHandlers2.onResume() is called.",
+      "full_path": "Location.getLongitude() → MyLocationListener1.onLocationChanged() → IDataProvider.setData() → MultiHandlers2.data → MultiHandlers2.onResume() → Log.d()"
+    },
+    {
+      "source": "<android.location.Location: float getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Latitude coordinate from Location.getLatitude() is extracted in MyLocationListener1.onLocationChanged(), concatenated into a string with longitude, passed to IDataProvider.setData(), stored in MultiHandlers2.data field, and then logged to Log.d() when MultiHandlers2.onResume() is called.",
+      "full_path": "Location.getLatitude() → MyLocationListener1.onLocationChanged() → IDataProvider.setData() → MultiHandlers2.data → MultiHandlers2.onResume() → Log.d()"
+    }
+  ]
+}

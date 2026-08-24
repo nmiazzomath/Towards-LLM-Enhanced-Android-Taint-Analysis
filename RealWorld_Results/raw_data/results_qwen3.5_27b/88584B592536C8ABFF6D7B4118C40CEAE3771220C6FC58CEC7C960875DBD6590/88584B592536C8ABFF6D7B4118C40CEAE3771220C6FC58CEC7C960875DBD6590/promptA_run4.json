@@ -1,0 +1,104 @@
+{
+  "apk_sha256": "88584b592536c8abff6d7b4118c40ceae3771220c6fc58cec7c960875dbd6590",
+  "execution_time_seconds": 458.04,
+  "total_time_seconds": 458.04,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.mopub.network.PlayServicesUrlRewriter: java.lang.String rewriteUrl(java.lang.String)>",
+      "reasoning": "Device ID obtained from TelephonyManager flows into ClientMetadata constructor, then passed to PlayServicesUrlRewriter which embeds it into HTTP request URLs for ad network transmission",
+      "full_path": "TelephonyManager.getDeviceId() → ClientMetadata.<init>() → PlayServicesUrlRewriter.<init>() → PlayServicesUrlRewriter.rewriteUrl()"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.mopub.network.PlayServicesUrlRewriter: java.lang.String rewriteUrl(java.lang.String)>",
+      "reasoning": "Android ID retrieved via Settings.Secure.getString() flows into ClientMetadata.getDeviceIdFromContext(), then used by PlayServicesUrlRewriter to inject into advertising request URLs",
+      "full_path": "Settings.Secure.getString() → ClientMetadata.getDeviceIdFromContext() → ClientMetadata.getDeviceId() → PlayServicesUrlRewriter.rewriteUrl()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<com.yandex.metrica.YandexMetrica: void reportEvent(java.lang.String)>",
+      "reasoning": "IMEI/Device ID collected by com.yandex.metrica.impl.ob.sr.b() calls TelephonyManager.getDeviceId(), aggregated by sr.d(), then transmitted via YandexMetrica analytics reporting",
+      "full_path": "TelephonyManager.getDeviceId() → com.yandex.metrica.impl.ob.sr.b() → com.yandex.metrica.impl.ob.sr.d() → YandexMetrica.reportEvent()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimOperator()>",
+      "sink": "<com.yandex.metrica.YandexMetrica: void reportEvent(java.lang.String)>",
+      "reasoning": "SIM operator code collected via su.c() calling getSimOperator(), aggregated by su.d(), transmitted through YandexMetrica analytics pipeline",
+      "full_path": "TelephonyManager.getSimOperator() → com.yandex.metrica.impl.ob.su.c() → com.yandex.metrica.impl.ob.su.d() → YandexMetrica.reportEvent()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getNetworkOperator()>",
+      "sink": "<com.yandex.metrica.YandexMetrica: void reportEvent(java.lang.String)>",
+      "reasoning": "Network operator code collected via so.f() calling getNetworkOperator(), aggregated by so.d() along with network type and operator name, transmitted through YandexMetrica analytics",
+      "full_path": "TelephonyManager.getNetworkOperator() → com.yandex.metrica.impl.ob.so.f() → com.yandex.metrica.impl.ob.so.d() → YandexMetrica.reportEvent()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimOperatorName()>",
+      "sink": "<com.yandex.metrica.YandexMetrica: void reportEvent(java.lang.String)>",
+      "reasoning": "SIM operator name collected via su.f() calling getSimOperatorName(), aggregated with SIM MCC/MNC by su.b() and su.d(), transmitted through YandexMetrica analytics pipeline",
+      "full_path": "TelephonyManager.getSimOperatorName() → com.yandex.metrica.impl.ob.su.f() → com.yandex.metrica.impl.ob.su.b() → com.yandex.metrica.impl.ob.su.d() → YandexMetrica.reportEvent()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.RealCall: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute()>",
+      "reasoning": "Device ID flows into ClientMetadata, then retrieved by BaseEvent.getClientAdvertisingId() for ad network events, ultimately sent via OkHttp network requests",
+      "full_path": "TelephonyManager.getDeviceId() → ClientMetadata.<init>() → ClientMetadata.getDeviceId() → BaseEvent.getClientAdvertisingId() → OkHttp RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimOperator()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.RealCall: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute()>",
+      "reasoning": "SIM operator flows into ClientMetadata.mSimOperator, retrieved by BaseEvent.getNetworkSimCode() for ad events, transmitted via OkHttp network requests to ad servers",
+      "full_path": "TelephonyManager.getSimOperator() → ClientMetadata.<init>() → ClientMetadata.getSimOperator() → BaseEvent.getNetworkSimCode() → OkHttp RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimOperatorName()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.RealCall: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute()>",
+      "reasoning": "SIM operator name flows into ClientMetadata.mSimOperatorName, retrieved by BaseEvent.getNetworkSimOperatorName() for ad events, transmitted via OkHttp to advertising networks",
+      "full_path": "TelephonyManager.getSimOperatorName() → ClientMetadata.<init>() → ClientMetadata.getSimOperatorName() → BaseEvent.getNetworkSimOperatorName() → OkHttp RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getNetworkOperator()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.RealCall: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute()>",
+      "reasoning": "Network operator code flows into ClientMetadata.mNetworkOperator, retrieved by BaseEvent.getNetworkOperatorCode() for ad analytics events, transmitted via OkHttp",
+      "full_path": "TelephonyManager.getNetworkOperator() → ClientMetadata.<init>() → ClientMetadata.getNetworkOperator() → BaseEvent.getNetworkOperatorCode() → OkHttp RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getNetworkOperatorName()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.RealCall: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute()>",
+      "reasoning": "Network operator name flows into ClientMetadata.mNetworkOperatorName, retrieved by BaseEvent.getNetworkOperatorName() for ad events, transmitted via OkHttp to advertising networks",
+      "full_path": "TelephonyManager.getNetworkOperatorName() → ClientMetadata.<init>() → ClientMetadata.getNetworkOperatorName() → BaseEvent.getNetworkOperatorName() → OkHttp RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.sdk.utils.logger.CryoLogger: void log(int, java.lang.String, java.lang.Throwable, java.lang.Object...)>",
+      "reasoning": "Device ID collected by AndroidManagerImpl.getImei() is logged via LogUtils.debug() during initialization, written to file system via CryoLogger for persistent storage",
+      "full_path": "TelephonyManager.getDeviceId() → AndroidManagerImpl.getImei() → LogUtils.debug() → CryoLogger.log() → FileWriter.write()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimOperator()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.mopub.common.logging.MoPubLog: void d(java.lang.String, java.lang.Throwable)>",
+      "reasoning": "SIM operator data collected and logged via MoPubLog.d() for debugging purposes, accessible via Android logcat",
+      "full_path": "TelephonyManager.getSimOperator() → ClientMetadata.<init>() → MoPubLog.d()"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.mopub.network.PlayServicesUrlRewriter: java.lang.String rewriteUrl(java.lang.String)>",
+      "reasoning": "Google Advertising ID retrieved via GpsHelper.fetchAdvertisingInfoSync() using reflection on AdvertisingIdClient, stored in ClientMetadata, then embedded into ad request URLs by PlayServicesUrlRewriter",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo() → GpsHelper.fetchAdvertisingInfoSync() → ClientMetadata.setAdvertisingInfo() → PlayServicesUrlRewriter.rewriteUrl()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getNetworkCountryIso()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.RealCall: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute()>",
+      "reasoning": "Network country ISO code flows into ClientMetadata.mIsoCountryCode, retrieved by BaseEvent.getNetworkIsoCountryCode() for ad events, transmitted via OkHttp to advertising networks",
+      "full_path": "TelephonyManager.getNetworkCountryIso() → ClientMetadata.<init>() → ClientMetadata.getIsoCountryCode() → BaseEvent.getNetworkIsoCountryCode() → OkHttp RealCall.execute()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimCountryIso()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.RealCall: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute()>",
+      "reasoning": "SIM country ISO code flows into ClientMetadata.mSimIsoCountryCode, retrieved by BaseEvent.getNetworkSimIsoCountryCode() for ad events, transmitted via OkHttp",
+      "full_path": "TelephonyManager.getSimCountryIso() → ClientMetadata.<init>() → ClientMetadata.getSimIsoCountryCode() → BaseEvent.getNetworkSimIsoCountryCode() → OkHttp RealCall.execute()"
+    }
+  ]
+}

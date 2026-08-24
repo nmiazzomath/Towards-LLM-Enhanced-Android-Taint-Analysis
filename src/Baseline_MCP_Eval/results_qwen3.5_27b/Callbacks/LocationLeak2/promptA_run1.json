@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "1541b300e05b3883a695d0c3a1b4db7ec1854c8c0714a748cd30624214f442d7",
+  "execution_time_seconds": 53.87,
+  "total_time_seconds": 53.87,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Location data from getLatitude() is stored in the latitude instance field, then read in onResume() and passed to Log.d() for logging, exposing sensitive location data.",
+      "full_path": "Location.getLatitude() → LocationLeak2.onLocationChanged() → latitude field → LocationLeak2.onResume() → Log.d()"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Location data from getLongitude() is stored in the longtitude instance field, then read in onResume() and passed to Log.d() for logging, exposing sensitive location data.",
+      "full_path": "Location.getLongitude() → LocationLeak2.onLocationChanged() → longtitude field → LocationLeak2.onResume() → Log.d()"
+    },
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.widget.Toast: android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)>",
+      "reasoning": "Location data from getLatitude() is stored in the latitude instance field, then read in onResume() and passed to Toast.makeText() which displays the sensitive location data to users.",
+      "full_path": "Location.getLatitude() → LocationLeak2.onLocationChanged() → latitude field → LocationLeak2.onResume() → Toast.makeText()"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.widget.Toast: android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)>",
+      "reasoning": "Location data from getLongitude() is stored in the longtitude instance field, then read in onResume() and passed to Toast.makeText() which displays the sensitive location data to users.",
+      "full_path": "Location.getLongitude() → LocationLeak2.onLocationChanged() → longtitude field → LocationLeak2.onResume() → Toast.makeText()"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "05f2664153087bddddaca42ac4ed55e69bcb104b082b28c3416c3c351d60acb0",
+  "execution_time_seconds": 98.12,
+  "total_time_seconds": 98.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The OutFlowActivity retrieves the device IMEI using TelephonyManager.getDeviceId() and passes it to InFlowActivity via an Intent extra with the key 'DroidBench'. InFlowActivity then retrieves the IMEI from the intent and logs it to the system log using Log.i().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_pass_action_string_through_api.OutFlowActivity: void onCreate(android.os.Bundle)> → <edu.mit.icc_pass_action_string_through_api.InFlowActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

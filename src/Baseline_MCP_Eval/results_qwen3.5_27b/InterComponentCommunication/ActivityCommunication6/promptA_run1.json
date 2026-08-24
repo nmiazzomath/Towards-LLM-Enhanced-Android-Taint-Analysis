@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "5d0d7c76361525b8f3d63f59ca9c313a28402872fc02db8153d6f370f95f8ce5",
+  "execution_time_seconds": 62.73,
+  "total_time_seconds": 62.73,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI is retrieved via TelephonyManager.getDeviceId() in OutFlowActivity.onCreate(), stored in an Intent extra with key 'DroidBench', and passed to InFlowActivity via startActivity(). InFlowActivity retrieves this tainted IMEI from the Intent and passes it to Log.i(), exposing the sensitive device identifier to the Android log.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.icc_intent_passed_through_api.OutFlowActivity.onCreate() → edu.mit.icc_intent_passed_through_api.InFlowActivity.onCreate() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

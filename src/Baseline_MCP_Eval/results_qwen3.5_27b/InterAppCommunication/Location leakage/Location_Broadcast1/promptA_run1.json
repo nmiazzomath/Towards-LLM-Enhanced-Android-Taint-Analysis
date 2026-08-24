@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bf44bbf263b578f003cb07825e4015718828777aff70535132a6fc2f859b2adf",
+  "execution_time_seconds": 93.79,
+  "total_time_seconds": 93.79,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "Latitude obtained from Location object is converted to string via Double.toString() and concatenated into the tainted 'loc' field in onLocationChanged(). This tainted field is then added as an Intent extra and transmitted to an external component (com.example.collector) via startActivity(), exposing private location data.",
+      "full_path": "<android.location.Location: double getLatitude()> → com.example.location_broadcast.location_broadcast.onLocationChanged(Location) → com.example.location_broadcast.location_broadcast.onReceive(Context,Intent) → <android.content.Context: void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "Longitude obtained from Location object is converted to string via Double.toString() and concatenated into the tainted 'loc' field in onLocationChanged(). This tainted field is then added as an Intent extra and transmitted to an external component (com.example.collector) via startActivity(), exposing private location data.",
+      "full_path": "<android.location.Location: double getLongitude()> → com.example.location_broadcast.location_broadcast.onLocationChanged(Location) → com.example.location_broadcast.location_broadcast.onReceive(Context,Intent) → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

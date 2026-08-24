@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6df677c8cfda8d63b0d089a2cac515cfff04a32433d70c29a1f3625be5388f70",
+  "execution_time_seconds": 67.71,
+  "total_time_seconds": 67.71,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, android.app.PendingIntent, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device ID obtained from TelephonyManager.getDeviceId() in ConcreteClass.foo() is directly returned as a String, captured in variable 's' in MainActivity.onCreate(), and then passed unchanged to ConcreteClass.bar() which sends it via SMS to an external number (+49 1234) using SmsManager.sendTextMessage(), creating an unauthorized data exfiltration path.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ConcreteClass.foo(android.content.Context):java.lang.String → de.ecspride.ConcreteClass.bar(java.lang.String):void → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, android.app.PendingIntent, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

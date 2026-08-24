@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e3b878ee0301bbfc89e22667600d05f1e6827a008fefc5e2118c5289d2db7786",
+  "execution_time_seconds": 77.91,
+  "total_time_seconds": 77.91,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In ActivityEventSequence1.onStart(), the device ID (sensitive PII) is retrieved via TelephonyManager.getDeviceId() and stored in the instance field 'd1'. This tainted data flows through the field and is then passed to SmsManager.sendTextMessage() in the onResume() lifecycle method, which transmits the device ID via SMS to the external recipient stored in 'recpNo' (5556).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.uta.ActivityEventSequence1.onStart() → field d1 → edu.uta.ActivityEventSequence1.onResume() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "apk_sha256": "bb1be5cbf1aa7a72eec3ab534b85531fe048c45dec63a2b11a6377d625721777",
+  "results": [
+    {
+      "source": "<android.location.location: double getlongitude()>",
+      "sink": "<android.util.log: int d(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.location: double getlongitude()> → <de.ecspride.mylocationlistener1: void onlocationchanged(android.location.location)> → <de.ecspride.idataprovider: void setdata(java.lang.string)> → <de.ecspride.multihandlers1: void setdata(java.lang.string)> → <de.ecspride.multihandlers1: void onresume()> → <android.util.log: int d(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.92
+    },
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<android.util.log: int d(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.location: double getlatitude()> → <de.ecspride.mylocationlistener1: void onlocationchanged(android.location.location)> → <de.ecspride.idataprovider: void setdata(java.lang.string)> → <de.ecspride.multihandlers1: void setdata(java.lang.string)> → <de.ecspride.multihandlers1: void onresume()> → <android.util.log: int d(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.919
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

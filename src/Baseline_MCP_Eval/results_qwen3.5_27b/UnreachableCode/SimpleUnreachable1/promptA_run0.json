@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "7624bddfcb529b0a46d355a5027965fe737a3b0e7ed644249f08520adc0855d9",
+  "execution_time_seconds": 110.90,
+  "total_time_seconds": 110.90,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log:int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The getDeviceId() method retrieves the device identifier (IMEI/MEID) which is sensitive PII data. This tainted data flows through the 'id' variable in MainActivity.onCreate() and is directly passed to Log.d(), which exposes the sensitive device identifier to the Logcat logging system where it can be read by other apps or extracted from device logs.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → droidbench.sit.fraunhofer.de.simpleunreachable1.MainActivity.onCreate → <android.util.Log:int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

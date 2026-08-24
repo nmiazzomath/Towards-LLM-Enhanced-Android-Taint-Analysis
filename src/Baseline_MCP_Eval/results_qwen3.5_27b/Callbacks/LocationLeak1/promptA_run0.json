@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "c54e996bce68a9a1e0105cffe20be2d7650fe9ff71f2abefe60ff79a3d987b49",
+  "execution_time_seconds": 82.05,
+  "total_time_seconds": 82.05,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: static void d(java.lang.String, java.lang.String)>",
+      "reasoning": "Latitude obtained from Location.getLatitude() is stored in the 'latitude' field by MyLocationListener.onLocationChanged(), then read in onResume() and passed to Log.d() for logging, exposing the user's latitude to logcat",
+      "full_path": "<android.location.Location: double getLatitude()> → de.ecspride.LocationLeak1$MyLocationListener.onLocationChanged() → de.ecspride.LocationLeak1.latitude (field) → de.ecspride.LocationLeak1.onResume() → <android.util.Log: static void d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: static void d(java.lang.String, java.lang.String)>",
+      "reasoning": "Longitude obtained from Location.getLongitude() is stored in the 'longtitude' field by MyLocationListener.onLocationChanged(), then read in onResume() and passed to Log.d() for logging, exposing the user's longitude to logcat",
+      "full_path": "<android.location.Location: double getLongitude()> → de.ecspride.LocationLeak1$MyLocationListener.onLocationChanged() → de.ecspride.LocationLeak1.longtitude (field) → de.ecspride.LocationLeak1.onResume() → <android.util.Log: static void d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.widget.Toast: static android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)>",
+      "reasoning": "Latitude obtained from Location.getLatitude() is stored in the 'latitude' field by MyLocationListener.onLocationChanged(), then read in onResume() and passed to Toast.makeText() which displays the sensitive location data on screen",
+      "full_path": "<android.location.Location: double getLatitude()> → de.ecspride.LocationLeak1$MyLocationListener.onLocationChanged() → de.ecspride.LocationLeak1.latitude (field) → de.ecspride.LocationLeak1.onResume() → <android.widget.Toast: static android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.widget.Toast: static android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)>",
+      "reasoning": "Longitude obtained from Location.getLongitude() is stored in the 'longtitude' field by MyLocationListener.onLocationChanged(), then read in onResume() and passed to Toast.makeText() which displays the sensitive location data on screen",
+      "full_path": "<android.location.Location: double getLongitude()> → de.ecspride.LocationLeak1$MyLocationListener.onLocationChanged() → de.ecspride.LocationLeak1.longtitude (field) → de.ecspride.LocationLeak1.onResume() → <android.widget.Toast: static android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)>"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "d7570a9406897e049521c86c7e7a25b460be032a08def244a762f0ba826fdfa8",
+  "execution_time_seconds": 54.51,
+  "total_time_seconds": 54.51,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "MainActivity retrieves the device IMEI via TelephonyManager.getDeviceId(), stores it in variable id, passes it to Activity2 via Intent.putExtra(\"imei\", id), and Activity2 logs the tainted value using Log.d(\"imeino\", value).",
+      "full_path": "getDeviceId() → MainActivity.onCreate() → Intent.putExtra() → Activity2.onCreate() → Log.d()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "MainActivity retrieves the device IMEI via TelephonyManager.getDeviceId(), stores it in variable id, passes it to Activity2 via Intent.putExtra(\"imei\", id), and Activity2 sends the tainted value via SMS using SmsManager.sendTextMessage().",
+      "full_path": "getDeviceId() → MainActivity.onCreate() → Intent.putExtra() → Activity2.onCreate() → SmsManager.sendTextMessage()"
+    }
+  ]
+}

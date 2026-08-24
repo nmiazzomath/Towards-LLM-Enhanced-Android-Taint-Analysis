@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 249.53,
+  "total_time_seconds": 249.53,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Device ID (IMEI) is collected by com.check.u.a() via TelephonyManager.getDeviceId(), then the combined device info string is passed to com.services.i.run() which uploads it via com.check.r.a() using HttpURLConnection for exfiltration to C2 server.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <com.check.u: String a(android.content.Context)> → <com.services.i: void run()> → <com.check.r: Boolean a(String,String,String,android.content.Context)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getLine1Number()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Phone number is collected alongside device ID in com.check.u.a() via TelephonyManager.getLine1Number(), then exfiltrated through the same HTTP POST path in com.check.r.a().",
+      "full_path": "<android.telephony.TelephonyManager: String getLine1Number()> → <com.check.u: String a(android.content.Context)> → <com.services.i: void run()> → <com.check.r: Boolean a(String,String,String,android.content.Context)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.content.ContentResolver: Cursor query(android.net.Uri,String[],String,String[],String)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "SMS messages from inbox/outbox/draft/sent folders are queried via ContentResolver.query() in com.g.b.a(), stored to sms.txt by com.check.f.run(), then uploaded via com.check.r.a() using HttpURLConnection for exfiltration.",
+      "full_path": "<android.content.ContentResolver: Cursor query(android.net.Uri,String[],String,String[],String)> → <com.g.b: String a(android.content.Context)> → <com.check.f: void run()> → <com.check.r: Boolean a(String,String,String,android.content.Context)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.content.ContentResolver: Cursor query(android.net.Uri,String[],String,String[],String)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Call log records (incoming/outgoing/missed calls with numbers, names, duration) are queried via ContentResolver.query() against CallLog.Calls.CONTENT_URI in com.c.b.a(), then exfiltrated through the HTTP POST mechanism.",
+      "full_path": "<android.content.ContentResolver: Cursor query(android.net.Uri,String[],String,String[],String)> → <com.c.b: String a(android.content.Context)> → <com.check.e: void c(android.content.Context)> → <com.check.r: Boolean a(String,String,String,android.content.Context)> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getSubscriberId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "SIM subscriber ID is retrieved via getSubscriberId() in com.baidu.location.bf.f() to determine carrier, cell location data is collected via getCellLocation(), then location data is exfiltrated via Baidu location SDK through com.baidu.location.y using HttpURLConnection.",
+      "full_path": "<android.telephony.TelephonyManager: String getSubscriberId()> → <com.baidu.location.bf: int f()> → <com.baidu.location.bf: void b()> → <com.baidu.location.y: void c()> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.media.MediaRecorder: void start()>",
+      "sink": "<java.io.FileOutputStream: void write(byte[],int,int)>",
+      "reasoning": "Audio recording is initiated via MediaRecorder.start() in com.h.a.a() for call interception, with recorded audio written to local files via FileOutputStream.write() for potential later exfiltration.",
+      "full_path": "<android.media.MediaRecorder: void start()> → <com.h.a: void a(String)> → <java.io.FileOutputStream: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Device ID is also collected by the Baidu location SDK in com.baidu.location.by constructor via TelephonyManager.getDeviceId(), then included in location tracking data sent to remote servers via com.baidu.location.y.c() which uses HttpURLConnection.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <com.baidu.location.by: void <init>()> → <com.baidu.location.by: String a(boolean)> → <com.baidu.location.y: void c()> → <java.net.HttpURLConnection: void connect()>"
+    },
+    {
+      "source": "<android.content.ContentResolver: Cursor query(android.net.Uri,String[],String,String[],String)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Contacts are queried via ContentResolver.query() against ContactsContract.Contacts.CONTENT_URI when SMS sender IDs are resolved to contact names in com.g.b.a(), then contact information is included in the exfiltrated SMS data.",
+      "full_path": "<android.content.ContentResolver: Cursor query(android.net.Uri,String[],String,String[],String)> → <com.g.b: List a(android.content.Context,String)> → <com.g.b: String a(android.content.Context)> → <com.check.r: Boolean a(String,String,String,android.content.Context)> → <java.net.HttpURLConnection: void connect()>"
+    }
+  ]
+}

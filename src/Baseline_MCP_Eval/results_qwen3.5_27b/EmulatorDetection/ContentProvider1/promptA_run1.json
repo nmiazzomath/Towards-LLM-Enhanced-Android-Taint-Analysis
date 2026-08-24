@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "21a375e183586a72876d2941b31cfe0e75557bb5beab346511734c2e2de681a3",
+  "execution_time_seconds": 55.52,
+  "total_time_seconds": 55.52,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>",
+      "reasoning": "The IMEI device identifier obtained from TelephonyManager.getDeviceId() is assigned to the 'imei' variable, which is then passed as the message content to SmsManager.sendTextMessage(), causing the sensitive device identifier to be transmitted via SMS to an external phone number.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int v(java.lang.String,java.lang.String)>",
+      "reasoning": "The IMEI device identifier obtained from TelephonyManager.getDeviceId() is assigned to the 'imei' variable, which is then passed as the log message to android.util.Log.v(), exposing the sensitive device identifier in application logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int v(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "797fdba02afa73d1dea56f0bdd85f2dfa0d4cd1f6646503732c916ba804c318c",
+  "execution_time_seconds": 68.34,
+  "total_time_seconds": 68.34,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In AnotherActivity.onCreate(), the device ID (sensitive identifier) is obtained via TelephonyManager.getDeviceId() and stored in the shared Singleton field s. Later, in MainActivity.onStop(), this tainted device ID is retrieved from Singleton.v().s and passed to Log.i(), which logs it to Logcat where it can be exposed to external observers (e.g., via USB debugging or rooted devices).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.to_components_share_memory.AnotherActivity.onCreate() → edu.mit.to_components_share_memory.Singleton.v() → edu.mit.to_components_share_memory.Singleton.s → edu.mit.to_components_share_memory.MainActivity.onStop() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

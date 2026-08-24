@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 402.44,
+  "total_time_seconds": 402.44,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<java.net.URL: java.net.openConnection()>",
+      "reasoning": "TelephonyManager.getDeviceId() retrieves the device IMEI/ID, which is combined with phone number and device info in com.check.u.a(Context), written to a file via com.check.u.a(Context,String,String), then uploaded to remote server via com.check.r.a(String,String,String,Context) which uses URL.openConnection() for HTTP POST transmission.",
+      "full_path": "TelephonyManager.getDeviceId() → com.check.u.a(Context) → com.check.u.a(Context,String,String) [FileOutputStream.write] → com.check.r.a(String,String,String,Context) [URL.openConnection()]"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getLine1Number()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "TelephonyManager.getLine1Number() retrieves the phone number, collected in com.check.u.a(Context), stored locally, then exfiltrated via com.check.r.a(String,String,String,Context) using HttpURLConnection.getOutputStream() to send POST data.",
+      "full_path": "TelephonyManager.getLine1Number() → com.check.u.a(Context) → com.check.u.a(Context,String,String) → com.check.r.a(String,String,String,Context) [HttpURLConnection.getOutputStream()]"
+    },
+    {
+      "source": "<android.content.ContentResolver: Cursor query(Uri,String[],String,String[],String)>",
+      "sink": "<java.net.URL: java.net.openConnection()>",
+      "reasoning": "ContentResolver.query() is used in com.g.b.a(Context) to access SMS from content://sms/inbox, outbox, draft, sent. The SMS content is written to file via com.check.u.a(), then uploaded via com.check.r.a() which uses URL.openConnection().",
+      "full_path": "ContentResolver.query(content://sms/...) → com.g.b.a(Context) → com.check.f.run() → com.check.u.a(Context,String,String) → com.check.r.a(String,String,String,Context) [URL.openConnection()]"
+    },
+    {
+      "source": "<android.content.ContentResolver: Cursor query(Uri,String[],String,String[],String)>",
+      "sink": "<java.io.DataOutputStream: void write(byte[],int,int)>",
+      "reasoning": "ContentResolver.query() is used in com.c.b.a(Context) to access CallLog.Calls.CONTENT_URI for call history. The data flows through com.check.k.run(), written to file, then exfiltrated via com.check.r.a() using DataOutputStream.write().",
+      "full_path": "ContentResolver.query(CallLog.Calls.CONTENT_URI) → com.c.b.a(Context) → com.check.k.run() → com.check.u.a(Context,String,String) → com.check.r.a(String,String,String,Context) [DataOutputStream.write()]"
+    },
+    {
+      "source": "<android.content.ContentResolver: Cursor query(Uri,String[],String,String[],String)>",
+      "sink": "<org.apache.http.client.HttpClient: HttpResponse execute(HttpPost)>",
+      "reasoning": "ContentResolver.query() is used in com.b.a.a(Context) to access browser bookmarks from content://browser/bookmarks. The data is stored via com.check.u.a() and uploaded via com.services.SystemService.i.run() using com.til.utils.HttpHelper which uses HttpClient.execute(HttpPost).",
+      "full_path": "ContentResolver.query(content://browser/bookmarks) → com.b.a.a(Context) → com.check.h.run() → com.check.u.a(Context,String,String) → com.check.r.a(String,String,String) [HttpClient.execute(HttpPost)]"
+    },
+    {
+      "source": "<android.accounts.AccountManager: Account[] getAccounts()>",
+      "sink": "<java.net.HttpURLConnection: void setDoOutput(boolean)>",
+      "reasoning": "AccountManager.getAccounts() retrieves all user accounts (email accounts, social accounts, etc.) in com.a.a.a(Context). Data is stored via com.check.u.a() and uploaded via com.check.r.a() using HttpURLConnection with setDoOutput(true).",
+      "full_path": "AccountManager.getAccounts() → com.a.a.a(Context) → com.check.e.a(Context) → com.check.o.run() → com.check.r.a(String,String,String) [HttpURLConnection.setDoOutput()]"
+    },
+    {
+      "source": "<com.baidu.location.BDLocation: double b()>",
+      "sink": "<java.io.DataOutputStream: void writeBytes(String)>",
+      "reasoning": "BDLocation.b() returns latitude and BDLocation.c() returns longitude from Baidu location service. In com.services.a.a(BDLocation), the GPS coordinates are combined with device ID and sent via com.services.b.run() using com.check.r.a() which writes to DataOutputStream.",
+      "full_path": "BDLocation.b() [latitude] → BDLocation.c() [longitude] → com.services.a.a(BDLocation) → com.services.b.run() → com.check.r.a(String,String,String) [DataOutputStream.writeBytes()]"
+    },
+    {
+      "source": "<android.media.MediaRecorder: void setAudioSource(int)>",
+      "sink": "<java.net.URL: java.net.openConnection()>",
+      "reasoning": "MediaRecorder.setAudioSource(1) is called in com.h.a.a(String) to start recording audio from MIC. The recorded file is later retrieved by com.h.a.b() and can be exfiltrated. Similarly, com.callrecorder.service.CallService.a() records calls to /CR/*.mp3 which are then uploaded via com.check.e.c() → com.check.q.run() → com.check.r.a().",
+      "full_path": "MediaRecorder.setAudioSource(1) → com.h.a.a(String) [com.h.a.a] → com.services.d.handleMessage() → com.h.a.b() → com.check.r.a(String,String,String,Context) [URL.openConnection()]"
+    },
+    {
+      "source": "<android.os.Environment: File getExternalStorageDirectory()>",
+      "sink": "<java.io.ZipOutputStream: void write(byte[],int,int)>",
+      "reasoning": "Environment.getExternalStorageDirectory() is used in com.e.a.a(String) to recursively scan SD card for sensitive files (.doc, .txt, .apk, .jpg, .png, .mp3, .db). File paths are collected, zipped via com.i.a.a(String) using ZipOutputStream.write(), then uploaded via com.check.r.a().",
+      "full_path": "Environment.getExternalStorageDirectory() → com.e.a.a(String) → com.check.n.run() → com.check.u.a(Context,String,String) → com.check.r.a(String,String,String,Context)"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: int getResponseCode()>",
+      "reasoning": "TelephonyManager.getDeviceId() is accessed in com.check.u.a(Context), combined with Build.MODEL and Build.VERSION.RELEASE to create device fingerprint. This fingerprint is sent to C2 server http://ht.52vpen.net:8081/GetDefaultSetting via com.services.PushService.b(String,String) which uses HttpURLConnection.getResponseCode().",
+      "full_path": "TelephonyManager.getDeviceId() → com.check.u.a(Context) → com.services.PushService.b(String,String) → HttpURLConnection.getResponseCode()"
+    },
+    {
+      "source": "<com.baidu.location.BDLocation: double b()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Baidu location BDLocation provides GPS coordinates (b()=latitude, c()=longitude). In com.services.a.a(BDLocation), the location is formatted as 'lat,lon', combined with device info, and sent to remote server via com.services.b.run() → com.check.r.a() using HttpURLConnection.getOutputStream().",
+      "full_path": "com.baidu.location.h.a(BDLocation) → BDLocation.b()/c() → com.services.a.a(BDLocation) → com.services.b.run() → com.check.r.a(String,String,String) [HttpURLConnection.getOutputStream()]"
+    },
+    {
+      "source": "<android.content.Context: java.io.FileInputStream openFileInput(String)>",
+      "sink": "<java.net.HttpURLConnection: void setRequestMethod(String)>",
+      "reasoning": "Context.openFileInput() reads previously stored sensitive data files (sms.txt, callhistory.txt, etc.). In com.check.r.a(String,String,String,Context), the file is read and uploaded via multipart/form-data POST request using HttpURLConnection with setRequestMethod('POST').",
+      "full_path": "Context.openFileInput(sms.txt) → com.check.r.a(String,String,String,Context) [DataOutputStream.write] → HttpURLConnection.setRequestMethod('POST')"
+    }
+  ]
+}

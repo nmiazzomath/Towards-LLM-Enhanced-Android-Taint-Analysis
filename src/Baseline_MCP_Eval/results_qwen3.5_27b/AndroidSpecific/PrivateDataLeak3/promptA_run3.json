@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "da460f21321c85ccc8ee4f33596dfc78a1f5cc1ea80c4e385431c97396f0a673",
+  "execution_time_seconds": 84.48,
+  "total_time_seconds": 84.48,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, String, String, java.util.ArrayList, java.util.ArrayList)>",
+      "reasoning": "In onCreate(), TelephonyManager.getDeviceId() returns the IMEI which is written to file 'out.txt'. In onResume(), the file is read and the tainted IMEI data is sent via SMS using SmsManager.sendTextMessage() to external number '+49'.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.MainActivity.onCreate() → de.ecspride.MainActivity.onResume() → <android.telephony.SmsManager: void sendTextMessage(String, String, String, java.util.ArrayList, java.util.ArrayList)>"
+    }
+  ]
+}

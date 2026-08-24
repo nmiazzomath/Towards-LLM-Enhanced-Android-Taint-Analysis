@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "09a2a15c5c0e35c6a9095d1dd832c50745dc7eaf26b18bf85db5c3fd66cf8552",
+  "execution_time_seconds": 124.94,
+  "total_time_seconds": 124.94,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The device ID is retrieved via TelephonyManager.getDeviceId() in MainActivity.onCreate(), passed as a String parameter to the MyRunnable inner class constructor where it is stored in the deviceId field, then the device ID flows to Log.d() in MyRunnable.run() which logs the sensitive PII to system logcat",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.MainActivity.MyRunnable.<init>(de.ecspride.MainActivity, java.lang.String) → de.ecspride.MainActivity.MyRunnable.run() → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

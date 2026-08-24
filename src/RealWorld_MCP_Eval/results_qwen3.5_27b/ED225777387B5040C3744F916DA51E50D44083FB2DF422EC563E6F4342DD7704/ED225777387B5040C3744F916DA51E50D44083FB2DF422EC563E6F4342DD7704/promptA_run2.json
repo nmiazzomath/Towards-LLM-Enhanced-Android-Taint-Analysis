@@ -1,0 +1,80 @@
+{
+  "apk_sha256": "ed225777387b5040c3744f916da51e50d44083fb2df422ec563e6f4342dd7704",
+  "execution_time_seconds": 751.20,
+  "total_time_seconds": 751.20,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "Android ID is read from Settings.Secure in ClientMetadata.getDeviceIdFromContext(), stored in ClientMetadata.mUdid, then used in MoPub BaseEvent tracking and sent via Networking.PlayServicesUrlRewriter in HTTP requests",
+      "full_path": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)> → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.common.ClientMetadata: java.lang.String getDeviceIdFromContext(android.content.Context)> → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.common.ClientMetadata: java.lang.String getDeviceId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.network.Networking: com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.network.MoPubRequestQueue getRequestQueue()> → Network exfiltration"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "Android ID is read from Settings.Secure in TestIdManagerImpl.getTestId(1), converted to UUID, then sent via SendArbbackTask.doInBackground() through RequestManager.sendRequest()",
+      "full_path": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)> → Network exfiltration"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "IMEI is read from TelephonyManager in AndroidManagerImpl.getImei() (for SDK_INT < 26), then sent via SendArbbackTask.doInBackground() through RequestManager.sendRequest()",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.android.AndroidManagerImpl: java.lang.String getImei()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)> → Network exfiltration"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getImei()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "IMEI is read from TelephonyManager in AndroidManagerImpl.getImei() (for SDK_INT >= 26), then sent via SendArbbackTask.doInBackground() through RequestManager.sendRequest()",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getImei()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.android.AndroidManagerImpl: java.lang.String getImei()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)> → Network exfiltration"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String, java.lang.Class, java.lang.String, com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RequestBody)>",
+      "reasoning": "IMEI is read from TelephonyManager in AndroidManagerImpl.getImei(), used in registerClient() POST body, then sent via RequestManager.sendRequest() with POST method",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.android.AndroidManagerImpl: java.lang.String getImei()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.repository.server.CryopiggyServerRepository: java.lang.String registerClient()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String, java.lang.Class, java.lang.String, com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RequestBody)> → Network exfiltration"
+    },
+    {
+      "source": "<android.net.wifi.WifiInfo: java.lang.String getMacAddress()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "WiFi MAC address is read from WifiInfo in TestIdManagerImpl.getTestId(2), converted to UUID, then sent via SendArbbackTask.doInBackground() through RequestManager.sendRequest()",
+      "full_path": "<android.net.wifi.WifiInfo: java.lang.String getMacAddress()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)> → Network exfiltration"
+    },
+    {
+      "source": "<android.bluetooth.BluetoothAdapter: java.lang.String getAddress()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "Bluetooth MAC address is read from BluetoothAdapter in TestIdManagerImpl.getTestId(3), converted to UUID, then sent via SendArbbackTask.doInBackground() through RequestManager.sendRequest()",
+      "full_path": "<android.bluetooth.BluetoothAdapter: java.lang.String getAddress()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)> → Network exfiltration"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "Google Advertising ID (GAID) is read via reflection in GoogleManagerImpl.getAdvId(), then sent via SendArbbackTask.doInBackground() through RequestManager.sendRequest()",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.google.GoogleManagerImpl: java.lang.String getAdvId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)> → Network exfiltration"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String, java.lang.Class, java.lang.String, com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RequestBody)>",
+      "reasoning": "Google Advertising ID (GAID) is read via reflection in GoogleManagerImpl.getAdvId(), used in registerClient() POST body, then sent via RequestManager.sendRequest() with POST method",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.google.GoogleManagerImpl: java.lang.String getAdvId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.repository.server.CryopiggyServerRepository: java.lang.String registerClient()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String, java.lang.Class, java.lang.String, com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RequestBody)> → Network exfiltration"
+    },
+    {
+      "source": "<com.yandex.metrica.YandexMetrica: java.lang.String requestAppMetricaDeviceID()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)>",
+      "reasoning": "Yandex Metrica device ID is read via YandexMetrica.requestAppMetricaDeviceID() in AppMetricaInit.doExecute(), stored in Settings.yandexId, then used in TestIdManagerImpl.getTestId(0) and sent via SendArbbackTask.doInBackground() through RequestManager.sendRequest()",
+      "full_path": "<com.yandex.metrica.YandexMetrica: java.lang.String requestAppMetricaDeviceID()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.yandex.AppMetricaInit: java.lang.Boolean doExecute()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.data.Settings: java.lang.String getYandexId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.task.server.SendArbbackTask: java.lang.Boolean doInBackground()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: boolean sendRequest(java.lang.String)> → Network exfiltration"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.network.Networking: com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.network.MoPubRequestQueue getRequestQueue()>",
+      "reasoning": "SIM IMSI/ICCID data is read from TelephonyManager in ClientMetadata constructor, used for network operator/SIM tracking in BaseEvent events, then sent via MoPub networking",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()> → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.common.ClientMetadata: void <init>(android.content.Context)> → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.common.event.BaseEvent: void <init>(com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.common.event.BaseEvent$Builder)> → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.network.Networking: com.cook.catalog.shrimp.recipes.free.app.offline.lib.mopub.network.MoPubRequestQueue getRequestQueue()> → Network exfiltration"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String, java.lang.Class, java.lang.String, com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RequestBody)>",
+      "reasoning": "Android ID is read from Settings.Secure, converted to UUID in TestIdManagerImpl.getTestId(1), used in registerClient() POST body, then sent via RequestManager.sendRequest() with POST method",
+      "full_path": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.testid.TestIdManagerImpl: java.lang.String getTestId(int)> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.repository.server.CryopiggyServerRepository: java.lang.String registerClient()> → <com.cook.catalog.shrimp.recipes.free.app.offline.sdk.manager.request.RequestManager: java.lang.Object sendRequest(java.lang.String, java.lang.Class, java.lang.String, com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.RequestBody)> → Network exfiltration"
+    }
+  ]
+}

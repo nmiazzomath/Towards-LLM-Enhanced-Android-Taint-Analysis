@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "009ab3254991d1acc08684e3d5dbec24cb88836e1a2bb7049082c885869c4477",
+  "execution_time_seconds": 85.97,
+  "total_time_seconds": 85.97,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<edu.wayne.cs.ParentClass: java.lang.String source(android.content.Context)>",
+      "sink": "<android.util.Log: void d(java.lang.String,java.lang.String)>",
+      "reasoning": "The source method extracts data from the Android Context parameter and returns it as a String. This tainted data flows through MainActivity.onCreate where it is immediately passed to the sink method, which calls Log.d to write the sensitive data to Android's system log (logcat), exposing it to external observers.",
+      "full_path": "<edu.wayne.cs.ParentClass: java.lang.String source(android.content.Context)> → edu.wayne.cs.MainActivity.onCreate → <edu.wayne.cs.ParentClass: void sink(java.lang.String)> → <android.util.Log: void d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

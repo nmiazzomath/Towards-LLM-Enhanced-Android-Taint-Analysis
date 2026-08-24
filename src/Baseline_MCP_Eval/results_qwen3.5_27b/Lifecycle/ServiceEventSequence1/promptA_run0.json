@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4d49b4f388ff29fda9e97e8b8202708239e3f08e62d559abe0c207939f33aab8",
+  "execution_time_seconds": 105.94,
+  "total_time_seconds": 105.94,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>",
+      "reasoning": "Device ID from TelephonyManager.getDeviceId() is stored in field d1, which flows to d2 in ServiceEventSequence1.onBind(). The tainted d2 is then sent via SMS through SmsManager.sendTextMessage(). This creates a privacy leak if onBind() executes before onStartCommand(), causing the sensitive device identifier to be transmitted.",
+      "full_path": "TelephonyManager.getDeviceId() → ServiceEventSequence1.onStartCommand() → d1 → ServiceEventSequence1.onBind() → d2 → SmsManager.sendTextMessage()"
+    }
+  ]
+}

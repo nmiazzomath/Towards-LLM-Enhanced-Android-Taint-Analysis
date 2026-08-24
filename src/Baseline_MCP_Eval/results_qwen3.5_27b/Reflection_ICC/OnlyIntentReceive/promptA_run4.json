@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e7fb23b904d19657297824ac8b0b34bc485b7cbdd46f30323812ec17dac27ad0",
+  "execution_time_seconds": 57.01,
+  "total_time_seconds": 57.01,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.gsm.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In MainActivity.onCreate(), the app obtains the device IMEI by invoking TelephonyManager.getDeviceId() via reflection. The tainted IMEI is stored in field 'id' and passed to Activity2 through an Intent extra named 'imeino'. Activity2.onCreate() extracts this value using send.take() which calls Intent.getStringExtra(). The extracted IMEI is then passed directly to SmsManager.sendTextMessage() to send the sensitive device identifier to the phone number '555-4'. No sanitization or validation occurs between the source and sink.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> -> com.example.sinkintentonly.MainActivity.onCreate() -> com.example.sinkintentonly.Activity2.onCreate() -> com.example.sinkintentonly.send.take() -> <android.telephony.gsm.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

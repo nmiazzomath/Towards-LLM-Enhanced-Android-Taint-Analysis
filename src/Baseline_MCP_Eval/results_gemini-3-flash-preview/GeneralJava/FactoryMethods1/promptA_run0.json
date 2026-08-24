@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "76a636a3d053952bff751a632ba3b09ce1acedbc844f1a0e0a25faa8ef24aa31",
+  "execution_time_seconds": 140.97,
+  "total_time_seconds": 219.16,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device's sensitive location data via 'getLastKnownLocation' and subsequently writes the latitude and longitude coordinates to the system log using 'Log.d', creating a source-to-sink leakage path.",
+      "full_path": "android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String) → de.ecspride.FactoryMethods1: void onCreate(android.os.Bundle) → android.util.Log: int d(java.lang.String,java.lang.String)"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "531fdd1fe8e1e97c2a308596615c7abd2c9c2a4816538218afcedafef2ea26b4",
+  "execution_time_seconds": 61.14,
+  "total_time_seconds": 61.14,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "Sensitive location data is obtained via getLatitude() and getLongitude() in MyLocationListener.onLocationChanged, passed to LocationLeak3.setData where it is stored in a field, and subsequently logged in LocationLeak3.onResume.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MyLocationListener: void onLocationChanged(android.location.Location)> → <de.ecspride.LocationLeak3: void setData(java.lang.String)> → <de.ecspride.LocationLeak3: void onResume()> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

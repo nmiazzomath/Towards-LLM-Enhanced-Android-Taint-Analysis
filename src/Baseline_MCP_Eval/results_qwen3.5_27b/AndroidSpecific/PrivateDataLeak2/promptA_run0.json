@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "29d345df0bdb04cb038b4f0585dbc59b0a6586c57ee01d7cee9536502525f07e",
+  "execution_time_seconds": 57.87,
+  "total_time_seconds": 57.87,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.TextView: android.text.Editable getText()>",
+      "sink": "<android.util.Log: void v(java.lang.String, java.lang.String)>",
+      "reasoning": "The onCreate method retrieves user-entered text from a password EditText field (pwField) via getText(), converts it to String, and passes it to Log.v() which logs the sensitive data to Logcat where it can be captured by other apps with READ_LOGS permission or debuggers.",
+      "full_path": "android.widget.TextView.getText() → android.text.Editable.toString() → android.util.Log.v(String, String)"
+    }
+  ]
+}

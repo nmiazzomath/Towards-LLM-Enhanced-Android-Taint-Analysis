@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "7624bddfcb529b0a46d355a5027965fe737a3b0e7ed644249f08520adc0855d9",
+  "execution_time_seconds": 67.50,
+  "total_time_seconds": 67.50,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() method retrieves the device's IMEI/IMSI which is sensitive personal data. This tainted value is stored in the 'id' variable and then passed directly to Log.d() which outputs the sensitive data to Android's logcat where it can be read by any process with log access permissions.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → droidbench.sit.fraunhofer.de.simpleunreachable1.MainActivity.onCreate → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

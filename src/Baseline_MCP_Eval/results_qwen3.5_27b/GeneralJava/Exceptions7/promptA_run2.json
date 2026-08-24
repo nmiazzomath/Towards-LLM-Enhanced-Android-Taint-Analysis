@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "efdd4fe01bd01d05b5557d646cb6d30833da4ac05d22b3a69d7a0cc330bcfc00",
+  "execution_time_seconds": 99.00,
+  "total_time_seconds": 99.00,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>",
+      "reasoning": "The device IMEI is obtained via TelephonyManager.getDeviceId() and stored in the 'imei' field of Exceptions7. The tainted IMEI value is then passed as the message content to SmsManager.sendTextMessage() in the exception handler, transmitting the sensitive device identifier to an external recipient via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Exceptions7.callMe() → (field: de.ecspride.Exceptions7.imei) → de.ecspride.Exceptions7.onCreate() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>"
+    }
+  ]
+}

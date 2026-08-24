@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "3e11eb625e3e5ff29b506c70201fd7eb4d011962a5355db8e92fece39e92a470",
+  "execution_time_seconds": 42.77,
+  "total_time_seconds": 42.77,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's IMEI via TelephonyManager.getDeviceId() in the callMe() method and stores it in the 'imei' instance field. An intentional ArrayIndexOutOfBoundsException is then triggered by accessing an out-of-bounds index in an array. This exception is caught in the onCreate() method, and the catch block transmits the sensitive 'imei' value to a hardcoded phone number using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Exceptions6: void callMe()> → <de.ecspride.Exceptions6: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

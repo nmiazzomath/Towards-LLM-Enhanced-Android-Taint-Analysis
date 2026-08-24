@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "c90cc09dbf759a7d86b2dba840092587999afb54b7fd298f2a91d43c82730d59",
+  "execution_time_seconds": 100.36,
+  "total_time_seconds": 100.36,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is retrieved via TelephonyManager.getDeviceId() in the onStart() lifecycle method and stored in the instance field d1. This field is subsequently read in the onStop() method and its value is transmitted externally via SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.uta.ActivityEventSequence2: void onStart()> → <edu.uta.ActivityEventSequence2: void onStop()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

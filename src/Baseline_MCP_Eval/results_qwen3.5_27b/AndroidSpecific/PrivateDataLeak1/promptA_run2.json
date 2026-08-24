@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "execution_time_seconds": 102.60,
+  "total_time_seconds": 102.60,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<de.ecspride.data.Password: String getPassword()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, String, String, android.os.PendingIntent, android.os.PendingIntent)>",
+      "reasoning": "Sensitive password data from Password.getPassword() is retrieved by PrivateDateLeakage.getPassword() method, then used in sendMessage() to construct an obfuscated password string which is concatenated into an SMS message and transmitted via SmsManager.sendTextMessage() to external phone number.",
+      "full_path": "<de.ecspride.data.Password: String getPassword()> → <de.ecspride.PrivateDateLeakage: String getPassword()> → <de.ecspride.PrivateDateLeakage: void sendMessage(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(String, String, String, android.os.PendingIntent, android.os.PendingIntent)>"
+    },
+    {
+      "source": "<de.ecspride.data.User: String getUsername()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, String, String, android.os.PendingIntent, android.os.PendingIntent)>",
+      "reasoning": "Username data from User.getUsername() is directly accessed in sendMessage() method, concatenated into an SMS message string along with password data, and transmitted via SmsManager.sendTextMessage() to external phone number.",
+      "full_path": "<de.ecspride.data.User: String getUsername()> → <de.ecspride.PrivateDateLeakage: void sendMessage(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(String, String, String, android.os.PendingIntent, android.os.PendingIntent)>"
+    }
+  ]
+}

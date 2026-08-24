@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "1541b300e05b3883a695d0c3a1b4db7ec1854c8c0714a748cd30624214f442d7",
+  "execution_time_seconds": 64.42,
+  "total_time_seconds": 64.42,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The latitude value is retrieved from the Location object via getLatitude() in the onLocationChanged callback, stored in a class field, and subsequently logged using Log.d() in the onResume() lifecycle method.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.LocationLeak2: void onLocationChanged(android.location.Location)> → <de.ecspride.LocationLeak2: void onResume()> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The longitude value is retrieved from the Location object via getLongitude() in the onLocationChanged callback, stored in a class field, and subsequently logged using Log.d() in the onResume() lifecycle method.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.LocationLeak2: void onLocationChanged(android.location.Location)> → <de.ecspride.LocationLeak2: void onResume()> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

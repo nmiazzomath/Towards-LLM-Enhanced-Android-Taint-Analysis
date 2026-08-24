@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "1ff2efd35ef94038bb39f73e06e72624d0abb06f5aa0d3c9943ff5e62b5c0223",
+  "execution_time_seconds": 69.31,
+  "total_time_seconds": 69.31,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>",
+      "reasoning": "Device ID is retrieved by TelephonyManager.getDeviceId() in onStartCommand() and stored in field d1. The tainted data flows from d1 to d2 in onBind(), then from d2 to d3 in onUnbind(). When onBind() is called again after onUnbind(), the tainted value in d3 is sent via SMS to phone number 5556 using SmsManager.sendTextMessage(), resulting in private device identifier leakage.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → edu.uta.ServiceEventSequence2.onStartCommand() → edu.uta.ServiceEventSequence2.onBind() → edu.uta.ServiceEventSequence2.onUnbind() → edu.uta.ServiceEventSequence2.onBind() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>"
+    }
+  ]
+}

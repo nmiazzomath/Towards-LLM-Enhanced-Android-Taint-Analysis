@@ -1,0 +1,23 @@
+{
+  "apk_sha256": "0c5b890f74a2c7c7c8c8eee966cd56355d808d37f6b40850c57624fac350e0e3",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.util.log: int i(java.lang.string, java.lang.string)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → edu.mit.button_object_allocation.button1.oncreate() → edu.mit.button_object_allocation.button1.imei → edu.mit.button_object_allocation.button1.sendmessage() → <android.util.log: int i(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "avg_similarity": 0.824
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

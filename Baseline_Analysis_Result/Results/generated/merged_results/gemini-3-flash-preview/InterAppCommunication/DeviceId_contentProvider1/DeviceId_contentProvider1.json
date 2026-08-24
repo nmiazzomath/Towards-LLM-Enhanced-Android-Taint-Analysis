@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "4199c6de779852083f8f06e5967c6cb73ba899fc10ef64fc396d7a6213d8357d",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.app.activity: void startactivity(android.content.intent)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <com.example.deviceid_contentprovider1.mainactivity: void sendport()> → <android.content.contentresolver: android.net.uri insert(android.net.uri,android.content.contentvalues)> → <com.example.deviceid_contentprovider1.contentprovider: android.net.uri insert(android.net.uri,android.content.contentvalues)> → <com.example.deviceid_contentprovider1.mainactivity: void showall()> → <android.content.contentresolver: android.database.cursor query(android.net.uri,java.lang.string[],java.lang.string,java.lang.string[],java.lang.string)> → <com.example.deviceid_contentprovider1.contentprovider: android.database.cursor query(android.net.uri,java.lang.string[],java.lang.string,java.lang.string[],java.lang.string)> → <com.example.deviceid_contentprovider1.mainactivity: void senddeviceid()> → <android.app.activity: void startactivity(android.content.intent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.964
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

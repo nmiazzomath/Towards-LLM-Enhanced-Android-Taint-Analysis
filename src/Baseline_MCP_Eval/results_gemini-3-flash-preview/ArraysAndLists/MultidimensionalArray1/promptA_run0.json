@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "b8478e1c0221b954c28c5bc9ea314ed81c083c65ecc09f06ae9aedb3f7dff92c",
+  "execution_time_seconds": 54.20,
+  "total_time_seconds": 54.20,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device's IMEI is retrieved via getDeviceId(), stored in a multidimensional array, accessed through an array slice, and then leaked to the system logs via Log.i.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.array_slice.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

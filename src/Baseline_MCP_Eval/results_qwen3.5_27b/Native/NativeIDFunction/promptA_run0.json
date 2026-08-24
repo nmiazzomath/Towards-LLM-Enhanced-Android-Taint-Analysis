@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "f9d5dba507a05bff1c356bd6ca596796b8dbe563dfa610f5e9f764d559252185",
+  "execution_time_seconds": 145.66,
+  "total_time_seconds": 145.66,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<log: void log(char*)>",
+      "reasoning": "The IMEI obtained from getDeviceId() is stored in strIMEI, then passed to cFuncRetString() native method. The native method formats the IMEI with sprintf using template '\\n- cFuncRetString(%s):[%s]' and calls log() which writes the tainted IMEI data to __android_log_print, exposing the sensitive device identifier in the Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain: java.lang.String cFuncRetString(java.lang.String)> → <log: void log(char*)> → <__android_log_print: void __android_log_print(int, char*, char*, ...)> "
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<log: void log(char*)>",
+      "reasoning": "The IMEI obtained from getDeviceId() is stored in strIMEI, then passed to cFuncModString() native method. The native method formats the IMEI with sprintf using template '\\n- cFuncModString(%s):[%s]' and calls log() which writes the tainted IMEI data to __android_log_print, exposing the sensitive device identifier in the Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain: java.lang.String cFuncModString(java.lang.String)> → <log: void log(char*)> → <__android_log_print: void __android_log_print(int, char*, char*, ...)> "
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>",
+      "reasoning": "The IMEI obtained from getDeviceId() is stored in strIMEI, concatenated with 'foo', then passed through both cFuncRetString() and cFuncModString() native methods. The results are combined into strOut which contains the raw IMEI plus 'foo' suffix and native function outputs. This strOut is passed to SmsManager.sendTextMessage() which transmits the tainted IMEI data over the cellular network to the recipient phone number '+49 1234'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain: java.lang.String cFuncRetString(java.lang.String)> / <mod.ndk.ActMain: java.lang.String cFuncModString(java.lang.String)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)> "
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "beca747c94903134718d8f156494a06a130d9759e8b1f4cc593b8dd150a38075",
+  "execution_time_seconds": 59.12,
+  "total_time_seconds": 59.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The app retrieves the device IMEI via TelephonyManager.getDeviceId() (source), processes it through a regex matcher, and passes the extracted data to Log.i() which writes it to Logcat (sink). The sensitive IMEI data flows directly from the privacy-sensitive source to the logging sink without any sanitization.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> -> edu.mit.pattern_matcher.MainActivity.onCreate -> <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4dcc2acb9dda9d83020eb4d0d5f6d1484d652a9712791a06be8c8884d6459923",
+  "execution_time_seconds": 78.84,
+  "total_time_seconds": 78.84,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device ID obtained from TelephonyManager.getDeviceId() (source) is assigned to local variable 'deviceid' and immediately passed as the second argument to Log.i() (sink), exposing the sensitive device identifier to Android logcat where it can be intercepted by anyone with log access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.UnreachableCode.unrechable() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

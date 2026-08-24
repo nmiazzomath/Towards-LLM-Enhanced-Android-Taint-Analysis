@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9d75b3cecc84c446e9d91008fbcaebde79cede7f4f2c0e442e977c575d665766",
+  "execution_time_seconds": 49.69,
+  "total_time_seconds": 49.69,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The app retrieves the device's IMEI (unique identifier) via TelephonyManager.getDeviceId(), which is sensitive device information. The IMEI is then passed through reflection to ReflectiveClass.setImei() for storage, retrieved via ReflectiveClass.getImei(), and finally transmitted via SmsManager.sendTextMessage() to the external phone number '+49 1234'. This creates a direct leakage path from a privacy-sensitive source to an external communication sink without any sanitization.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.onCreate() → ReflectiveClass.setImei(String) → ReflectiveClass.getImei() → SmsManager.sendTextMessage(String, String, PendingIntent, PendingIntent)"
+    }
+  ]
+}

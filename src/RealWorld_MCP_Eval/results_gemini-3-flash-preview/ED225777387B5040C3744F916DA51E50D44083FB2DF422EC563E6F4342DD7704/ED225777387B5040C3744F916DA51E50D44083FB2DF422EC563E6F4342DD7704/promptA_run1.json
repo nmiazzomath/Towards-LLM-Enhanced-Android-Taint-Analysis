@@ -1,0 +1,38 @@
+{
+  "apk_sha256": "ed225777387b5040c3744f916da51e50d44083fb2df422ec563e6f4342dd7704",
+  "execution_time_seconds": 69.43,
+  "total_time_seconds": 69.43,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "The device's IMEI is retrieved via TelephonyManager, embedded into a tracking URL within SendArbbackTask, and transmitted to a remote server using the OkHttp library.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → AndroidManagerImpl.getImei() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "The Android ID is retrieved from secure settings, incorporated into a tracking URL in SendArbbackTask, and sent over the network to a remote endpoint.",
+      "full_path": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)> → TestIdManagerImpl.getTestId(1) → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>"
+    },
+    {
+      "source": "<android.net.wifi.WifiInfo: java.lang.String getMacAddress()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "The device's WiFi MAC address is collected, formatted as a tracking identifier, and leaked to a remote server via a network request initiated in SendArbbackTask.",
+      "full_path": "<android.net.wifi.WifiInfo: java.lang.String getMacAddress()> → TestIdManagerImpl.getTestId(2) → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>"
+    },
+    {
+      "source": "<android.bluetooth.BluetoothAdapter: java.lang.String getAddress()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "The Bluetooth hardware address is accessed and sent to a remote server as part of a tracking URL in SendArbbackTask.",
+      "full_path": "<android.bluetooth.BluetoothAdapter: java.lang.String getAddress()> → TestIdManagerImpl.getTestId(3) → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>",
+      "reasoning": "The Google Advertising ID (GAID) is retrieved and included in a network request sent to a remote server for tracking purposes.",
+      "full_path": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()> → GoogleManagerImpl.getAdvId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.Response execute()>"
+    }
+  ]
+}

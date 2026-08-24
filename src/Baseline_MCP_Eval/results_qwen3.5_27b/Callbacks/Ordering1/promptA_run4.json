@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "ec57d1c3eabcae35eb0184bff45da4146aef3c79b630a7c6064a70c5a3ac1bfe",
+  "execution_time_seconds": 88.16,
+  "total_time_seconds": 88.16,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Location latitude obtained from Location.getLatitude() in onLocationChanged() callback is stored in the tainted latitude field, then read and concatenated with a string in onCreate() before being passed to Log.d() which exposes sensitive location data via logcat.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MainActivity$1: void onLocationChanged(android.location.Location)> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Location longitude obtained from Location.getLongitude() in onLocationChanged() callback is stored in the tainted longtitude field, then read and concatenated with a string in onCreate() before being passed to Log.d() which exposes sensitive location data via logcat.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.MainActivity$1: void onLocationChanged(android.location.Location)> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

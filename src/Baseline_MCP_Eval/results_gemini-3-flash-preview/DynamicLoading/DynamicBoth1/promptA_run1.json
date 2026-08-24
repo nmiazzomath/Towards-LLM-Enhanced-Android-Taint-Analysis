@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "009ab3254991d1acc08684e3d5dbec24cb88836e1a2bb7049082c885869c4477",
+  "execution_time_seconds": 121.79,
+  "total_time_seconds": 121.79,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "MainActivity dynamically loads edu.wayne.cs.ChildClass from assets/dynamic.jar and instantiates it as a ParentClass. It then calls pc.source(this) followed by pc.sink(info). In this DynamicLoading case, the ChildClass.source method retrieves the sensitive device ID via TelephonyManager.getDeviceId(), and the ChildClass.sink method (inherited from or overriding ParentClass.sink) leaks this data to the system log via Log.d.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.ChildClass: java.lang.String source(android.content.Context)> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <edu.wayne.cs.ChildClass: void sink(java.lang.String)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

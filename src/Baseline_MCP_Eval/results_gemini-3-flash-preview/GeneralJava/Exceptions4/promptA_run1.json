@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "079738c519851031ab2bd995f58ff743af11cc35f3dc70785acb07496203dd10",
+  "execution_time_seconds": 59.88,
+  "total_time_seconds": 59.88,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's sensitive IMEI string using TelephonyManager.getDeviceId(). This value is then passed into the constructor of a RuntimeException, which is immediately thrown and caught within the same onCreate method. In the catch block, the IMEI is extracted from the exception via Throwable.getMessage() and subsequently sent out as an SMS message using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Exceptions4: void onCreate(android.os.Bundle)> → <java.lang.RuntimeException: void <init>(java.lang.String)> → <java.lang.Throwable: java.lang.String getMessage()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

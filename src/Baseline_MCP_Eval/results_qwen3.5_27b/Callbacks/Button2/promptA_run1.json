@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "38561ca725f4206fbf133446294c7368b286df9710cc9b8f36e29c45fbbc07f2",
+  "execution_time_seconds": 84.38,
+  "total_time_seconds": 84.38,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In clickOnButton3(), the device IMEI is retrieved via getDeviceId() and immediately concatenated with a string literal, then passed as the second argument to Log.i(), causing the IMEI to be written to Logcat.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.Button2.clickOnButton3 → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The IMEI retrieved by getDeviceId() is stored in the instance field 'imei' in clickOnButton3(). Later, when button1 is clicked, Button2.1.onClick() reads this field and passes it as the message body parameter to SmsManager.sendTextMessage(), causing the IMEI to be sent via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.Button2.clickOnButton3 → de.ecspride.Button2.1.onClick → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI stored in the 'imei' field from clickOnButton3() is accessed in Button2.1.onClick() after the SMS is sent. The IMEI is concatenated with 'sendIMEI: ' and passed to Log.i(), leaking it to Logcat.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → de.ecspride.Button2.clickOnButton3 → de.ecspride.Button2.1.onClick → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

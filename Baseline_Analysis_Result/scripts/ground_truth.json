@@ -1,0 +1,1129 @@
+{
+  "Aliasing": {
+    "FlowSensitivity1": [],
+    "Merge1": [],
+    "SimpleAliasing1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "StrongUpdate1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ]
+  },
+  "AndroidSpecific": {
+    "ApplicationModeling1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "DirectLeak1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "InactiveActivity": [],
+    "Library2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "LogNoLeak": [],
+    "Obfuscation1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Parcel1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "PrivateDataLeak1": [
+      {
+        "source": "findViewById",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "PrivateDataLeak2": [
+      {
+        "source": "findViewById",
+        "sink": "v"
+      }
+    ],
+    "PrivateDataLeak3": [
+      {
+        "source": "getDeviceId",
+        "sink": "write"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "PublicAPIField1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "PublicAPIField2": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "View1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ]
+  },
+  "ArraysAndLists": {
+    "ArrayAccess1": [],
+    "ArrayAccess2": [],
+    "ArrayAccess3": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ArrayAccess4": [],
+    "ArrayAccess5": [],
+    "ArrayCopy1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ArrayToString1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "HashMapAccess1": [],
+    "ListAccess1": [],
+    "MultidimensionalArray1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ]
+  },
+  "Callbacks": {
+    "AnonymousClass1": [
+      {
+        "source": "getLatitude",
+        "sink": "i"
+      },
+      {
+        "source": "getLongitude",
+        "sink": ""
+      }
+    ],
+    "Button1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Button2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "Button3": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "Button4": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Button5": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "LocationLeak1": [
+      {
+        "source": "getLatitude",
+        "sink": "d"
+      },
+      {
+        "source": "getLongitude",
+        "sink": "d"
+      }
+    ],
+    "LocationLeak2": [
+      {
+        "source": "getLatitude",
+        "sink": "d"
+      },
+      {
+        "source": "getLongitude",
+        "sink": "d"
+      }
+    ],
+    "LocationLeak3": [
+      {
+        "source": "getLongitude",
+        "sink": "d"
+      },
+      {
+        "source": "getLatitude",
+        "sink": ""
+      }
+    ],
+    "MethodOverride1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "MultiHandlers1": [],
+    "Ordering1": [
+      {
+        "source": "getLatitude",
+        "sink": "d"
+      },
+      {
+        "source": "getLongitude",
+        "sink": "d"
+      }
+    ],
+    "RegisterGlobal1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "RegisterGlobal2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Unregister1": []
+  },
+  "DynamicLoading": {
+    "CommonLibrary1": [
+      {
+        "source": "",
+        "sink": ""
+      }
+    ],
+    "DynamicBoth1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "DynamicLoadingTarget1": [
+      {
+        "source": "",
+        "sink": ""
+      }
+    ],
+    "DynamicSink1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "DynamicSource1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ]
+  },
+  "EmulatorDetection": {
+    "Battery1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Bluetooth1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Build1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Contacts1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ContentProvider1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "v"
+      }
+    ],
+    "DeviceId1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "File1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "IMEI1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "IP1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "PI1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "PlayStore1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "v"
+      }
+    ],
+    "PlayStore2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Sensors1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "SubscriberId1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "VoiceMail1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ]
+  },
+  "FieldAndObjectSensitivity": {
+    "FieldSensitivity1": [],
+    "FieldSensitivity2": [],
+    "FieldSensitivity3": [
+      {
+        "source": "getSimSerialNumber",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "FieldSensitivity4": [],
+    "InheritedObjects1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ObjectSensitivity1": [],
+    "ObjectSensitivity2": []
+  },
+  "GeneralJava": {
+    "Clone1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "Exceptions1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Exceptions2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Exceptions3": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Exceptions4": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Exceptions5": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Exceptions6": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Exceptions7": [],
+    "FactoryMethods1": [
+      {
+        "source": "getLatitude",
+        "sink": "d"
+      },
+      {
+        "source": "getLongitude",
+        "sink": "d"
+      }
+    ],
+    "Loop1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Loop2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Serialization1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "SourceCodeSpecific1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "StartProcessWithSecret1": [
+      {
+        "source": "getDeviceId",
+        "sink": "start"
+      }
+    ],
+    "StaticInitialization1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "StaticInitialization2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "StaticInitialization3": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "StringFormatter1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "StringPatternMatching1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "StringToCharArray1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "StringToOutputStream1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "UnreachableCode": [],
+    "VirtualDispatch1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "VirtualDispatch2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "VirtualDispatch3": [],
+    "VirtualDispatch4": []
+  },
+  "ImplicitFlows": {
+    "ImplicitFlow1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ImplicitFlow2": [
+      {
+        "source": "findViewById",
+        "sink": "i"
+      },
+      {
+        "source": "findViewById",
+        "sink": "i"
+      }
+    ],
+    "ImplicitFlow3": [
+      {
+        "source": "findViewById",
+        "sink": "i"
+      },
+      {
+        "source": "findViewById",
+        "sink": "i"
+      }
+    ],
+    "ImplicitFlow4": [
+      {
+        "source": "findViewById",
+        "sink": "i"
+      },
+      {
+        "source": "findViewById",
+        "sink": "i"
+      }
+    ],
+    "ImplicitFlow5": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ImplicitFlow6": []
+  },
+  "InterAppCommunication": {
+    "Collector": [
+      {
+        "source": "getStringExtra",
+        "sink": "append"
+      }
+    ],
+    "Device_id Leakage": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendBroadcast"
+      }
+    ],
+    "Echoer": [
+      {
+        "source": "getExtras",
+        "sink": "i"
+      },
+      {
+        "source": "getData",
+        "sink": "i"
+      }
+    ],
+    "Location Leakage": [
+      {
+        "source": "getLatitude",
+        "sink": "startActivity"
+      }
+    ],
+    "SendSMS": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "startActivityForResult"
+      },
+      {
+        "source": "getExtras",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "StartActivityForResult1": [
+      {
+        "source": "getLatitude",
+        "sink": "i"
+      },
+      {
+        "source": "getLongitude",
+        "sink": "i"
+      },
+      {
+        "source": "getExtras",
+        "sink": "i"
+      },
+      {
+        "source": "getExtras",
+        "sink": "write"
+      },
+      {
+        "source": "getExtras",
+        "sink": "i"
+      }
+    ]
+  },
+  "InterComponentCommunication": {
+    "ActivityCommunication1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ActivityCommunication2": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ActivityCommunication3": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ActivityCommunication4": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ActivityCommunication5": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ActivityCommunication6": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ActivityCommunication7": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ActivityCommunication8": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "BroadcastTaintAndLeak1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ComponentNotInManifest1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "EventOrdering1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "IntentSink1": [
+      {
+        "source": "getDeviceId",
+        "sink": "setResult"
+      }
+    ],
+    "IntentSink2": [
+      {
+        "source": "getDeviceId",
+        "sink": "startActivity"
+      }
+    ],
+    "IntentSource1": [
+      {
+        "source": "getExtras",
+        "sink": "startActivityForResult"
+      },
+      {
+        "source": "getExtras",
+        "sink": "i"
+      }
+    ],
+    "ServiceCommunication1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "SharedPreferences1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "Singletons1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "UnresolvableIntent1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      },
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ]
+  },
+  "Lifecycle": {
+    "ActivityEventSequence1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ActivityEventSequence2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ActivityEventSequence3": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ActivityLifecycle1": [
+      {
+        "source": "getDeviceId",
+        "sink": "connect"
+      }
+    ],
+    "ActivityLifecycle2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ActivityLifecycle3": [
+      {
+        "source": "getSubscriberId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ActivityLifecycle4": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ActivitySavedState1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "ApplicationLifecycle1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ApplicationLifecycle2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ApplicationLifecycle3": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "AsynchronousEventOrdering1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "BroadcastReceiverLifecycle1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "BroadcastReceiverLifecycle2": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "BroadcastReceiverLifecycle3": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "EventOrdering1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "FragmentLifecycle1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "FragmentLifecycle2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ServiceEventSequence1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ServiceEventSequence2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ServiceEventSequence3": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ServiceLifecycle1": [
+      {
+        "source": "getSimSerialNumber",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "ServiceLifecycle2": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "SharedPreferenceChanged1": [
+      {
+        "source": "getDeviceId",
+        "sink": "putString"
+      }
+    ]
+  },
+  "Native": {
+    "JavaIDFunction": [
+      {
+        "source": "",
+        "sink": ""
+      }
+    ],
+    "NativeIDFunction": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "SinkInNativeCode": [
+      {
+        "source": "cFuncSendSMS",
+        "sink": ""
+      }
+    ],
+    "SinkInNativeLibCode": [
+      {
+        "source": "getDeviceId",
+        "sink": "cFuncSendData"
+      }
+    ],
+    "SourceInNativeCode": [
+      {
+        "source": "cFuncGetIMEI",
+        "sink": "sendTextMessage"
+      }
+    ]
+  },
+  "Reflection": {
+    "Reflection1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Reflection2": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Reflection3": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Reflection4": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "Reflection5": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "Reflection6": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "Reflection7": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "Reflection8": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "Reflection9": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ]
+  },
+  "Reflection_ICC": {
+    "ActivityCommunication2": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ],
+    "AllReflection": [
+      {
+        "source": "getIntent",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "OnlyIntent": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "OnlyIntentReceive": [
+      {
+        "source": "getStringExtra",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "OnlySMS": [
+      {
+        "source": "getIntent",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "OnlyTelephony": [
+      {
+        "source": "getIntent",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "OnlyTelephony_Dynamic": [
+      {
+        "source": "getIntent",
+        "sink": "d"
+      },
+      {
+        "source": "getIntent",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "OnlyTelephony_Reverse": [
+      {
+        "source": "getIntent",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "OnlyTelephony_Substring": [
+      {
+        "source": "getIntent",
+        "sink": "sendTextMessage"
+      }
+    ],
+    "SharedPreferences1": [
+      {
+        "source": "getDeviceId",
+        "sink": "i"
+      }
+    ]
+  },
+  "SelfModification": {
+    "BytecodeTamper1": [
+      {
+        "source": "getDeviceId",
+        "sink": "e"
+      }
+    ],
+    "BytecodeTamper2": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "BytecodeTamper3": [
+      {
+        "source": "getDeviceId",
+        "sink": "e"
+      }
+    ],
+    "BytecodeTamper4": []
+  },
+  "Threading": {
+    "AsyncTask1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "Executor1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "JavaThread1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "JavaThread2": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "Looper1": [
+      {
+        "source": "getDeviceId",
+        "sink": "d"
+      }
+    ],
+    "TimerTask1": [
+      {
+        "source": "getDeviceId",
+        "sink": "sendTextMessage"
+      }
+    ]
+  },
+  "UnreachableCode": {
+    "SimpleUnreachable1": [],
+    "UnreachableBoth": [],
+    "UnreachableSink1": [],
+    "UnreachableSource1": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "bf04fed2e32696201609a33ecd6aa030a78758c979163dd73568a14ae3cba319",
+  "execution_time_seconds": 66.47,
+  "total_time_seconds": 66.47,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID is retrieved using getDeviceId() in the static initializer (<clinit>) of the Test class and stored in a field 's' of MainActivity via a static reference 'v'. When MainActivity.onCreate instantiates the Test class, the static initializer is triggered, populating 's' with the device ID, which is subsequently logged using Log.i.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.clinit.Test: void <clinit>()> → <edu.mit.clinit.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

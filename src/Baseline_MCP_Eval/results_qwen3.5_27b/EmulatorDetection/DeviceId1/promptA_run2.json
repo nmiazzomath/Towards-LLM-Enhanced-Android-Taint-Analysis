@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8ea19e1b9a35890115825e3a5d9efcd13817105ecbfb059a8554dcbb8672d5a4",
+  "execution_time_seconds": 64.16,
+  "total_time_seconds": 64.16,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, android.os.PendingIntent, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>",
+      "reasoning": "The device ID (IMEI) obtained from TelephonyManager.getDeviceId() is stored in the 'imei' variable and then passed as the message content to SmsManager.sendTextMessage(), transmitting sensitive device identifier to external phone number +49 1234.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.newedtester.MainActivity.onCreate(android.os.Bundle) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, android.os.PendingIntent, java.lang.String, android.os.PendingIntent, android.os.PendingIntent)>"
+    }
+  ]
+}

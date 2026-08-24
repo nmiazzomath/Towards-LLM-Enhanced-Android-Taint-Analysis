@@ -1,0 +1,37 @@
+{
+  "apk_sha256": "15d0d0f8464c105f699e89a85d8be7f6eb36b8d77cd76434320b14115d94a47c",
+  "results": [
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<android.util.log: int i(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.location: double getlatitude()> → de.ecspride.annonymousclass1.1.onlocationchanged → de.ecspride.annonymousclass1.access$0 → de.ecspride.annonymousclass1.latitude → de.ecspride.annonymousclass1.onresume → <android.util.log: int i(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.96
+    },
+    {
+      "source": "<android.location.location: double getlongitude()>",
+      "sink": "<android.util.log: int i(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.location: double getlongitude()> → de.ecspride.annonymousclass1.1.onlocationchanged → de.ecspride.annonymousclass1.access$1 → de.ecspride.annonymousclass1.longitude → de.ecspride.annonymousclass1.onresume → <android.util.log: int i(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.96
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

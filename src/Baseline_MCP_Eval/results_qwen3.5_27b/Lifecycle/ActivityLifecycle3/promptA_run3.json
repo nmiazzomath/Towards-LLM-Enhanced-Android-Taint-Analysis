@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4b19b169012196405e8d743ec312e421572df20e5a53d4dc299259b73833ff68",
+  "execution_time_seconds": 47.91,
+  "total_time_seconds": 47.91,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In onSaveInstanceState(), the IMSI (International Mobile Subscriber Identity) is obtained from TelephonyManager.getSubscriberId() and stored in the instance field 's'. This sensitive personal identifier is then retrieved from 's' in onRestoreInstanceState() and passed as the message body to SmsManager.sendTextMessage(), which transmits the data externally via SMS to '+49 1234'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()> → <de.ecspride.MainActivity: void onSaveInstanceState(android.os.Bundle)> → <de.ecspride.MainActivity: void onRestoreInstanceState(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4a2727f1b23ca0c425017a8b9459abb3423145b77bcd0d1f595500f9cde22e7c",
+  "execution_time_seconds": 84.80,
+  "total_time_seconds": 84.80,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device ID (IMEI) obtained from TelephonyManager.getDeviceId() in MainActivity.onCreate() is assigned to the static field MyView.deviceID. This tainted data then flows to MyView.onDraw() where it is transmitted via SMS to a remote phone number (+49 1234) using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MyView.deviceID → de.ecspride.MyView.onDraw → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

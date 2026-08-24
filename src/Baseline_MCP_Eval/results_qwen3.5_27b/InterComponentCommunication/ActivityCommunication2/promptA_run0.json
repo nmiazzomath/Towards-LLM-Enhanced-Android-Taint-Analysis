@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "03e04efb2e13ca2a7f16e74a9a637ad5c6ae1b1126bafd4c4bb2d8a0a6d2c977",
+  "execution_time_seconds": 97.76,
+  "total_time_seconds": 97.76,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In OutFlowActivity.onCreate, the device IMEI is obtained via TelephonyManager.getDeviceId() and stored in variable 'imei'. This tainted data is then put into an Intent via putExtra('DroidBench', imei) and passed to InFlowActivity via startActivity(). In InFlowActivity.onCreate, the tainted IMEI is retrieved via getIntent().getStringExtra('DroidBench') and exposed via Log.i('DroidBench', imei), which logs sensitive device identifier data.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_action_string_operations.OutFlowActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: android.content.Intent putExtra(java.lang.String, java.lang.String)> → <android.app.Activity: void startActivity(android.content.Intent)> → <edu.mit.icc_action_string_operations.InFlowActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: java.lang.String getExtraString(java.lang.String)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "Similar to InFlowActivity, IsolateActivity.onCreate also receives the tainted IMEI data via getIntent().getStringExtra('DroidBench') and exposes it via Log.i(). While the current intent action targets InFlowActivity, IsolateActivity has the same vulnerable sink pattern that could be triggered if the intent were sent with action 'edu.mit.icc_action_string_operations.EDIT' (as registered in the manifest).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_action_string_operations.OutFlowActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: android.content.Intent putExtra(java.lang.String, java.lang.String)> → <android.app.Activity: void startActivity(android.content.Intent)> → <edu.mit.icc_action_string_operations.IsolateActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: java.lang.String getExtraString(java.lang.String)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

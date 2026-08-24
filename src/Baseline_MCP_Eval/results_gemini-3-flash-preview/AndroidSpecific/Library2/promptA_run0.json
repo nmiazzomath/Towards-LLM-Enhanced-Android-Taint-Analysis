@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "90ad99dc746174f85f70ebd21328e991c815eacf4d6e9f4271ceec85387ee324",
+  "execution_time_seconds": 135.74,
+  "total_time_seconds": 135.74,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's IMEI via TelephonyManager.getDeviceId() within LibClass.getIMEI. This sensitive identifier is then returned to MainActivity.onCreate, where it is used as the message text in an SMS sent to the phone number '+49' using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.LibClass: java.lang.String getIMEI(android.content.Context)> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

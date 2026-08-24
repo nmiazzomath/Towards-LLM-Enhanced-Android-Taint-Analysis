@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "70ba8c61b07bb376f37a6555b1615f2a5a370f8eae9ac01cae14340773b9bfc9",
+  "execution_time_seconds": 18.58,
+  "total_time_seconds": 18.58,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's unique identifier (IMEI) using TelephonyManager.getDeviceId(), stores it in a static String array (arrayData) at index 1, and subsequently sends this value as the body of an SMS message using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.ArrayAccess3: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

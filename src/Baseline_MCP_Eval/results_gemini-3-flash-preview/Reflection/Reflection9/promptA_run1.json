@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4685ab837ad1f00261368e1a76ea4c4d68884a5ce2ba9e2e6fb2950c21469256",
+  "execution_time_seconds": 57.76,
+  "total_time_seconds": 57.76,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device's IMEI is retrieved using TelephonyManager.getDeviceId() in MainActivity.onCreate(), stored in a field of BaseClass, and then passed as an argument to ConcreteClass.foo() via reflection. Inside ConcreteClass.foo(), the IMEI (tainted data) is logged using Log.d().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <edu.wayne.cs.ConcreteClass: void foo(java.lang.String)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

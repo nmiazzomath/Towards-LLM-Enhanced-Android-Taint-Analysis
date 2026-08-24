@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "587d8c9e846b898531e62380ac5379de2423fc6aab8f0aaca0f922ce18aad0c8",
+  "execution_time_seconds": 91.60,
+  "total_time_seconds": 91.60,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device IMEI obtained from TelephonyManager.getDeviceId() is captured as tainted data, then passed to RuntimeException constructor as the exception message. In the catch block of onCreate(), the exception message (containing the IMEI) is retrieved via getMessage() and transmitted externally via SMS using SmsManager.sendTextMessage() to phone number +49 1234.",
+      "full_path": "TelephonyManager.getDeviceId() → Exceptions5.callMe() → RuntimeException.getMessage() → Exceptions5.onCreate() → SmsManager.sendTextMessage()"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "7cad8b1a8ef2e835fe245b0cd9118a984a25aa339c204e4e4f3bf108b1b131cd",
+  "execution_time_seconds": 50.48,
+  "total_time_seconds": 50.48,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In HeadlinesFragment.onListItemClick(), the device IMEI is obtained via TelephonyManager.getDeviceId() which is a privacy-sensitive source. This tainted IMEI value is passed through the callback chain: first to OnHeadlineSelectedListener.onArticleSelected() (implemented by MainActivity), which then calls ArticleFragment.updateArticleView(). Finally, in updateArticleView(), the tainted value parameter is passed to Log.i(), exposing the sensitive device identifier through logging.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → HeadlinesFragment.onListItemClick() → HeadlinesFragment.OnHeadlineSelectedListener.onArticleSelected() → MainActivity.onArticleSelected() → ArticleFragment.updateArticleView() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

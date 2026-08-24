@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "b28269603a921afed68b4f14b3d49c55e1a41044c967f6cba1fb1d077f308bf0",
+  "execution_time_seconds": 44.29,
+  "total_time_seconds": 44.29,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() method returns the device's IMEI (sensitive PII). This tainted data is stored in variable 'imei', placed into array 'array', copied via System.arraycopy() to 'arraycopy', and then arraycopy[0] containing the IMEI is passed to Log.i() which logs it externally, exposing the sensitive device identifier.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.array_copy.MainActivity.onCreate → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

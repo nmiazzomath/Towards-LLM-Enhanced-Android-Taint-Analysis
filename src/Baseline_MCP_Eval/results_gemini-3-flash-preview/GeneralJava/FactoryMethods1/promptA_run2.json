@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "76a636a3d053952bff751a632ba3b09ce1acedbc844f1a0e0a25faa8ef24aa31",
+  "execution_time_seconds": 139.71,
+  "total_time_seconds": 139.71,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device's last known location using LocationManager.getLastKnownLocation. The latitude coordinate is then extracted from the returned Location object and leaked to the system log via Log.d.",
+      "full_path": "android.location.LocationManager.getLastKnownLocation(java.lang.String) → de.ecspride.FactoryMethods1.onCreate(android.os.Bundle) → android.util.Log.d(java.lang.String, java.lang.String)"
+    },
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device's last known location using LocationManager.getLastKnownLocation. The longitude coordinate is then extracted from the returned Location object and leaked to the system log via Log.d.",
+      "full_path": "android.location.LocationManager.getLastKnownLocation(java.lang.String) → de.ecspride.FactoryMethods1.onCreate(android.os.Bundle) → android.util.Log.d(java.lang.String, java.lang.String)"
+    }
+  ]
+}

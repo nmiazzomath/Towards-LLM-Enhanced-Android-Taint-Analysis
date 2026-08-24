@@ -1,0 +1,33 @@
+{
+  "apk_sha256": "5f21ff8b97d1418cb3e4a09049d8ede86a069c8397cbc34f44433eefa2748598",
+  "results": [
+    {
+      "source": "<android.widget.edittext: android.text.editable gettext()>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.widget.edittext: android.text.editable gettext()> → de.ecspride.implicitflow4.checkusernamepassword(android.view.view) → de.ecspride.implicitflow4.lookup(java.lang.string, java.lang.string) → de.ecspride.implicitflow4.checkusernamepassword(android.view.view) → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.976
+    },
+    {
+      "source": "<android.widget.edittext: android.text.editable gettext()>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.widget.edittext: android.text.editable gettext()> → de.ecspride.implicitflow4.checkusernamepassword(android.view.view) → de.ecspride.implicitflow4.lookup(java.lang.string, java.lang.string) → de.ecspride.implicitflow4.checkusernamepassword(android.view.view) → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.976
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

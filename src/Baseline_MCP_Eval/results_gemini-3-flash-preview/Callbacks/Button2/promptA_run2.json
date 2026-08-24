@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "38561ca725f4206fbf133446294c7368b286df9710cc9b8f36e29c45fbbc07f2",
+  "execution_time_seconds": 45.47,
+  "total_time_seconds": 45.47,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is obtained using getDeviceId in the clickOnButton3 method and is immediately logged to the system console using Log.i.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is obtained in clickOnButton3 and stored in the class field 'imei'. When button1 is clicked, the onClick method of the anonymous listener reads this field and transmits the data via an SMS message.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <de.ecspride.Button2$1: void onClick(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is obtained in clickOnButton3, stored in the 'imei' field, and later retrieved and logged in the onClick method when button1 is pressed.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <de.ecspride.Button2$1: void onClick(android.view.View)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

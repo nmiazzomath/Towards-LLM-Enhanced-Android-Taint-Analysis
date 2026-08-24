@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "5cf36c0f820d18431dcb09d1d2fbaafdd5e0a18f31738789b6d3a2e613e57bd5",
+  "execution_time_seconds": 108.05,
+  "total_time_seconds": 108.05,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "In aliasFlowTest(), the device ID obtained from TelephonyManager.getDeviceId() is assigned to field q.b. Through conditional aliasing (when false branch: x=p, y=q, then x.attr=y makes p.attr=q), the tainted value flows via object reference chain where a.attr.b can access q.b containing the device ID. This tainted data is then passed as the message parameter to SmsManager.sendTextMessage() without any sanitization, leaking the device identifier via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.aliasFlowTest() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

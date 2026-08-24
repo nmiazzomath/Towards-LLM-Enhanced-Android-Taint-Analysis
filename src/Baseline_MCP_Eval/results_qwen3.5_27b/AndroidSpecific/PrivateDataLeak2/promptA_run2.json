@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "29d345df0bdb04cb038b4f0585dbc59b0a6586c57ee01d7cee9536502525f07e",
+  "execution_time_seconds": 113.65,
+  "total_time_seconds": 113.65,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int v(java.lang.String, java.lang.String)>",
+      "reasoning": "The app reads password text from the EditText field (R.id.pwField) and directly passes it to Log.v() without sanitization, exposing the sensitive password data to Android logcat where it can be intercepted by other apps or attackers with log access.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <android.text.Editable: java.lang.String toString()> → <android.util.Log: int v(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

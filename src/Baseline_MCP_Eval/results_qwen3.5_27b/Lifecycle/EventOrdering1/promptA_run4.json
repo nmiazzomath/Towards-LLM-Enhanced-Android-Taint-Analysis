@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "743f56c2a0a3ebc60c59762a068679fc78160e7c58d136f2c3a63aae4a5050b5",
+  "execution_time_seconds": 60.00,
+  "total_time_seconds": 60.00,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In onLowMemory(), getDeviceId() returns the device IMEI (sensitive data) which is stored in the instance field 'imei'. The same method reads this field and passes it to Log.i() for logging. While the first call logs an empty string (before assignment), subsequent invocations of onLowMemory() will log the actual IMEI, creating a data leak of sensitive device identifier to the logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.event_ordering.MainActivity.onLowMemory() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

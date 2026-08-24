@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9ce6887318c66bf8e81b23e11140f824a49c99438135de68800576fb2530d1cf",
+  "execution_time_seconds": 79.72,
+  "total_time_seconds": 79.72,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "Device IMEI obtained from TelephonyManager.getDeviceId() is stored in MainActivity, passed via Intent extra to Activity2, then forwarded through reflection invocation to send.se() method which sends the IMEI as SMS message content via SmsManager.sendTextMessage() to phone number 555-4",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → com.example.sms.MainActivity.onCreate() → com.example.sms.Activity2.onCreate() → com.example.sms.send.se(String,String) → android.telephony.SmsManager.sendTextMessage()"
+    }
+  ]
+}

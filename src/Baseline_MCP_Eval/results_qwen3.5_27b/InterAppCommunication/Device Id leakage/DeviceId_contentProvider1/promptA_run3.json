@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "4199c6de779852083f8f06e5967c6cb73ba899fc10ef64fc396d7a6213d8357d",
+  "execution_time_seconds": 53.55,
+  "total_time_seconds": 53.55,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.content.ContentResolver: Uri insert(android.net.Uri, android.content.ContentValues)>",
+      "reasoning": "Device ID obtained from TelephonyManager is concatenated with prefix, stored in ContentValues, and inserted into a ContentProvider that can be queried by any other app via the URI content://com.example.srikanth.provider/port without permission checks.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.sendPort() → ContentResolver.insert()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.content.Intent: void putExtra(java.lang.String, java.lang.String)>",
+      "reasoning": "Device ID flows through sendPort() into ContentProvider, then retrieved by showAll() into this.num field, and finally passed to Intent.putExtra() with key android.intent.extra.TEXT and broadcast via startActivity() with action com.example.collector, exposing device ID to any app listening for this broadcast.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.sendPort() → MainActivity.showAll() → MainActivity.sendDeviceId() → Intent.putExtra()"
+    }
+  ]
+}

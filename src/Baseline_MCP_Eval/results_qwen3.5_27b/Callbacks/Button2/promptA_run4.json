@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "38561ca725f4206fbf133446294c7368b286df9710cc9b8f36e29c45fbbc07f2",
+  "execution_time_seconds": 80.31,
+  "total_time_seconds": 80.31,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "In clickOnButton3(), TelephonyManager.getDeviceId() returns the device IMEI and stores it in the private imei field. Later, when button1 is clicked, Button2$1.onClick() reads the tainted imei field and passes it as the message content to SmsManager.sendTextMessage(), exfiltrating the IMEI via SMS to the number \"+49 1234\".",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Button2.clickOnButton3() → field de.ecspride.Button2.imei → de.ecspride.Button2.access$0() → de.ecspride.Button2$1.onClick() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "In clickOnButton3(), after calling TelephonyManager.getDeviceId() and storing the IMEI in the private imei field, the method immediately logs the tainted IMEI value using Log.i() with tag \"TAG\" and message \"Button3: \" + imei, exposing the device identifier in system logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Button2.clickOnButton3() → field de.ecspride.Button2.imei → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The IMEI obtained from TelephonyManager.getDeviceId() is stored in the private imei field. When button1 is clicked, Button2$1.onClick() reads the tainted imei field via the synthetic access$0() method and logs it using Log.i() with tag \"TAG\" and message \"sendIMEI: \" + imei, exposing the device identifier in system logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Button2.clickOnButton3() → field de.ecspride.Button2.imei → de.ecspride.Button2.access$0() → de.ecspride.Button2$1.onClick() → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

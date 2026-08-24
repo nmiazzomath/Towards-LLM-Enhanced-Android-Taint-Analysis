@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "9604c4ade871934aa774f8d38fae9582cf15561fa3aa21e6f2c2ba18c3e81bab",
+  "execution_time_seconds": 269.70,
+  "total_time_seconds": 269.70,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient:Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.appsgeyser.sdk.server.network.NetworkManager:void sendRequestAsync(java.lang.String,java.lang.Integer,android.content.Context,com.android.volley.Response$Listener,com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Google Advertising ID is retrieved by AdvertisingIdClient.getAdvertisingIdInfo(), stored in DeviceIdParser.deviceIdParameters, then extracted by AppsgeyserServerClient.getConfigPhp() and AppsgeyserServerClient.sendRequestWithAllArgs() which append it to HTTP URLs as the 'advid' query parameter. NetworkManager sends these requests to external tracking servers.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → DeviceIdParser.getAdvertisingIdInfo → DeviceIdParser.ParserThread.doInBackground → AppsgeyserServerClient.getConfigPhp / AppsgeyserServerClient.sendRequestWithAllArgs → NetworkManager.sendRequestAsync"
+    },
+    {
+      "source": "<android.provider.Settings$Secure:java.lang.String getString(android.content.ContentResolver,java.lang.String)>",
+      "sink": "<com.appsgeyser.sdk.server.network.NetworkManager:void sendRequestAsync(java.lang.String,java.lang.Integer,android.content.Context,com.android.volley.Response$Listener,com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Android ID is retrieved via Settings.Secure.getString() in DeviceIdParser.getAndroidId(), stored in DeviceIdParameters, then used by AppsgeyserServerClient.sendRequestWithAllArgs() in HTTP requests sent via NetworkManager.",
+      "full_path": "Settings.Secure.getString → DeviceIdParser.getAndroidId → DeviceIdParser.ParserThread.doInBackground → AppsgeyserServerClient.sendRequestWithAllArgs → NetworkManager.sendRequestAsync"
+    },
+    {
+      "source": "<com.appsgeyser.sdk.utils.DeviceInfoGetter:java.lang.String getDeviceInfo(android.content.Context)>",
+      "sink": "<com.appsgeyser.sdk.server.network.NetworkManager:void sendRequestAsync(java.lang.String,java.lang.Integer,android.content.Context,com.android.volley.Response$Listener,com.android.volley.Response$ErrorListener)>",
+      "reasoning": "DeviceInfoGetter.collects device fingerprints including Build.MANUFACTURER, Build.DEVICE, screen resolution, Android version, and network operator name via TelephonyManager.getNetworkOperatorName(). This device info is appended to HTTP URLs by AppsgeyserServerClient.sendRequestWithAllArgs() and sent to external servers.",
+      "full_path": "DeviceInfoGetter.getDeviceInfo → AppsgeyserServerClient.sendRequestWithAllArgs → NetworkManager.sendRequestAsync"
+    },
+    {
+      "source": "<com.appsgeyser.sdk.utils.DeviceInfoGetter:java.lang.String getDeviceInfo(android.content.Context)>",
+      "sink": "<com.yandex.metrica.YandexMetrica:void reportEvent(java.lang.String,java.lang.String)>",
+      "reasoning": "Device fingerprint information collected by DeviceInfoGetter is passed to StatController.sendRequestAsyncByKey(), which converts it to JSON and sends it to Yandex Metrica analytics service via YandexMetrica.reportEvent(). This leaks device characteristics to a third-party analytics provider.",
+      "full_path": "DeviceInfoGetter.getDeviceInfo → StatController.sendRequestAsyncByKey → StatController.sendQueryToYandexMetrica → YandexMetrica.reportEvent"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient:Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.yandex.metrica.YandexMetrica:void reportEvent(java.lang.String,java.lang.String)>",
+      "reasoning": "Advertising ID retrieved from Google Play Services flows through DeviceIdParser into StatController which sends it as part of event data to Yandex Metrica analytics via reportEvent().",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → DeviceIdParser.getAdvertisingIdInfo → StatController.sendQueryToYandexMetrica → YandexMetrica.reportEvent"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient:Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.applovin.impl.sdk.utils.c:p.a d(android.content.Context)>",
+      "reasoning": "AppLovin SDK directly calls AdvertisingIdClient.getAdvertisingIdInfo() to retrieve the Google Advertising ID and stores it internally for ad targeting purposes. This is data collection for a third-party advertising network.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → AppLovin.c.d → AppLovin ad network data collection"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient:Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.appnext.core.AdsIDHelper:void getInstance()>",
+      "reasoning": "AppNext ad SDK collects Google Advertising ID through AdsIDHelper for ad targeting and attribution, sending it to AppNext's advertising servers.",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → AppNext.AdsIDHelper → AppNext ad network"
+    },
+    {
+      "source": "<com.appsgeyser.sdk.utils.DeviceInfoGetter:java.lang.String getDeviceInfo(android.content.Context)>",
+      "sink": "<com.android.volley.toolbox.RequestQueue:void add(com.android.volley.Request)>",
+      "reasoning": "Device fingerprint data collected by DeviceInfoGetter is added to URLs and sent via Volley's RequestQueue which performs actual HTTP requests to external servers, exposing device characteristics.",
+      "full_path": "DeviceInfoGetter.getDeviceInfo → AppsgeyserServerClient.sendRequestWithAllArgs → NetworkManager.sendRequestAsync → RequestQueue.add"
+    }
+  ]
+}

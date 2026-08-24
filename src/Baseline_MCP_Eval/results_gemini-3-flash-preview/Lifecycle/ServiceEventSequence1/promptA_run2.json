@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4d49b4f388ff29fda9e97e8b8202708239e3f08e62d559abe0c207939f33aab8",
+  "execution_time_seconds": 36.49,
+  "total_time_seconds": 36.49,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is retrieved via TelephonyManager.getDeviceId() in the onStartCommand method of ServiceEventSequence1 and stored in the field d1. When onBind is called, the value in d1 is transferred to field d2. A subsequent call to onStartCommand then uses d2 as the message body in SmsManager.sendTextMessage(), leaking the sensitive device ID.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.uta.ServiceEventSequence1: int onStartCommand(android.content.Intent,int,int)> → <edu.uta.ServiceEventSequence1: android.os.IBinder onBind(android.content.Intent)> → <edu.uta.ServiceEventSequence1: int onStartCommand(android.content.Intent,int,int)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

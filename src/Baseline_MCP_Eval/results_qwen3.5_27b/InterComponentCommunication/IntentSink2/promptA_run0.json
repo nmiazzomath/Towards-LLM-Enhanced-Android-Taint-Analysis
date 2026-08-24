@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "8f2d9616fe10f7a0155df2cc500f1ba79fa33373b764157a3ae4683605389541",
+  "execution_time_seconds": 101.61,
+  "total_time_seconds": 101.61,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.content.Intent:android.content.Intent putExtra(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID (IMEI/serial number) retrieved from TelephonyManager.getDeviceId() is directly passed as the value parameter to Intent.putExtra() without any sanitization, embedding sensitive device identifier into an Intent that can be received by other components.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → de.ecspride.IntentSink2.startIntent(android.view.View):void → <android.content.Intent:android.content.Intent putExtra(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity:void startActivity(android.content.Intent)>",
+      "reasoning": "The device ID from TelephonyManager.getDeviceId() is stored in an Intent extra and then transmitted to another activity via startActivity(). This allows the sensitive device identifier to be exposed to potentially untrusted receiving components, especially since the target activity is determined by user input from the EditText field.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → de.ecspride.IntentSink2.startIntent(android.view.View):void → <android.app.Activity:void startActivity(android.content.Intent)>"
+    }
+  ]
+}

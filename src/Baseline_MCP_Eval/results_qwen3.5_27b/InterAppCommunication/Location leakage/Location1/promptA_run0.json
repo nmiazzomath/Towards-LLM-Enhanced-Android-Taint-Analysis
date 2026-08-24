@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "c190ddcd90fd3364bd95d5f1b6cf4a9d2328e60bccf44f4c51eb5b13a88ea0c1",
+  "execution_time_seconds": 90.69,
+  "total_time_seconds": 90.69,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "The getLatitude() method returns the device's current latitude as a double. This sensitive location data is converted to a string via Double.toString() in onLocationChanged(), concatenated to the 'loc' field member variable without sanitization. When the user clicks the button, onClick() creates an Intent and passes the tainted 'loc' field containing latitude via putExtra() to startActivity(), which broadcasts the sensitive location data to an external component (com.example.collector).",
+      "full_path": "<android.location.Location: double getLatitude()> → MainActivity.onLocationChanged() → Double.toString() → String.concat() → this.loc → Intent.putExtra() → <android.app.Activity: void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "The getLongitude() method returns the device's current longitude as a double. This sensitive location data is converted to a string via Double.toString() in onLocationChanged(), concatenated to the 'loc' field member variable without sanitization. When the user clicks the button, onClick() creates an Intent and passes the tainted 'loc' field containing longitude via putExtra() to startActivity(), which broadcasts the sensitive location data to an external component (com.example.collector).",
+      "full_path": "<android.location.Location: double getLongitude()> → MainActivity.onLocationChanged() → Double.toString() → String.concat() → this.loc → Intent.putExtra() → <android.app.Activity: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

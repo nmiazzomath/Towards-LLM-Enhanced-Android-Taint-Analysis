@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "38561ca725f4206fbf133446294c7368b286df9710cc9b8f36e29c45fbbc07f2",
+  "execution_time_seconds": 94.18,
+  "total_time_seconds": 94.18,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "getDeviceId() returns the device IMEI which is stored in the private field 'imei' and immediately concatenated and logged via Log.i() within clickOnButton3().",
+      "full_path": "TelephonyManager.getDeviceId() → Button2.clickOnButton3() → Button2.imei field → Log.i()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "getDeviceId() returns the device IMEI stored in 'imei' field; later when button1 is clicked, the inner class Button2$1.onClick() accesses this tainted field via synthetic access$0() and passes it as the message parameter to sendTextMessage(), exfiltrating the IMEI via SMS to +49 1234.",
+      "full_path": "TelephonyManager.getDeviceId() → Button2.clickOnButton3() → Button2.imei field → Button2.access$0() → Button2$1.onClick() → SmsManager.sendTextMessage()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "getDeviceId() returns the device IMEI stored in 'imei' field; when button1 is clicked, Button2$1.onClick() accesses this tainted field via synthetic access$0() and concatenates it with 'sendIMEI: ' prefix before logging via Log.i().",
+      "full_path": "TelephonyManager.getDeviceId() → Button2.clickOnButton3() → Button2.imei field → Button2.access$0() → Button2$1.onClick() → Log.i()"
+    }
+  ]
+}

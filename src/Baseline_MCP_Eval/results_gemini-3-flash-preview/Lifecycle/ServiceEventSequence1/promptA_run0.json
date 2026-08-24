@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4d49b4f388ff29fda9e97e8b8202708239e3f08e62d559abe0c207939f33aab8",
+  "execution_time_seconds": 58.75,
+  "total_time_seconds": 149.67,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is retrieved via TelephonyManager.getDeviceId() in the first execution of ServiceEventSequence1.onStartCommand and stored in the field d1. During the onBind lifecycle event, the value of d1 is assigned to the field d2. When onStartCommand is called a second time, the value in d2 (now containing the device ID) is transmitted as the message body in SmsManager.sendTextMessage.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.uta.ServiceEventSequence1: int onStartCommand(android.content.Intent,int,int)> → <edu.uta.ServiceEventSequence1: android.os.IBinder onBind(android.content.Intent)> → <edu.uta.ServiceEventSequence1: int onStartCommand(android.content.Intent,int,int)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

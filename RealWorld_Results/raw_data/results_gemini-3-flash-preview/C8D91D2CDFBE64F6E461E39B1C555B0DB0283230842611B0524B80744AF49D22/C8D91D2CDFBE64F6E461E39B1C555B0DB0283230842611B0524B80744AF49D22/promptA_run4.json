@@ -1,0 +1,38 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 133.06,
+  "total_time_seconds": 133.06,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application collects the device's IMEI using getDeviceId(), which is then bundled with other system information, Base64 encoded, and transmitted to a remote server in the body of a POST request.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → com.check.u.a(Context) → com.services.i.run() → com.check.r.a(String, String) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Sensitive SMS messages are queried from the content://sms/ provider, formatted into a string, written to a temporary file 'sms.txt', and subsequently uploaded to a remote server via a multipart HTTP POST request.",
+      "full_path": "android.content.ContentResolver.query(Uri, ...) → com.g.b.a(Context) → com.check.f.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application extracts user contacts from the system database, converts them to VCARD format, saves them to a file named 'contact.txt', and transmits the file content to a remote server.",
+      "full_path": "android.content.ContentResolver.query(Uri, ...) → com.d.a.a(Context) → com.check.j.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Call history records including dates, durations, and phone numbers are queried from the system CallLog, written to 'callhistory.txt', and leaked to a remote server via an HTTP upload.",
+      "full_path": "android.content.ContentResolver.query(Uri, ...) → com.c.b.a(Context) → com.check.k.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<com.baidu.location.BDLocation: double b()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Real-time location data (latitude and longitude) is obtained via the Baidu Location SDK, concatenated with device identifiers, and sent to a remote 'savegps.php' endpoint via a POST request.",
+      "full_path": "com.baidu.location.BDLocation.b() → com.services.a.a(BDLocation) → com.services.b.run() → com.check.r.a(String, String) → java.net.HttpURLConnection.getOutputStream()"
+    }
+  ]
+}

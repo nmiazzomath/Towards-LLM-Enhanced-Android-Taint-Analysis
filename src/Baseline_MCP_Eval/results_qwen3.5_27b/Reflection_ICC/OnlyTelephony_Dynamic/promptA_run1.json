@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "d7570a9406897e049521c86c7e7a25b460be032a08def244a762f0ba826fdfa8",
+  "execution_time_seconds": 86.78,
+  "total_time_seconds": 151.77,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "In MainActivity.onCreate(), the device IMEI is obtained via TelephonyManager.getDeviceId() using reflection. The IMEI is stored in the 'id' field and passed to Activity2 via Intent.putExtra(\"imei\", id). In Activity2.onCreate(), the tainted IMEI is retrieved via getIntent().getExtras().getString(\"imei\") and then logged to Log.d(\"imeino\", value), exposing the sensitive device identifier to the log output.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.onlytelephony.MainActivity.onCreate: void (android.os.Bundle)> → <android.content.Intent.putExtra: void (java.lang.String, java.lang.String)> → <com.example.onlytelephony.Activity2.onCreate: void (android.os.Bundle)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In MainActivity.onCreate(), the device IMEI is obtained via TelephonyManager.getDeviceId() using reflection. The IMEI is stored in the 'id' field and passed to Activity2 via Intent.putExtra(\"imei\", id). In Activity2.onCreate(), the tainted IMEI is retrieved via getIntent().getExtras().getString(\"imei\") and then sent as the message text via SmsManager.sendTextMessage(phoneNo, null, value, null, null), transmitting the sensitive device identifier over SMS to the number 555-4.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.onlytelephony.MainActivity.onCreate: void (android.os.Bundle)> → <android.content.Intent.putExtra: void (java.lang.String, java.lang.String)> → <com.example.onlytelephony.Activity2.onCreate: void (android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

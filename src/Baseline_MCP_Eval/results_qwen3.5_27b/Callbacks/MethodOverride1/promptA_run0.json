@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "067affa25b5ec081d091a96a0fb642cc013973099c079f14a1a5caa625b3500a",
+  "execution_time_seconds": 69.11,
+  "total_time_seconds": 69.11,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "In MethodOverride1.attachBaseContext(), the device ID is retrieved via TelephonyManager.getDeviceId() (a privacy-sensitive source), stored in variable 'uid', and then passed directly to Log.d() without any sanitization, logging sensitive device identifier to logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MethodOverride1.attachBaseContext(android.content.Context) → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

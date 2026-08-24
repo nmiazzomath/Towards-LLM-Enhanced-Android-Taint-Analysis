@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "929757119fcded11ddb220ee11f482c69f6c614b52e7f6f964ae4a2a7780615a",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.content.context: void startactivity(android.content.intent)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <com.example.deviceid_orderedintent.receiver3: void onreceive(android.content.context,android.content.intent)> → <android.content.broadcastreceiver: void setresultdata(java.lang.string)> → <com.example.deviceid_orderedintent.receiver2: void onreceive(android.content.context,android.content.intent)> → <android.content.broadcastreceiver: java.lang.string getresultdata()> → <android.content.context: void startactivity(android.content.intent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.94
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

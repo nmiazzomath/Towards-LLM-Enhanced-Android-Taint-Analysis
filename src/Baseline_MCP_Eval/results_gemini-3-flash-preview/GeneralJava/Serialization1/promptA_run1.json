@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "37e00b6fa38b8095a94814662ce401ba04e9d7894cb09c0be0de2c26d51bd05c",
+  "execution_time_seconds": 23.19,
+  "total_time_seconds": 23.19,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device's IMEI using TelephonyManager.getDeviceId(), stores it in a Serializable object 'S', serializes this object into a byte array, deserializes it back into a new object, and then logs the retrieved IMEI using Log.i().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.serialization.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "5f21ff8b97d1418cb3e4a09049d8ede86a069c8397cbc34f44433eefa2748598",
+  "execution_time_seconds": 83.76,
+  "total_time_seconds": 83.76,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The password obtained from the EditText field is passed to the lookup method, where its equality with a hardcoded string ('superSecure') determines a boolean result. This result is used in an if-condition in checkUsernamePassword to decide which message to log. This creates an implicit flow where the correctness of the password is leaked through the system log.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.ImplicitFlow4: void checkUsernamePassword(android.view.View)> → <de.ecspride.ImplicitFlow4: boolean lookup(java.lang.String,java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The username obtained from the EditText field is used as a condition in the lookup method. If the username does not match 'hanns', an exception is thrown and caught in checkUsernamePassword, which then logs 'username not available'. This creates an implicit flow that reveals whether the entered username matches the expected value.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <de.ecspride.ImplicitFlow4: void checkUsernamePassword(android.view.View)> → <de.ecspride.ImplicitFlow4: boolean lookup(java.lang.String,java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

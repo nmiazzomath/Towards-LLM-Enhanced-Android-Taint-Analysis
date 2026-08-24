@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "4199c6de779852083f8f06e5967c6cb73ba899fc10ef64fc396d7a6213d8357d",
+  "execution_time_seconds": 67.46,
+  "total_time_seconds": 67.46,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "In MainActivity.sendPort(), TelephonyManager.getDeviceId() retrieves the device's unique identifier (IMEI/Android ID) which is a sensitive privacy source. This tainted device ID is concatenated to a message string and inserted into a content provider database. The showAll() method then retrieves this tainted data from the content provider and passes it to sendDeviceId(), which creates an Intent with action 'com.example.collector' and puts the tainted device ID as an extra with key 'android.intent.extra.TEXT'. Finally, startActivity() is called, transmitting the device ID to an external activity - this constitutes a sink as the sensitive device identifier is exposed to an external component that could capture and exfiltrate it.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.deviceid_contentprovider1.MainActivity: void sendPort()> → <com.example.deviceid_contentprovider1.MainActivity: void showAll()> → <com.example.deviceid_contentprovider1.MainActivity: void sendDeviceId()> → <android.app.Activity: void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.ContentResolver: android.net.Uri insert(android.net.Uri, android.content.ContentValues)>",
+      "reasoning": "In MainActivity.sendPort(), TelephonyManager.getDeviceId() retrieves the device's unique identifier. This tainted device ID is concatenated to the 'message' field and stored in ContentValues. The insert() method is then called with this tainted content, storing the device ID in a content provider (content://com.example.srikanth.provider/port). Since content providers can be accessed by other applications on the device, this constitutes a data leakage sink as the sensitive device identifier is exposed through a shared storage mechanism.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.deviceid_contentprovider1.MainActivity: void sendPort()> → <android.content.ContentResolver: android.net.Uri insert(android.net.Uri, android.content.ContentValues)>"
+    }
+  ]
+}

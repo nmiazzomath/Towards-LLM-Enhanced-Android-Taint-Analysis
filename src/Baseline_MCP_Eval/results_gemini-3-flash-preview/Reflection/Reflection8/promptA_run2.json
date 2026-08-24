@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "f68181252c7e07ca08bc91b5e2efaf8e88f869a002e3f9240818585170938205",
+  "execution_time_seconds": 412.09,
+  "total_time_seconds": 412.09,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device's IMEI using TelephonyManager.getDeviceId() and assigns it to the 'imei' field of a ConcreteClass instance (casted to BaseClass). The MainActivity.onCreate method then uses reflection to dynamically obtain and invoke the 'foo(String)' method of ConcreteClass, passing the tainted IMEI as an argument. Inside 'foo(String)', the sensitive data is leaked to the system log via Log.d().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <edu.wayne.cs.ConcreteClass: void foo(java.lang.String)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

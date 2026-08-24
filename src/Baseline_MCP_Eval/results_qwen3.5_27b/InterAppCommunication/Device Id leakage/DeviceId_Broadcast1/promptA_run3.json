@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "315a4fefb581b21c66427a350b2384846ef3f4612fa50b83723ee62b222cc880",
+  "execution_time_seconds": 67.80,
+  "total_time_seconds": 67.80,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Intent: android.content.Intent putExtra(java.lang.String, java.lang.String)>",
+      "reasoning": "The device ID (IMEI) obtained from TelephonyManager.getDeviceId() is concatenated with a string prefix and stored in variable s, which is then passed as the value to Intent.putExtra(), leaking the sensitive device identifier to an external broadcast receiver.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.deviceid_broadcast.broadcast_deviceid.onReceive → <android.content.Intent: android.content.Intent putExtra(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "The device ID (IMEI) obtained from TelephonyManager.getDeviceId() flows into variable s, which is added to an Intent via putExtra. The Intent containing this tainted data is then broadcast externally via Context.startActivity(), exposing the device ID to other applications.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.deviceid_broadcast.broadcast_deviceid.onReceive → <android.content.Intent: android.content.Intent putExtra(java.lang.String, java.lang.String)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

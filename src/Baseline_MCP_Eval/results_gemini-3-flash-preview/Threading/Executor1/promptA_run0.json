@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "09a2a15c5c0e35c6a9095d1dd832c50745dc7eaf26b18bf85db5c3fd66cf8552",
+  "execution_time_seconds": 130.92,
+  "total_time_seconds": 130.92,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the sensitive device ID using TelephonyManager.getDeviceId() and passes it to the constructor of an inner Runnable class. This ID is then leaked to the system log via Log.d() when the runnable's run() method is executed by a background executor.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <de.ecspride.MainActivity$MyRunnable: void <init>(de.ecspride.MainActivity,java.lang.String)> → <de.ecspride.MainActivity$MyRunnable: void run()> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

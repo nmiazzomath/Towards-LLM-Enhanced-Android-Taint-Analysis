@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "f41fbaf2d4a93042bdd7b030de65625f5b0643ecd34047d2f556ed9733c141dd",
+  "execution_time_seconds": 122.92,
+  "total_time_seconds": 122.92,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)>",
+      "sink": "<log: void log(char*)>",
+      "reasoning": "The native IMEI retrieval function calls log() with the IMEI value before returning it, exposing sensitive device identifier to Android system logs via __android_log_print.",
+      "full_path": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)> -> <log: void log(char*)> (native code)"
+    },
+    {
+      "source": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)>",
+      "sink": "<android.widget.Toast: void show()>",
+      "reasoning": "The IMEI returned by cFuncGetIMEI is concatenated into strOut, which is passed to Toast.makeText() and then displayed on screen via show(), visually exposing the device identifier.",
+      "full_path": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)> -> <mod.ndk.ActMain$1: void onClick(android.view.View)> -> <android.widget.Toast: void show()>"
+    },
+    {
+      "source": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String,String,String,PendingIntent,PendingIntent)>",
+      "reasoning": "The IMEI returned by cFuncGetIMEI is concatenated into strOut, which is then transmitted via SMS to phone number +49 1234, sending sensitive device identifier externally over cellular network.",
+      "full_path": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)> -> <mod.ndk.ActMain$1: void onClick(android.view.View)> -> <android.telephony.SmsManager: void sendTextMessage(String,String,String,PendingIntent,PendingIntent)>"
+    }
+  ]
+}

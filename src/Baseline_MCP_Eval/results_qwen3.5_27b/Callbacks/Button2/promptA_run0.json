@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "38561ca725f4206fbf133446294c7368b286df9710cc9b8f36e29c45fbbc07f2",
+  "execution_time_seconds": 80.75,
+  "total_time_seconds": 80.75,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "In clickOnButton3(), getDeviceId() returns the IMEI which is stored in the 'imei' field, then immediately concatenated with a string and passed to Log.i() as the second argument, exposing the IMEI in logs.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <android.util.Log: int i(String, String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String, String, String, java.util.PendingIntent, java.util.PendingIntent)>",
+      "reasoning": "In clickOnButton3(), getDeviceId() returns the IMEI which is stored in the 'imei' field. Later, when button1 is clicked, the anonymous class (AnonymousClass1) accesses this tainted 'imei' field and passes it as the message parameter to SmsManager.sendTextMessage(), sending the IMEI via SMS to +49 1234.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <de.ecspride.Button2: String imei> → <de.ecspride.Button2.AnonymousClass1: void onClick(android.view.View)> → <android.telephony.SmsManager: void sendTextMessage(String, String, String, java.util.PendingIntent, java.util.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "In clickOnButton3(), getDeviceId() returns the IMEI which is stored in the 'imei' field. Later, when button1 is clicked, the anonymous class (AnonymousClass1) accesses this tainted 'imei' field, concatenates it with 'sendIMEI: ', and passes it to Log.i(), exposing the IMEI in logs.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <de.ecspride.Button2: void clickOnButton3(android.view.View)> → <de.ecspride.Button2: String imei> → <de.ecspride.Button2.AnonymousClass1: void onClick(android.view.View)> → <android.util.Log: int i(String, String)>"
+    }
+  ]
+}

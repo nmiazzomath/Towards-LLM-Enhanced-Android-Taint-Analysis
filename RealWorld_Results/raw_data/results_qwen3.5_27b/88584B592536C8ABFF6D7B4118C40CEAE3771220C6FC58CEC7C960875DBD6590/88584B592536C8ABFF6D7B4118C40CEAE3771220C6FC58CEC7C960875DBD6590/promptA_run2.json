@@ -1,0 +1,62 @@
+{
+  "apk_sha256": "88584b592536c8abff6d7b4118c40ceae3771220c6fc58cec7c960875dbd6590",
+  "execution_time_seconds": 469.89,
+  "total_time_seconds": 469.89,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.OkHttpClient: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute(ru.FoodSoul.SpbMakisu.lib.okhttp3.Request)>",
+      "reasoning": "The IMEI/device ID is obtained via TelephonyManager.getDeviceId() in AndroidManagerImpl.getImei(). This value is then used in SendArbbackTask.doInBackground() to construct a URL containing the sensitive {imei} parameter. The tainted URL is sent via RequestManagerImpl.sendRequest() which uses OkHttpClient.execute() to transmit the device identifier over the network.",
+      "full_path": "TelephonyManager.getDeviceId() → AndroidManagerImpl.getImei() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → OkHttpClient.execute()"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: String getId()>",
+      "sink": "<ru.FoodSoul.SpbMakisu.lib.okhttp3.OkHttpClient: ru.FoodSoul.SpbMakisu.lib.okhttp3.Response execute(ru.FoodSoul.SpbMakisu.lib.okhttp3.Request)>",
+      "reasoning": "The Google Advertising ID (GAID) is obtained via reflection calling AdvertisingIdClient.getAdvertisingIdInfo().getId() in GoogleManagerImpl.getAdvId(). This GAID is then used in SendArbbackTask.doInBackground() to construct a URL containing the {gaid} parameter. The tainted URL is sent via RequestManagerImpl.sendRequest() which uses OkHttpClient.execute() to transmit the advertising identifier over the network.",
+      "full_path": "AdvertisingIdClient$Info.getId() → GoogleManagerImpl.getAdvId() → SendArbbackTask.doInBackground() → RequestManagerImpl.sendRequest() → OkHttpClient.execute()"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.mopub.volley.Request: void add(com.mopub.volley.RequestQueue)>",
+      "reasoning": "The Android ID is obtained via Settings.Secure.getString(contentResolver, \"android_id\") in ClientMetadata.getDeviceIdFromContext(). The SHA1 hash of this identifier is stored as mUdid. This device identifier is exposed through BaseEvent.getClientAdvertisingId() which retrieves mClientMetaData.getDeviceId(). The data flows into BaseEvent.toString() and EventSerializer.serializeAsJson() which includes it in the \"client_advertising_id\" field. The serialized events are then transmitted via ScribeRequest.getParams() to analytics.mopub.com through Volley's Request.add().",
+      "full_path": "Settings$Secure.getString() → ClientMetadata.getDeviceIdFromContext() → ClientMetadata.getDeviceId() → BaseEvent.getClientAdvertisingId() → EventSerializer.serializeAsJson() → ScribeRequest.getParams() → MoPubRequestQueue.add()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getSimOperator()>",
+      "sink": "<com.mopub.volley.Request: void add(com.mopub.volley.RequestQueue)>",
+      "reasoning": "The SIM operator code is obtained via TelephonyManager.getSimOperator() in ClientMetadata constructor. This sensitive telephony data is stored as mSimOperator and exposed through BaseEvent getters. The data is serialized via EventSerializer.serializeAsJson() into the \"network_sim_code\" field and transmitted via ScribeRequest.getParams() to analytics.mopub.com through Volley's Request.add().",
+      "full_path": "TelephonyManager.getSimOperator() → ClientMetadata.<init>() → ClientMetadata.getSimOperator() → BaseEvent.getNetworkSimCode() → EventSerializer.serializeAsJson() → ScribeRequest.getParams() → MoPubRequestQueue.add()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getSimCountryIso()>",
+      "sink": "<com.mopub.volley.Request: void add(com.mopub.volley.RequestQueue)>",
+      "reasoning": "The SIM country ISO code is obtained via TelephonyManager.getSimCountryIso() in ClientMetadata constructor. This location-sensitive telephony data is stored as mSimIsoCountryCode and exposed through BaseEvent getters. The data is serialized via EventSerializer.serializeAsJson() into the \"network_sim_iso_country_code\" field and transmitted via ScribeRequest.getParams() to analytics.mopub.com through Volley's Request.add().",
+      "full_path": "TelephonyManager.getSimCountryIso() → ClientMetadata.<init>() → ClientMetadata.getSimIsoCountryCode() → BaseEvent.getNetworkSimIsoCountryCode() → EventSerializer.serializeAsJson() → ScribeRequest.getParams() → MoPubRequestQueue.add()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getNetworkOperator()>",
+      "sink": "<com.mopub.volley.Request: void add(com.mopub.volley.RequestQueue)>",
+      "reasoning": "The network operator code is obtained via TelephonyManager.getNetworkOperator() in ClientMetadata constructor. This sensitive telephony data is stored as mNetworkOperator and exposed through BaseEvent getters. The data is serialized via EventSerializer.serializeAsJson() into the \"network_operator_code\" field and transmitted via ScribeRequest.getParams() to analytics.mopub.com through Volley's Request.add().",
+      "full_path": "TelephonyManager.getNetworkOperator() → ClientMetadata.<init>() → ClientMetadata.getNetworkOperator() → BaseEvent.getNetworkOperatorCode() → EventSerializer.serializeAsJson() → ScribeRequest.getParams() → MoPubRequestQueue.add()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getNetworkCountryIso()>",
+      "sink": "<com.mopub.volley.Request: void add(com.mopub.volley.RequestQueue)>",
+      "reasoning": "The network country ISO code is obtained via TelephonyManager.getNetworkCountryIso() in ClientMetadata constructor. This location-sensitive data is stored as mIsoCountryCode and exposed through BaseEvent getters. The data is serialized via EventSerializer.serializeAsJson() into the \"network_iso_country_code\" field and transmitted via ScribeRequest.getParams() to analytics.mopub.com through Volley's Request.add().",
+      "full_path": "TelephonyManager.getNetworkCountryIso() → ClientMetadata.<init>() → ClientMetadata.getIsoCountryCode() → BaseEvent.getNetworkIsoCountryCode() → EventSerializer.serializeAsJson() → ScribeRequest.getParams() → MoPubRequestQueue.add()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId(int)>",
+      "sink": "<com.yandex.metrica.impl.ob.sp: void a(com.yandex.metrica.impl.ob.sc)>",
+      "reasoning": "The device ID/IMEI from multiple SIM slots is obtained via TelephonyManager.getDeviceId(int slotIndex) in com.yandex.metrica.impl.ob.sr.c(). This sensitive device identifier is collected into a list and used to create an sx object containing the IMEI data. The data is then passed to the Yandex Metrica service via sp.a(sc) for telemetry collection and external transmission.",
+      "full_path": "TelephonyManager.getDeviceId(int) → sr.c() → sp.e() → sp.a(sc)"
+    },
+    {
+      "source": "<android.os.Build: java.lang.String getSerial()>",
+      "sink": "<com.yandex.metrica.impl.ob.lt: org.json.JSONObject b()>",
+      "reasoning": "The device serial number is obtained via Build.getSerial() (or Build.SERIAL for older SDKs) in com.yandex.metrica.impl.ob.lt constructor. This sensitive device identifier is stored as f4433c and exposed through lt.a() and lt.b(). The serial is serialized into a JSONObject containing device identifiers that can be transmitted by Yandex Metrica for analytics.",
+      "full_path": "Build.getSerial() → lt.<init>() → lt.a() → lt.b()"
+    }
+  ]
+}

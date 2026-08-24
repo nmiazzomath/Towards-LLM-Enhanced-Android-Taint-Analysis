@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "7c82df959493443dfe828331aef807b56f46170f17c99798441111ddb3d3a32a",
+  "execution_time_seconds": 213.59,
+  "total_time_seconds": 213.59,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.content.Intent: android.os.Bundle getExtras()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application receives an Intent in the onActivityResult callback, which acts as a source of sensitive data from other components. It extracts the extras from this Intent using getExtras() and subsequently logs the contents of these extras using Log.i, thereby leaking potentially sensitive information into the system logs.",
+      "full_path": "<android.content.Intent: android.os.Bundle getExtras()> → <lu.uni.snt.serval.IntentSource1: void onActivityResult(int,int,android.content.Intent)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

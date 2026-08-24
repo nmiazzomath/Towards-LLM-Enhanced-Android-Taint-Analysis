@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9734fcf60b85e75b1a883cae7a405209243d9fb5387cfb33fa3fd4bcff7ea7b9",
+  "execution_time_seconds": 60.55,
+  "total_time_seconds": 60.55,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The application calls TelephonyManager.getDeviceId() which returns the device's IMEI or serial number (sensitive device-identifying information). This tainted data is stored in variable 'id' and then passed directly to Log.d() which outputs it to Android logcat where it can be intercepted by other applications or captured via debugging tools.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.wayne.cs.MainActivity.onCreate → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

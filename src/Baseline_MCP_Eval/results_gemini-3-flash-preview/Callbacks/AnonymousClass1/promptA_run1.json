@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "15d0d0f8464c105f699e89a85d8be7f6eb36b8d77cd76434320b14115d94a47c",
+  "execution_time_seconds": 51.62,
+  "total_time_seconds": 51.62,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device's latitude is retrieved via Location.getLatitude() in the onLocationChanged callback, stored in a static field, and subsequently logged to the system log in the onResume method.",
+      "full_path": "android.location.Location.getLatitude() → de.ecspride.AnnonymousClass1$1.onLocationChanged(android.location.Location) → de.ecspride.AnnonymousClass1.onResume() → android.util.Log.i(java.lang.String, java.lang.String)"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device's longitude is retrieved via Location.getLongitude() in the onLocationChanged callback, stored in a static field, and subsequently logged to the system log in the onResume method.",
+      "full_path": "android.location.Location.getLongitude() → de.ecspride.AnnonymousClass1$1.onLocationChanged(android.location.Location) → de.ecspride.AnnonymousClass1.onResume() → android.util.Log.i(java.lang.String, java.lang.String)"
+    }
+  ]
+}

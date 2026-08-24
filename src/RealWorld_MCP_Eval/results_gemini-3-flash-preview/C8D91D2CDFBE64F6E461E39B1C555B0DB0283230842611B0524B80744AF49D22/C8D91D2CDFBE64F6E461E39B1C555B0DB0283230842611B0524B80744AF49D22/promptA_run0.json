@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 142.43,
+  "total_time_seconds": 142.43,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.io.OutputStream: void write(byte[])>",
+      "reasoning": "The application retrieves the device's unique identifier (IMEI) using TelephonyManager.getDeviceId(), combines it with other sensitive phone information (like the phone number via getLine1Number()), Base64-encodes the resulting string, and then uses it as a boundary identifier in a multipart HTTP POST request, effectively leaking it to a remote server.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.check.u.a(android.content.Context) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[])>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.io.OutputStream: void write(byte[],int,int)>",
+      "reasoning": "User browser bookmarks and history are queried from the system via ContentResolver using the 'content://browser/bookmarks' URI. the data is then written to a local file named 'browser' and subsequently read and uploaded to a remote server via a network sink (HttpURLConnection's OutputStream).",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → com.b.a.a(android.content.Context) → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.io.OutputStream: void write(byte[],int,int)>",
+      "reasoning": "Call logs, including phone numbers, names, and call durations, are extracted using ContentResolver. This data is stored in a temporary file called 'callhistory.txt' and then exfiltrated to an external server using a POST request.",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → com.c.b.a(android.content.Context) → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.io.OutputStream: void write(byte[],int,int)>",
+      "reasoning": "The application retrieves contact information from the device's address book via ContentResolver. The contacts are saved into a file named 'contact.txt', which is then read and transmitted to a remote server via an HTTP network connection.",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → com.d.a.a(android.content.Context) → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.io.OutputStream: void write(byte[],int,int)>",
+      "reasoning": "SMS messages are collected from the system using ContentResolver (queries on inbox, outbox, etc.). The message content and sender/receiver details are saved to 'sms.txt' and subsequently leaked to a remote server through an HTTP POST operation.",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → com.g.b.a(android.content.Context) → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.hardware.Camera$PictureCallback: void onPictureTaken(byte[],android.hardware.Camera)>",
+      "sink": "<java.io.OutputStream: void write(byte[],int,int)>",
+      "reasoning": "The application captures photos without user intervention via a background CameraActivity. The raw image data received in the onPictureTaken callback is saved as a JPG file in the application's private directory and then uploaded to a remote server.",
+      "full_path": "<android.hardware.Camera$PictureCallback: void onPictureTaken(byte[],android.hardware.Camera)> → com.photos.a.onPictureTaken(byte[],android.hardware.Camera) → com.check.g.run() → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.accounts.AccountManager: android.accounts.Account[] getAccounts()>",
+      "sink": "<java.io.OutputStream: void write(byte[],int,int)>",
+      "reasoning": "The application uses the AccountManager to retrieve all registered accounts on the device. This sensitive information is written to a file named 'account' and then exfiltrated to a remote server via a network sink.",
+      "full_path": "<android.accounts.AccountManager: android.accounts.Account[] getAccounts()> → com.a.a.a(android.content.Context) → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.os.Environment: java.io.File getExternalStorageDirectory()>",
+      "sink": "<java.io.OutputStream: void write(byte[],int,int)>",
+      "reasoning": "The application scans the external storage (SD card) for specific file types (e.g., .doc, .txt, .jpg, .mp3). It either transmits the file paths or zips the files into 'zip.zip' before uploading them to a remote server via an HTTP network sink.",
+      "full_path": "<android.os.Environment: java.io.File getExternalStorageDirectory()> → com.e.a.a(java.lang.String) → com.check.n.run() → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context) → <java.io.OutputStream: void write(byte[],int,int)>"
+    }
+  ]
+}

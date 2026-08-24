@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "c80c0bac0f11197706a70faa215ef6f42b60fd44172c08b270739df452cb5d8a",
+  "execution_time_seconds": 49.28,
+  "total_time_seconds": 49.28,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is retrieved via getDeviceId() as sensitive data, then obfuscated by appending underscores between characters (which preserves the original data), and finally transmitted via SMS using sendTextMessage() to external recipient +49 1234.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.LoopExample1.onCreate → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

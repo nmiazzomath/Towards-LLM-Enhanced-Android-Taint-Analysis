@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "d7570a9406897e049521c86c7e7a25b460be032a08def244a762f0ba826fdfa8",
+  "execution_time_seconds": 97.54,
+  "total_time_seconds": 97.54,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.widget.TextView: void setText(java.lang.CharSequence)>",
+      "reasoning": "In MainActivity.onCreate, the device IMEI obtained from TelephonyManager.getDeviceId() via reflection is directly passed to TextView.setText(), exposing sensitive device identifier on the UI screen.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.onCreate (id = method.invoke()) → TextView.setText(id)"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "In MainActivity.onCreate, the device IMEI obtained from TelephonyManager.getDeviceId() is passed via Intent.putExtra(\"imei\", id) to Activity2. In Activity2.onCreate, the tainted IMEI is retrieved from Intent extras and logged to Android logcat via Log.d().",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.onCreate → Intent.putExtra(\"imei\") → Activity2.onCreate (value = getExtras().getString(\"imei\")) → Log.d(\"imeino\", value)"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In MainActivity.onCreate, the device IMEI obtained from TelephonyManager.getDeviceId() is passed via Intent.putExtra(\"imei\", id) to Activity2. In Activity2.onCreate, the tainted IMEI is retrieved from Intent extras and sent as SMS message body to phone number 555-4 via SmsManager.sendTextMessage().",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.onCreate → Intent.putExtra(\"imei\") → Activity2 onCreate (value = getExtras().getString(\"imei\")) → SmsManager.sendTextMessage(phoneNo, null, value, null, null)"
+    }
+  ]
+}

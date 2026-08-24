@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "827a3d81a5e7f31f6e4ece3ce6bcab4d28e1c148941ed05f1f56ba0095982236",
+  "execution_time_seconds": 40.76,
+  "total_time_seconds": 40.76,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID is obtained in OutFlowActivity, placed into an Intent extra with a dynamically chosen action, and sent to InFlowActivity via ICC. InFlowActivity retrieves the ID and logs it.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_unresolvable_intent.OutFlowActivity: void onCreate(android.os.Bundle)> → <edu.mit.icc_unresolvable_intent.InFlowActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID is obtained in OutFlowActivity, placed into an Intent extra with a dynamically chosen action, and sent to InFlowActivity2 via ICC. InFlowActivity2 retrieves the ID and logs it.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_unresolvable_intent.OutFlowActivity: void onCreate(android.os.Bundle)> → <edu.mit.icc_unresolvable_intent.InFlowActivity2: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

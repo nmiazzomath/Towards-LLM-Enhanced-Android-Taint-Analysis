@@ -1,0 +1,37 @@
+{
+  "apk_sha256": "641f4103352cdd393477484ab838c7875e02cfcbfd1dda7f675376bd5a3c2a91",
+  "results": [
+    {
+      "source": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)>",
+      "sink": "<java.io.fileoutputstream: void write(byte[])>",
+      "reason": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)> → <org.cert.writefile.button1listener: java.lang.string getmylocation()> → <org.cert.writefile.button1listener: void onclick(android.view.view)> → <org.cert.writefile.mainactivity: void onactivityresult(int,int,android.content.intent)> → <java.io.fileoutputstream: void write(byte[])>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.946
+    },
+    {
+      "source": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)>",
+      "sink": "<android.util.log: int i(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)> → org.cert.writefile.button1listener.getmylocation() → org.cert.writefile.button1listener.onclick() → org.cert.writefile.mainactivity.onactivityresult() → <android.util.log: int i(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.922
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "bc10420305a1b4c76b502ff0dec78cb535245c1aa2dbb1a2c17c72c7aa9056be",
+  "execution_time_seconds": 68.75,
+  "total_time_seconds": 68.75,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI device identifier obtained from TelephonyManager.getDeviceId() is stored in a local variable 'imei' which is then concatenated with a string literal and passed as the message parameter to Log.i(), exposing the sensitive device identifier to the Android logcat where it can be intercepted via ADB or apps with READ_LOGS permission.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.1.onClick(android.view.View) → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

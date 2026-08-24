@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "8eb019569c8f53af32273fcd25b73b32ad41280259c7b80d910101f0a09efde2",
+  "execution_time_seconds": 59.18,
+  "total_time_seconds": 59.18,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "Device IMEI obtained via getDeviceId() in MainActivity.onCreate() is written to SharedPreferences by write.write_pref(), then read by read.leak() in AnotherActivity which logs the tainted IMEI using Log.i()",
+      "full_path": "<android.telephony.TelephonyManager: getDeviceId()> → edu.mit.shared_preferences.MainActivity.onCreate() → edu.mit.shared_preferences.write.write_pref() → edu.mit.shared_preferences.read.leak() → <android.util.Log: i()>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Device IMEI obtained via getDeviceId() in MainActivity.onCreate() is written to SharedPreferences by write.write_pref(), then read by read.leak() in AnotherActivity which stores the tainted value in this.id and logs it using Log.d()",
+      "full_path": "<android.telephony.TelephonyManager: getDeviceId()> → edu.mit.shared_preferences.MainActivity.onCreate() → edu.mit.shared_preferences.write.write_pref() → edu.mit.shared_preferences.read.leak() → edu.mit.shared_preferences.AnotherActivity.onCreate() → <android.util.Log: d()>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.widget.Toast: android.widget.Toast makeText(android.content.Context, java.lang.CharSequence, int)>",
+      "reasoning": "Device IMEI obtained via getDeviceId() in MainActivity.onCreate() is written to SharedPreferences by write.write_pref(), then read by read.leak() in AnotherActivity which concatenates the tainted IMEI with 'Imei is ' and displays it via Toast.makeText()",
+      "full_path": "<android.telephony.TelephonyManager: getDeviceId()> → edu.mit.shared_preferences.MainActivity.onCreate() → edu.mit.shared_preferences.write.write_pref() → edu.mit.shared_preferences.read.leak() → edu.mit.shared_preferences.AnotherActivity.onCreate() → <android.widget.Toast: makeText()>"
+    }
+  ]
+}

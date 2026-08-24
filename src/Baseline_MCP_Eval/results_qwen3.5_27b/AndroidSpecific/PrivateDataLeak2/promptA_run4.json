@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "29d345df0bdb04cb038b4f0585dbc59b0a6586c57ee01d7cee9536502525f07e",
+  "execution_time_seconds": 99.29,
+  "total_time_seconds": 99.29,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int v(java.lang.String, java.lang.String)>",
+      "reasoning": "The EditText with inputType='textPassword' (id=pwField) contains user-entered password. The getText() method retrieves this sensitive input, which is then converted via toString() and passed as the second argument to Log.v(), logging the password to Android's LogCat where it can be intercepted by any app with READ_LOGS permission.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <android.text.Editable: java.lang.String toString()> → <android.util.Log: int v(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

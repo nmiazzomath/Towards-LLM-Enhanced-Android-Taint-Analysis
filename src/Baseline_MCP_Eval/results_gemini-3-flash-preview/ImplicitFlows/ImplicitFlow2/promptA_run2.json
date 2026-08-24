@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4c4773cc9a5a4ccc5a6f815bca3735adcf2e385708c2883120cae85b76041a6b",
+  "execution_time_seconds": 175.66,
+  "total_time_seconds": 175.66,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves user input from an EditText field (password) using the getText() method. This sensitive data is compared against a hardcoded string ('superSecure'), and the result is stored in the boolean field 'passwordCorrect'. This field then determines which constant message is logged to the system via Log.i(). This constitutes an implicit flow where the sensitive user input influences the application's control flow to leak information about the password's correctness to a logging sink.",
+      "full_path": "android.widget.EditText.getText() → de.ecspride.ImplicitFlow2.checkPassword(android.view.View) → android.util.Log.i(java.lang.String,java.lang.String)"
+    }
+  ]
+}

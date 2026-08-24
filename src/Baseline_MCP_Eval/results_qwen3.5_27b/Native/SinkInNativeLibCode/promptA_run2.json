@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "ebf217a347d54f5a68dbc14491b1b915978390a18f0cfd17515640ef4c9f9ccf",
+  "execution_time_seconds": 107.17,
+  "total_time_seconds": 107.17,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<write: int write(int,byte[],int)>",
+      "reasoning": "TelephonyManager.getDeviceId() returns the sensitive IMEI (device identifier). The tainted IMEI string is passed to the native cFuncSendData function, which extracts it via GetStringUTFChars and transmits it unencrypted over a TCP socket to the external IP 192.168.43.148 via the write() system call.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain: java.lang.String cFuncSendData(java.lang.String)> → <write: int write(int,byte[],int)>"
+    }
+  ]
+}

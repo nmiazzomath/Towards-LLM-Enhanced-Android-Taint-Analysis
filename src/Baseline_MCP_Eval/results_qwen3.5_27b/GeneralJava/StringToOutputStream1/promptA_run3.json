@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "94fe62869761e5e8616858c5033a0f2d714d03848ae1570b4e66e405fee881d1",
+  "execution_time_seconds": 51.30,
+  "total_time_seconds": 51.30,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The application retrieves the device's IMEI (sensitive hardware identifier) via TelephonyManager.getDeviceId(), which is a protected permission requiring READ_PHONE_STATE. The IMEI string is converted to bytes, written to a ByteArrayOutputStream, converted back to a string, and then logged to Android Logcat via Log.i(). Since the app has android:debuggable=true, the logged IMEI is exposed externally through Logcat, creating a data leakage vulnerability.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → java.lang.String.getBytes() → java.io.ByteArrayOutputStream.write(byte[], int, int) → java.io.ByteArrayOutputStream.toString() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

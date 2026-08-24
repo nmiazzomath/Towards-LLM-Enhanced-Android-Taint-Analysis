@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bf44bbf263b578f003cb07825e4015718828777aff70535132a6fc2f859b2adf",
+  "execution_time_seconds": 63.87,
+  "total_time_seconds": 63.87,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "Sensitive latitude data from Location.getLatitude() is concatenated into the 'loc' string field in onLocationChanged(). This tainted 'loc' string containing location data is then passed as an Intent extra (android.intent.extra.TEXT) to startActivity() in onReceive(), broadcasting it externally to 'com.example.collector' activity.",
+      "full_path": "<android.location.Location: double getLatitude()> → <com.example.location_broadcast.location_broadcast: void onLocationChanged(android.location.Location)> → loc field → <android.content.Intent: void putExtra(java.lang.String,java.lang.String)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "Sensitive longitude data from Location.getLongitude() is concatenated into the 'loc' string field in onLocationChanged(). This tainted 'loc' string containing location data is then passed as an Intent extra (android.intent.extra.TEXT) to startActivity() in onReceive(), broadcasting it externally to 'com.example.collector' activity.",
+      "full_path": "<android.location.Location: double getLongitude()> → <com.example.location_broadcast.location_broadcast: void onLocationChanged(android.location.Location)> → loc field → <android.content.Intent: void putExtra(java.lang.String,java.lang.String)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

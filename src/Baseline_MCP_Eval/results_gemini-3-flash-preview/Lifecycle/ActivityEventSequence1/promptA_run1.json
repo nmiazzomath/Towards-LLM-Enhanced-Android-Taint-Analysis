@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e3b878ee0301bbfc89e22667600d05f1e6827a008fefc5e2118c5289d2db7786",
+  "execution_time_seconds": 62.23,
+  "total_time_seconds": 62.23,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's unique ID (IMEI) in the onStart method via TelephonyManager.getDeviceId() and stores it in the instance field d1. When the activity enters the resumed state, the onResume method accesses this field and transmits its value to a hardcoded phone number (5556) using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.uta.ActivityEventSequence1: void onStart() → edu.uta.ActivityEventSequence1: void onResume() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

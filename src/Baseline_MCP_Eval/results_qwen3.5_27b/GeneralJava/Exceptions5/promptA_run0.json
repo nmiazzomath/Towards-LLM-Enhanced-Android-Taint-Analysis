@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "587d8c9e846b898531e62380ac5379de2423fc6aab8f0aaca0f922ce18aad0c8",
+  "execution_time_seconds": 56.40,
+  "total_time_seconds": 56.40,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>",
+      "reasoning": "In callMe(), getDeviceId() retrieves the IMEI and stores it in the 'imei' variable. This sensitive device identifier is then passed to RuntimeException constructor, making it the exception message. When the exception is caught in onCreate(), ex.getMessage() retrieves the tainted IMEI, which is subsequently passed as the message parameter to sendTextMessage(), transmitting the IMEI to the external phone number '+49 1234' via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Exceptions5.callMe() → de.ecspride.Exceptions5.onCreate() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>"
+    }
+  ]
+}

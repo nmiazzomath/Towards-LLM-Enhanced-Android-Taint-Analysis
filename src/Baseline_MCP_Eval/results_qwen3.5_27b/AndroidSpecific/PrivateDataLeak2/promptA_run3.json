@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "29d345df0bdb04cb038b4f0585dbc59b0a6586c57ee01d7cee9536502525f07e",
+  "execution_time_seconds": 102.79,
+  "total_time_seconds": 102.79,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: void v(java.lang.String, java.lang.String)>",
+      "reasoning": "Sensitive password text entered by user in the EditText (pwField) is retrieved via getText() and directly logged to Android logcat via Log.v() without any sanitization, exposing the password to anyone with logcat access.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <android.text.Editable: java.lang.String toString()> → <android.util.Log: void v(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

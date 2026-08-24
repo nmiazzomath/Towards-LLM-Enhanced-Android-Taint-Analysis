@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "ec57d1c3eabcae35eb0184bff45da4146aef3c79b630a7c6064a70c5a3ac1bfe",
+  "execution_time_seconds": 84.82,
+  "total_time_seconds": 84.82,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The latitude coordinate is retrieved from a Location object via getLatitude() in the onLocationChanged callback of an anonymous LocationListener. This sensitive value is stored in the 'latitude' field of the MainActivity instance and is subsequently leaked via a Log.d call during the execution of the onCreate lifecycle method.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MainActivity$1: void onLocationChanged(android.location.Location)> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The longitude coordinate is retrieved from a Location object via getLongitude() in the onLocationChanged callback of an anonymous LocationListener. This sensitive value is stored in the 'longtitude' field of the MainActivity instance and is subsequently leaked via a Log.d call during the execution of the onCreate lifecycle method.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.MainActivity$1: void onLocationChanged(android.location.Location)> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

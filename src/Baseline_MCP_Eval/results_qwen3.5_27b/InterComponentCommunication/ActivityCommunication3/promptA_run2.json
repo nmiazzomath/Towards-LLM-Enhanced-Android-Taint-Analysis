@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "666bcef762823a0633134d423be9ce663fefe7a7c7ebd619b8b76296147bf74c",
+  "execution_time_seconds": 47.64,
+  "total_time_seconds": 47.64,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In OutFlowActivity.onCreate(), the app calls TelephonyManager.getDeviceId() to retrieve the device IMEI (sensitive data). This IMEI is passed via an Intent extra (putExtra with key 'DroidBench') to InFlowActivity through startActivity(). In InFlowActivity.onCreate(), the IMEI is extracted from the Intent and passed to Log.i() which logs it to the system log, exposing the sensitive IMEI to anyone who can read the device logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_componentname_class_constant.OutFlowActivity: void onCreate(android.os.Bundle)> → <edu.mit.icc_componentname_class_constant.InFlowActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

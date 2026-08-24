@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "073579dacc20cb067a308e827bf48ccf9f08e9100130df239b74f7cd3f50cb83",
+  "execution_time_seconds": 33.46,
+  "total_time_seconds": 33.46,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The IMEI is retrieved via getDeviceId(), stored in the public fields 'x' and 'y' of a PointF object, and then concatenated into a string that is leaked through the Log.i() sink.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.public_api_field.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

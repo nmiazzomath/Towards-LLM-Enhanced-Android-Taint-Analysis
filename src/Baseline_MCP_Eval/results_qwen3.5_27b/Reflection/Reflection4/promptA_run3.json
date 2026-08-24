@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6df677c8cfda8d63b0d089a2cac515cfff04a32433d70c29a1f3625be5388f70",
+  "execution_time_seconds": 71.25,
+  "total_time_seconds": 71.25,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device ID (IMEI/MEID) obtained from TelephonyManager.getDeviceId() is a sensitive identifier. In ConcreteClass.foo(), this tainted data is returned and stored in variable 's' in MainActivity.onCreate(). The tainted device ID is then passed to ConcreteClass.bar(), which sends it via SMS to the external number '+49 1234' using SmsManager.sendTextMessage(), exposing private device information externally.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ConcreteClass.foo(Context) → de.ecspride.ConcreteClass.bar(String) → <android.telephony.SmsManager: void sendTextMessage(String, String, String, PendingIntent, PendingIntent)>"
+    }
+  ]
+}

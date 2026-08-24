@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "fa42f0833fb586014798e233fb7d1bfefa16c5398febd760ba16441a300f90b6",
+  "results": [
+    {
+      "source": "<edu.wayne.cs.mainactivity: java.lang.string getsource()>",
+      "sink": "<android.util.log: int e(java.lang.string,java.lang.string)>",
+      "reason": "edu.wayne.cs.mainactivity.getsource() → edu.wayne.cs.mainactivity.oncreate(android.os.bundle) → edu.wayne.cs.mainactivity.maliciousmethod(java.lang.string) → android.util.log.e(java.lang.string, java.lang.string)",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.848
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

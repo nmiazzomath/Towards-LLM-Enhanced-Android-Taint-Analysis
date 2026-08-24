@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "531fdd1fe8e1e97c2a308596615c7abd2c9c2a4816538218afcedafef2ea26b4",
+  "execution_time_seconds": 61.81,
+  "total_time_seconds": 61.81,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The getLongitude() method returns sensitive GPS location data which is concatenated into a formatted string in MyLocationListener.onLocationChanged(). This string is passed via IDataProvider.setData() to LocationLeak3.setData() where it is stored in the private 'data' field. Later, LocationLeak3.onResume() retrieves this tainted data and logs it using Log.d(), exposing the location information.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.MyLocationListener: void onLocationChanged(android.location.Location)> → <de.ecspride.LocationLeak3: void setData(java.lang.String)> → <de.ecspride.LocationLeak3: void onResume()> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The getLatitude() method returns sensitive GPS location data which is concatenated into a formatted string in MyLocationListener.onLocationChanged(). This string is passed via IDataProvider.setData() to LocationLeak3.setData() where it is stored in the private 'data' field. Later, LocationLeak3.onResume() retrieves this tainted data and logs it using Log.d(), exposing the location information.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MyLocationListener: void onLocationChanged(android.location.Location)> → <de.ecspride.LocationLeak3: void setData(java.lang.String)> → <de.ecspride.LocationLeak3: void onResume()> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

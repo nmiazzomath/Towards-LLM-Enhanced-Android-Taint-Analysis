@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4a2727f1b23ca0c425017a8b9459abb3423145b77bcd0d1f595500f9cde22e7c",
+  "execution_time_seconds": 73.76,
+  "total_time_seconds": 73.76,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device ID using TelephonyManager.getDeviceId() in the MainActivity.onCreate method and stores it in a static field MyView.deviceID. When the custom view MyView is subsequently drawn via onDraw, it retrieves the device ID from that static field and sends it as the body of an SMS message to a hardcoded number using SmsManager.sendTextMessage.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity: void onCreate(android.os.Bundle) → de.ecspride.MyView: void onDraw(android.graphics.Canvas) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8f2d9616fe10f7a0155df2cc500f1ba79fa33373b764157a3ae4683605389541",
+  "execution_time_seconds": 97.89,
+  "total_time_seconds": 97.89,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Intent: void putExtra(java.lang.String,java.lang.String)>",
+      "reasoning": "In IntentSink2.startIntent(), the device ID (IMEI) is obtained via TelephonyManager.getDeviceId() which returns sensitive device-identifying data. This tainted String value is stored in the deviceId variable and directly passed to Intent.putExtra(\"id\", deviceId) without any sanitization. The tainted data flows from the source into the Intent extras, potentially leaking the device identifier to any target activity specified by the user-entered class name, creating a data leakage vulnerability.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.IntentSink2.startIntent(android.view.View) → <android.content.Intent: void putExtra(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

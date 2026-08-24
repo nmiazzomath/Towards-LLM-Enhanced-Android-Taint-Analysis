@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4b19b169012196405e8d743ec312e421572df20e5a53d4dc299259b73833ff68",
+  "execution_time_seconds": 49.15,
+  "total_time_seconds": 49.15,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "Sensitive subscriber ID (IMSI) retrieved from TelephonyManager.getSubscriberId() is stored in instance field s in onSaveInstanceState(), then later used as the message text parameter in SmsManager.sendTextMessage() in onRestoreInstanceState(), transmitting the PII via SMS to an external recipient (+49 1234).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()> → de.ecspride.MainActivity.onSaveInstanceState() → field s → de.ecspride.MainActivity.onRestoreInstanceState() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "apk_sha256": "ed225777387b5040c3744f916da51e50d44083fb2df422ec563e6f4342dd7704",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → androidmanagerimpl.getimei() → sendarbbacktask.doinbackground() → requestmanagerimpl.sendrequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "support_runs": [
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.916
+    },
+    {
+      "source": "<android.provider.settings$secure: java.lang.string getstring(android.content.contentresolver,java.lang.string)>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "reason": "<android.provider.settings$secure: java.lang.string getstring(android.content.contentresolver,java.lang.string)> → testidmanagerimpl.gettestid(1) → sendarbbacktask.doinbackground() → requestmanagerimpl.sendrequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "support_runs": [
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.914
+    },
+    {
+      "source": "<android.net.wifi.wifiinfo: java.lang.string getmacaddress()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "reason": "<android.net.wifi.wifiinfo: java.lang.string getmacaddress()> → testidmanagerimpl.gettestid(2) → sendarbbacktask.doinbackground() → requestmanagerimpl.sendrequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "support_runs": [
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.916
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.advertisingidclient$info: java.lang.string getid()>",
+      "sink": "<com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "reason": "<com.google.android.gms.ads.identifier.advertisingidclient$info: java.lang.string getid()> → googlemanagerimpl.getadvid() → sendarbbacktask.doinbackground() → requestmanagerimpl.sendrequest() → <com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.call: com.cook.catalog.shrimp.recipes.free.app.offline.lib.okhttp3.response execute()>",
+      "support_runs": [
+        "1",
+        "2",
+        "4"
+      ],
+      "avg_similarity": 0.846
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 4
+  }
+}

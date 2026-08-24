@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "7c82df959493443dfe828331aef807b56f46170f17c99798441111ddb3d3a32a",
+  "execution_time_seconds": 248.98,
+  "total_time_seconds": 248.98,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<Activity: void setResult(int, android.content.Intent)>",
+      "sink": "<android.util.Log: java.lang.String i(java.lang.String, java.lang.String)>",
+      "reasoning": "External activities can inject sensitive data via setResult() into the Intent returned by startActivityForResult(). The IntentSource1.activity.onActivityResult() receives this Intent as a parameter, extracts all extras via getExtras(), retrieves values via Bundle.get(key), and logs them directly via Log.i() without sanitization, creating a data leakage path where external sensitive data flows into application logs.",
+      "full_path": "Activity.setResult() → IntentSource1.onActivityResult() → Intent.getExtras() → Bundle.get() → android.util.Log.i()"
+    }
+  ]
+}

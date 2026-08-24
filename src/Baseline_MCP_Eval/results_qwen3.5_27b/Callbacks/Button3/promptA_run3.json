@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6cf4a720856dffb027a905509f6896be910bb9030a28c31b0ee42084e9f6ba9a",
+  "execution_time_seconds": 35.28,
+  "total_time_seconds": 35.28,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>",
+      "reasoning": "The device IMEI is obtained via TelephonyManager.getDeviceId() (source) and stored in MainActivity.imei field by Button1Listener.onClick(). When button2 is clicked, Button2Listener.onClick() retrieves this tainted IMEI and passes it as the message body to SmsManager.sendTextMessage() which sends it externally via SMS to the recipient '+49'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Button1.onClick → de.ecspride.Button2.onClick → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>"
+    }
+  ]
+}

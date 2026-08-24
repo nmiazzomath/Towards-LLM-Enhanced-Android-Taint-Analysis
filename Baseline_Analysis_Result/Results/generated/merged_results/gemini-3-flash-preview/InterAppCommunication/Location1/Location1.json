@@ -1,0 +1,33 @@
+{
+  "apk_sha256": "c190ddcd90fd3364bd95d5f1b6cf4a9d2328e60bccf44f4c51eb5b13a88ea0c1",
+  "results": [
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<android.app.activity: void startactivity(android.content.intent)>",
+      "reason": "<android.location.location: double getlatitude()> → <com.example.location.mainactivity: void onlocationchanged(android.location.location)> → <com.example.location.mainactivity: void onclick(android.view.view)> → <android.app.activity: void startactivity(android.content.intent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.999
+    },
+    {
+      "source": "<android.location.location: double getlongitude()>",
+      "sink": "<android.app.activity: void startactivity(android.content.intent)>",
+      "reason": "<android.location.location: double getlongitude()> → <com.example.location.mainactivity: void onlocationchanged(android.location.location)> → <com.example.location.mainactivity: void onclick(android.view.view)> → <android.app.activity: void startactivity(android.content.intent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.999
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "315a4fefb581b21c66427a350b2384846ef3f4612fa50b83723ee62b222cc880",
+  "execution_time_seconds": 52.12,
+  "total_time_seconds": 52.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "In broadcast_deviceid.onReceive(), the device identifier (IMEI/MEID) is obtained via TelephonyManager.getDeviceId(). This sensitive data is concatenated with a prefix string and stored in variable 's'. The tainted string is then added to an Intent as an extra via putExtra() with key 'android.intent.extra.TEXT'. The Intent containing the device ID is subsequently passed to context.startActivity(), which broadcasts this sensitive identifier to external components (specifically the 'com.example.collector' receiver), constituting a clear source-to-sink data leakage.",
+      "full_path": "TelephonyManager.getDeviceId() → broadcast_deviceid.onReceive() → Intent.putExtra() → Context.startActivity()"
+    }
+  ]
+}

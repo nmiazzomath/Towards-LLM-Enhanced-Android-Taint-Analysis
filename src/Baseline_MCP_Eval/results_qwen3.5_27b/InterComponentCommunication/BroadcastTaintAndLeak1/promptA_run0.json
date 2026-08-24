@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "d9a90263843b4ad82b36b9e44211301250484d61a6bc8d3673759207d703b8b3",
+  "execution_time_seconds": 54.87,
+  "total_time_seconds": 54.87,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "In onDestroy(), TelephonyManager.getDeviceId() returns the sensitive IMEI which is stored in a local variable. This tainted IMEI is added to an Intent via putExtra(\"imei\", imei) and broadcast via sendBroadcast(). The BroadcastReceiver's onReceive() method extracts the tainted IMEI via getExtraString(\"imei\") and passes it directly to Log.i() without sanitization, causing the IMEI to be exposed in logcat.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → edu.mit.icc_broadcast_programmatic_intentfilter.BroadcastTest.onDestroy() → <android.content.Intent: void putExtra(String, String)> → <android.app.Activity: void sendBroadcast(Intent)> → edu.mit.icc_broadcast_programmatic_intentfilter.BroadcastTest.1.onReceive() → <android.content.Intent: String getExtraString(String)> → <android.util.Log: int i(String, String)>"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "apk_sha256": "9604c4ade871934aa774f8d38fae9582cf15561fa3aa21e6f2c2ba18c3e81bab",
+  "execution_time_seconds": 491.85,
+  "total_time_seconds": 491.85,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<com.android.volley.toolbox.StringRequest: void <init>(java.lang.String, com.android.volley.Response$Listener, com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Advertising ID collected by DeviceIdParser.getAdvertisingIdInfo() is stored in DeviceIdParameters, then passed to AppsgeyserServerClient.getConfigPhp() which appends it to URL as '&advid=' parameter, finally sent via Volley StringRequest",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → DeviceIdParser.getAdvertisingIdInfo → DeviceIdParser.ParserThread.doInBackground → DeviceIdParser.deviceIdParameters.advId → AppsgeyserServerClient.getConfigPhp → AppsgeyserServerClient.sendRequestWithAllArgs → NetworkManager.sendRequestAsync → StringRequest.<init>"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver, java.lang.String)>",
+      "sink": "<com.android.volley.toolbox.StringRequest: void <init>(java.lang.String, com.android.volley.Response$Listener, com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Android ID retrieved via Settings.Secure.getString() with 'android_id' key in DeviceIdParser.getAndroidId() is stored in DeviceIdParameters.aId field, included in stat requests when advId is unavailable, transmitted via Volley",
+      "full_path": "Settings.Secure.getString → DeviceIdParser.getAndroidId → DeviceIdParser.ParserThread.doInBackground → DeviceIdParameters.aId → AppsgeyserServerClient.getConfigPhp → AppsgeyserServerClient.sendRequestWithAllArgs → NetworkManager.sendRequestAsync → StringRequest.<init>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getNetworkOperatorName()>",
+      "sink": "<com.android.volley.toolbox.StringRequest: void <init>(java.lang.String, com.android.volley.Response$Listener, com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Mobile operator name collected by DeviceInfoGetter.getOperatorName() via TelephonyManager.getNetworkOperatorName() is stored in appDetails map, included in all SDK network requests via StatController.sendRequestAsyncByKey, sent via Volley",
+      "full_path": "TelephonyManager.getNetworkOperatorName → DeviceInfoGetter.getOperatorName → DeviceInfoGetter.getDeviceInfo → FastTrackBaseAdapter.appDetails → StatController.sendRequestAsyncByKey → FastTrackAdmobAdapter/FastTrackAppnextAdapter → StringRequest.<init>"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<java.net.HttpURLConnection: void setRequestProperty(java.lang.String, java.lang.String)>",
+      "reasoning": "Advertising ID retrieved by AdvertisingPersonalData.updateInfo() via reflection on AdvertisingIdClient is stored in static field deviceAdvertisingId, used in InitialRequest.createInitRequest() to set 'ifa' field in InitRequest protobuf, transmitted via NetworkRequest using HttpURLConnection",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → AdvertisingPersonalData.updateInfo → AdvertisingPersonalData.deviceAdvertisingId → InitialRequest.createInitRequest → InitRequest.Builder.setIfa → ApiRequest.ApiInitDataBinder.obtainData → NetworkRequest.process → HttpURLConnection"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<java.net.HttpURLConnection: void setRequestProperty(java.lang.String, java.lang.String)>",
+      "reasoning": "Advertising ID collected by Appodeal SDK via class b (obfuscated) using reflection on AdvertisingIdClient is retrieved and transmitted to ad servers for targeting and tracking purposes",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → com.appodeal.ads.utils.b.d.a() → com.appodeal.ads.utils.b.AbstractC0065b → ApplicationData → NetworkRequest → HttpURLConnection"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<java.net.HttpURLConnection: void setRequestProperty(java.lang.String, java.lang.String)>",
+      "reasoning": "Advertising ID collected by AppLovin SDK via utils.c class (obfuscated) using reflection is used for ad targeting and transmitted to AppLovin servers",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → com.applovin.impl.sdk.utils.c.d() → AppLovin internal tracking → NetworkRequest → HttpURLConnection"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient: com.google.android.gms.ads.identifier.AdvertisingIdClient$Info getAdvertisingIdInfo(android.content.Context)>",
+      "sink": "<java.net.HttpURLConnection: void setRequestProperty(java.lang.String, java.lang.String)>",
+      "reasoning": "Advertising ID collected by AppNext SDK via AdsIDHelper class is used for ad personalization and transmitted to AppNext ad servers",
+      "full_path": "AdvertisingIdClient.getAdvertisingIdInfo → com.appnext.core.AdsIDHelper.a() → AppNext internal tracking → NetworkRequest → HttpURLConnection"
+    },
+    {
+      "source": "android.os.Build.DEVICE",
+      "sink": "<com.android.volley.toolbox.StringRequest: void <init>(java.lang.String, com.android.volley.Response$Listener, com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Device model name from Build.DEVICE field is collected by DeviceInfoGetter.getDeviceName() and included in appDetails, transmitted in all network requests via StatController",
+      "full_path": "Build.DEVICE → DeviceInfoGetter.getDeviceName → DeviceInfoGetter.getDeviceInfo → FastTrackBaseAdapter.appDetails → StatController.sendRequestAsyncByKey → StringRequest.<init>"
+    },
+    {
+      "source": "android.os.Build.MANUFACTURER",
+      "sink": "<com.android.volley.toolbox.StringRequest: void <init>(java.lang.String, com.android.volley.Response$Listener, com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Device manufacturer from Build.MANUFACTURER field is collected by DeviceInfoGetter.getDeviceMaker() and included in appDetails, transmitted in all network requests via StatController",
+      "full_path": "Build.MANUFACTURER → DeviceInfoGetter.getDeviceMaker → DeviceInfoGetter.getDeviceInfo → FastTrackBaseAdapter.appDetails → StatController.sendRequestAsyncByKey → StringRequest.<init>"
+    },
+    {
+      "source": "<android.content.SharedPreferences: java.lang.String getString(java.lang.String, java.lang.String)>",
+      "sink": "<com.android.volley.toolbox.StringRequest: void <init>(java.lang.String, com.android.volley.Response$Listener, com.android.volley.Response$ErrorListener)>",
+      "reasoning": "Unique identifiers stored in SharedPreferences (UUID, BMIFV, IAB UUID) are read and included in SDK initialization and stat requests, transmitted via Volley",
+      "full_path": "SharedPreferences.getString → BidMachineSharedPreference/BidMachineImpl → InitialRequest.createInitRequest/StatController.sendRequestAsyncByKey → StringRequest.<init>"
+    }
+  ]
+}

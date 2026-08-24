@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "8b12debd1f8e37823f0720ed91547f7532eaeca207840cb1568c2ee3e96d3823",
+  "execution_time_seconds": 112.82,
+  "total_time_seconds": 112.82,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.content.Intent: String getStringExtra(java.lang.String)>",
+      "sink": "<java.io.OutputStreamWriter: java.io.OutputStreamWriter append(java.lang.CharSequence)>",
+      "reasoning": "Text data received via Intent.getStringExtra from external sharing is written directly to /sdcard/LeakFile.txt through FileOutputStream and OutputStreamWriter without any sanitization or access control, allowing sensitive data to be leaked to external/shared storage where it can be accessed by other apps.",
+      "full_path": "<android.content.Intent: String getStringExtra(java.lang.String)> → <com.example.collector.MainActivity: void onCreate(android.os.Bundle)> → <java.io.File: java.io.File(String)> → <java.io.FileOutputStream: java.io.FileOutputStream(File)> → <java.io.OutputStreamWriter: java.io.OutputStreamWriter(OutputStream)> → <java.io.OutputStreamWriter: java.io.OutputStreamWriter append(java.lang.CharSequence)>"
+    },
+    {
+      "source": "<android.content.Intent: Parcelable getParcelableExtra(java.lang.String)>",
+      "sink": "<android.widget.ImageView: void setImageURI(android.net.Uri)>",
+      "reasoning": "Image URI received via Intent.getParcelableExtra from external sharing is passed directly to ImageView.setImageURI, exposing potential sensitive image data from external sources to the app's display component.",
+      "full_path": "<android.content.Intent: Parcelable getParcelableExtra(java.lang.String)> → <com.example.collector.MainActivity: void onCreate(android.os.Bundle)> → <android.widget.ImageView: void setImageURI(android.net.Uri)>"
+    },
+    {
+      "source": "<android.os.Bundle: Object get(java.lang.String)>",
+      "sink": "<android.widget.TextView: void setText(java.lang.CharSequence)>",
+      "reasoning": "File path data received via Intent.getExtras().get from external sharing flows through Uri.getPath() and File.getName() to TextView.setText, exposing file system information from external sources to the UI.",
+      "full_path": "<android.os.Bundle: Object get(java.lang.String)> → <com.example.collector.MainActivity: void onCreate(android.os.Bundle)> → <android.net.Uri: String getPath()> → <java.io.File: java.io.File(String)> → <java.io.File: String getName()> → <android.widget.TextView: void setText(java.lang.CharSequence)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "94df28fb62b203dc3650946a42dd21ca1705802f99f4c65df394f6951307e941",
+  "execution_time_seconds": 56.97,
+  "total_time_seconds": 56.97,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimSerialNumber()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>",
+      "reasoning": "Sensitive SIM serial number is retrieved via TelephonyManager.getSimSerialNumber(), stored in Datacontainer.secret field via setSecret(), then retrieved via getSecret() and transmitted as the message content parameter to SmsManager.sendTextMessage(), causing the SIM serial number to be sent via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSimSerialNumber()> → de.ecspride.Datacontainer.setSecret(String) → de.ecspride.Datacontainer.getSecret() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>"
+    }
+  ]
+}

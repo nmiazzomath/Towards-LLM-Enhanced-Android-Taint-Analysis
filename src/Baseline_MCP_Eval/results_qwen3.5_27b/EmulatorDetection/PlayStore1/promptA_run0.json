@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "b4bb396e7dd2b323548d620f4b668f5abf479d9f7784b5e566bd3eb71f8f0957",
+  "execution_time_seconds": 62.16,
+  "total_time_seconds": 62.16,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The IMEI obtained from getDeviceId() is stored in the 'imei' variable and directly passed as the message content parameter to sendTextMessage(), exfiltrating the device identifier via SMS to +49 1234.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int v(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI obtained from getDeviceId() is stored in the 'imei' variable and directly passed as the log message parameter to Log.v(), leaking the device identifier to the Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int v(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

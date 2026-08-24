@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "38561ca725f4206fbf133446294c7368b286df9710cc9b8f36e29c45fbbc07f2",
+  "execution_time_seconds": 88.12,
+  "total_time_seconds": 88.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log:int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In clickOnButton3(), the IMEI obtained from TelephonyManager.getDeviceId() is stored in the 'imei' field and immediately concatenated with a string and passed to Log.i(), leaking the device identifier to logcat.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → de.ecspride.Button2.clickOnButton3 → <android.util.Log:int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager:void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In clickOnButton3(), the IMEI from getDeviceId() is stored in the 'imei' field. Later, when button1 is clicked (AnonymousClass1.onClick), the tainted 'imei' field value is passed as the third parameter (message body) to SmsManager.sendTextMessage(), sending the device identifier via SMS.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → de.ecspride.Button2.clickOnButton3 → de.ecspride.Button2.AnonymousClass1.onClick → <android.telephony.SmsManager:void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log:int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In clickOnButton3(), the IMEI from getDeviceId() is stored in the 'imei' field. Later, when button1 is clicked (AnonymousClass1.onClick), the tainted 'imei' field value is concatenated with a string and passed to Log.i(), leaking the device identifier to logcat.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → de.ecspride.Button2.clickOnButton3 → de.ecspride.Button2.AnonymousClass1.onClick → <android.util.Log:int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log:int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In clickOnButton3(), the IMEI from getDeviceId() is stored in the 'imei' field. Later, when button2 is clicked (AnonymousClass2.onClick), the tainted 'imei' field value is concatenated with a string and passed to Log.i(), leaking the device identifier to logcat.",
+      "full_path": "<android.telephony.TelephonyManager:java.lang.String getDeviceId()> → de.ecspride.Button2.clickOnButton3 → de.ecspride.Button2.AnonymousClass2.onClick → <android.util.Log:int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

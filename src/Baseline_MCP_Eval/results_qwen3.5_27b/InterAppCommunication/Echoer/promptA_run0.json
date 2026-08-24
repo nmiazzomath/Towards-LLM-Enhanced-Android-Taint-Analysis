@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "bdb8d9b3128ed0352348797a7d5ecc5ce957a61088e92e5419c56c5834153f13",
+  "execution_time_seconds": 92.45,
+  "total_time_seconds": 92.45,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.app.Activity: android.content.Intent getIntent()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In MainActivity.getDataFromIntent(), the Intent is retrieved via getIntent(). When the action is 'android.intent.action.SEND', the sensitive 'secret' string from Intent extras is extracted via getExtras().getString('secret') and passed directly to Log.i() without any sanitization, leaking the secret data to logcat.",
+      "full_path": "<android.app.Activity: android.content.Intent getIntent()> → <android.content.Intent: android.os.Bundle getExtras()> → <android.os.Bundle: java.lang.String getString(java.lang.String)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.app.Activity: android.content.Intent getIntent()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In MainActivity.getDataFromIntent(), the Intent is retrieved via getIntent(). When the action is 'android.intent.action.VIEW', the URI data from the Intent is extracted via getData() and converted to string via toString(), then passed directly to Log.i() without sanitization, leaking the URI to logcat.",
+      "full_path": "<android.app.Activity: android.content.Intent getIntent()> → <android.content.Intent: android.net.Uri getData()> → <android.net.Uri: java.lang.String toString()> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.app.Activity: android.content.Intent getIntent()>",
+      "sink": "<android.app.Activity: void setResult(int, android.content.Intent)>",
+      "reasoning": "In MainActivity.onCreate(), the Intent from getIntent() is stored in the instance field 'i'. In Button1Listener.onClick(), this stored Intent (this.act.i) is passed directly to setResult() via this.act.setResult(0, this.act.i), returning the entire Intent with all its data to the calling activity.",
+      "full_path": "<android.app.Activity: android.content.Intent getIntent()> → <org.cert.echoer.MainActivity: void getDataFromIntent()> → <org.cert.echoer.Button1Listener: void onClick(android.view.View)> → <android.app.Activity: void setResult(int, android.content.Intent)>"
+    }
+  ]
+}

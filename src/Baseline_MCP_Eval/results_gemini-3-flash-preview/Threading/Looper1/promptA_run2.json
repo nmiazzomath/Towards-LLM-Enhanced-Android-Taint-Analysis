@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "04d53bfc37f3265fbaf4d5226078807da21bc9f311cf0bbe4eb7a40b2fb320bf",
+  "execution_time_seconds": 99.94,
+  "total_time_seconds": 99.94,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID is retrieved via TelephonyManager.getDeviceId() in MainActivity.onCreate and stored in an android.os.Message object. This message is then dispatched to a static Handler instance in LooperThread, where the handleMessage() method extracts the device ID and logs it using Log.d().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.os.Handler: void dispatchMessage(android.os.Message)> → <de.ecspride.LooperThread$1: void handleMessage(android.os.Message)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

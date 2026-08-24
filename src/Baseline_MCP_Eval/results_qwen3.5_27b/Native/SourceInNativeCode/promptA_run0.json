@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "f41fbaf2d4a93042bdd7b030de65625f5b0643ecd34047d2f556ed9733c141dd",
+  "execution_time_seconds": 149.43,
+  "total_time_seconds": 149.43,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<mod.ndk.ActMain: String cFuncGetIMEI(android.content.Context)>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.os.PendingIntent,android.os.PendingIntent)>",
+      "reasoning": "The native method cFuncGetIMEI retrieves the device IMEI identifier via JNI calls to TelephonyManager.getDeviceId(). The returned sensitive IMEI string is concatenated into the strOut variable in ActMain.AnonymousClass1.onClick(). This tainted strOut variable is then passed as the message parameter to SmsManager.sendTextMessage(), which transmits the IMEI via SMS to the hardcoded phone number '+49 1234'.",
+      "full_path": "mod.ndk.ActMain.cFuncGetIMEI(Context) → mod.ndk.ActMain.AnonymousClass1.onClick(View) → android.telephony.SmsManager.sendTextMessage(String, String, String, PendingIntent, PendingIntent)"
+    }
+  ]
+}

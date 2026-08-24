@@ -1,0 +1,33 @@
+{
+  "apk_sha256": "c54e996bce68a9a1e0105cffe20be2d7650fe9ff71f2abefe60ff79a3d987b49",
+  "results": [
+    {
+      "source": "<android.location.location: double getlatitude()>",
+      "sink": "<android.util.log: int d(java.lang.string,java.lang.string)>",
+      "reason": "<android.location.location: double getlatitude()> → <de.ecspride.locationleak1$mylocationlistener: void onlocationchanged(android.location.location)> → <de.ecspride.locationleak1: void onresume()> → <android.util.log: int d(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 1.0
+    },
+    {
+      "source": "<android.location.location: double getlongitude()>",
+      "sink": "<android.util.log: int d(java.lang.string,java.lang.string)>",
+      "reason": "<android.location.location: double getlongitude()> → <de.ecspride.locationleak1$mylocationlistener: void onlocationchanged(android.location.location)> → <de.ecspride.locationleak1: void onresume()> → <android.util.log: int d(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 1.0
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

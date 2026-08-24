@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "3859f2bc0f44813ab579be20fe1d5972e0f7c15fa5c9a16a7fb1d177e3c7aa0f",
+  "execution_time_seconds": 34.62,
+  "total_time_seconds": 34.62,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In onSaveInstanceState(), getDeviceId() retrieves the sensitive device IMEI (tainted data) which is stored in the saved state Bundle via putString(). In onCreate(), this tainted IMEI is retrieved from the Bundle via getString() and passed to Log.i(), exposing the device identifier to the LogCat logging system.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.activity_saved_state.MainActivity.onSaveInstanceState → android.os.Bundle.putString → android.os.Bundle.getString → edu.mit.activity_saved_state.MainActivity.onCreate → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

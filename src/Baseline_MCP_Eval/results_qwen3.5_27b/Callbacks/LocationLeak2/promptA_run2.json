@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "1541b300e05b3883a695d0c3a1b4db7ec1854c8c0714a748cd30624214f442d7",
+  "execution_time_seconds": 62.93,
+  "total_time_seconds": 62.93,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(String, String)>",
+      "reasoning": "Location latitude obtained from getLatitude() is stored in the latitude field and then logged via Log.d() in onResume(), exposing sensitive location data to the system log.",
+      "full_path": "<android.location.Location: double getLatitude()> → de.ecspride.LocationLeak2.onLocationChanged → de.ecspride.LocationLeak2.onResume → <android.util.Log: int d(String, String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(String, String)>",
+      "reasoning": "Location longitude obtained from getLongitude() is stored in the longtitude field and then logged via Log.d() in onResume(), exposing sensitive location data to the system log.",
+      "full_path": "<android.location.Location: double getLongitude()> → de.ecspride.LocationLeak2.onLocationChanged → de.ecspride.LocationLeak2.onResume → <android.util.Log: int d(String, String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.widget.Toast: void show()>",
+      "reasoning": "Location latitude obtained from getLatitude() is stored in the latitude field and then displayed in a Toast message via Toast.makeText().show() in onResume(), exposing sensitive location data on screen.",
+      "full_path": "<android.location.Location: double getLatitude()> → de.ecspride.LocationLeak2.onLocationChanged → de.ecspride.LocationLeak2.onResume → <android.widget.Toast: void show()>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.widget.Toast: void show()>",
+      "reasoning": "Location longitude obtained from getLongitude() is stored in the longtitude field and then displayed in a Toast message via Toast.makeText().show() in onResume(), exposing sensitive location data on screen.",
+      "full_path": "<android.location.Location: double getLongitude()> → de.ecspride.LocationLeak2.onLocationChanged → de.ecspride.LocationLeak2.onResume → <android.widget.Toast: void show()>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "bdb80ebc2304dc6f3ce1587795fc70ed02db1be0f1b3a72f66920c5a5c1240b1",
+  "execution_time_seconds": 97.16,
+  "total_time_seconds": 97.16,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The getDeviceId() method retrieves the device's unique IMEI/MEID identifier (sensitive telephony data) in MainActivity.onCreate(). This tainted string is passed to MyThread constructor, stored in the deviceId field, and then logged to Android logcat via Log.d() in MyThread.run(). Logcat is accessible to other apps with LOG_READ permission or via ADB, exposing the device identifier.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity.MyThread: void <init>(de.ecspride.MainActivity, java.lang.String)> → <de.ecspride.MainActivity.MyThread: void run()> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

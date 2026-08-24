@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "c80c0bac0f11197706a70faa215ef6f42b60fd44172c08b270739df452cb5d8a",
+  "execution_time_seconds": 51.53,
+  "total_time_seconds": 51.53,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>",
+      "reasoning": "The onCreate method obtains the device IMEI (sensitive identifier) from TelephonyManager.getDeviceId(), stores it in the 'imei' variable, then processes it in a loop by appending each character with underscores to create an 'obfuscated' string. This obfuscated IMEI data is then passed as the message content parameter to SmsManager.sendTextMessage(), transmitting the sensitive device identifier to an external SMS recipient.",
+      "full_path": "TelephonyManager.getDeviceId() → LoopExample1.onCreate() → SmsManager.sendTextMessage()"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "8eb019569c8f53af32273fcd25b73b32ad41280259c7b80d910101f0a09efde2",
+  "execution_time_seconds": 74.35,
+  "total_time_seconds": 74.35,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID (IMEI) is obtained in MainActivity, passed via reflection to edu.mit.shared_preferences.write.write_pref to be stored in SharedPreferences, subsequently retrieved via reflection in edu.mit.shared_preferences.read.leak, and then logged.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.shared_preferences.MainActivity: void onCreate(android.os.Bundle)> → <edu.mit.shared_preferences.write: void write_pref(android.content.SharedPreferences,java.lang.String)> → <edu.mit.shared_preferences.AnotherActivity: void onCreate(android.os.Bundle)> → <edu.mit.shared_preferences.read: java.lang.String leak(android.content.SharedPreferences)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID (IMEI) is obtained in MainActivity, stored in SharedPreferences, retrieved in AnotherActivity by calling edu.mit.shared_preferences.read.leak via reflection, and then logged in AnotherActivity's onCreate method.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.shared_preferences.MainActivity: void onCreate(android.os.Bundle)> → <edu.mit.shared_preferences.write: void write_pref(android.content.SharedPreferences,java.lang.String)> → <edu.mit.shared_preferences.AnotherActivity: void onCreate(android.os.Bundle)> → <edu.mit.shared_preferences.read: java.lang.String leak(android.content.SharedPreferences)> → <edu.mit.shared_preferences.AnotherActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

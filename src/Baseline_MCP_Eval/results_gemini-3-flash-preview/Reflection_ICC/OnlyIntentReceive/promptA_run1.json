@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "e7fb23b904d19657297824ac8b0b34bc485b7cbdd46f30323812ec17dac27ad0",
+  "execution_time_seconds": 76.64,
+  "total_time_seconds": 76.64,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.gsm.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "MainActivity retrieves the device's unique identifier (IMEI) using TelephonyManager.getDeviceId() via reflection. This sensitive data is then passed to Activity2 through an Intent extra named 'imeino'. Activity2.onCreate() subsequently uses reflection to invoke the take() method of the send class, which extracts the IMEI from the Intent. Finally, the extracted IMEI is leaked to an external recipient by sending it as an SMS message to a hardcoded phone number ('555-4') using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.sinkintentonly.MainActivity: void onCreate(android.os.Bundle)> → <com.example.sinkintentonly.Activity2: void onCreate(android.os.Bundle)> → <com.example.sinkintentonly.send: java.lang.String take(android.content.Intent)> → <android.telephony.gsm.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

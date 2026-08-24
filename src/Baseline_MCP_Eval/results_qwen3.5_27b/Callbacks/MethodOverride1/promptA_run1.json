@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "067affa25b5ec081d091a96a0fb642cc013973099c079f14a1a5caa625b3500a",
+  "execution_time_seconds": 85.90,
+  "total_time_seconds": 85.90,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The attachBaseContext method in MethodOverride1 calls TelephonyManager.getDeviceId() which returns the device's unique identifier (IMEI/MEID) - sensitive private data. This tainted String is assigned to variable 'uid' and then passed directly to Log.d() as the message parameter, exposing the device ID to logcat where it can be read by other apps and potentially attackers.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MethodOverride1: void attachBaseContext(android.content.Context)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

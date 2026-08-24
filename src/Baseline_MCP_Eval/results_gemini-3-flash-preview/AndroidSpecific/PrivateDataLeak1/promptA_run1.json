@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "execution_time_seconds": 89.12,
+  "total_time_seconds": 89.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the user's password from an EditText field using getText() during the onRestart lifecycle method. This sensitive data is stored in a User object (which contains a Password object). When the sendMessage method is subsequently triggered, the password is retrieved, obfuscated by appending underscores to each character (while still preserving the original password characters), and then transmitted as part of an SMS message to a hardcoded phone number.",
+      "full_path": "android.widget.EditText: android.text.Editable getText() → de.ecspride.PrivateDateLeakage: void onRestart() → de.ecspride.data.User: void <init>(java.lang.String,java.lang.String) → de.ecspride.data.Password: void <init>(java.lang.String) → de.ecspride.PrivateDateLeakage: void sendMessage(android.view.View) → de.ecspride.PrivateDateLeakage: java.lang.String getPassword() → de.ecspride.data.Password: java.lang.String getPassword() → android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "f9d5dba507a05bff1c356bd6ca596796b8dbe563dfa610f5e9f764d559252185",
+  "execution_time_seconds": 167.92,
+  "total_time_seconds": 167.92,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.widget.Toast: void show()>",
+      "reasoning": "The device IMEI is retrieved from TelephonyManager.getDeviceId(), concatenated with 'foo', processed through native functions cFuncRetString and cFuncModString, and the result is displayed to the user via Toast.makeText().show(), exposing sensitive device identifier on screen.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.onClick() → <android.widget.Toast: android.widget.Toast makeText(Context,CharSequence,int)> → <android.widget.Toast: void show()>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is retrieved from TelephonyManager.getDeviceId(), concatenated with 'foo', processed through native functions, and the resulting tainted string is sent via SMS to external number '+49 1234', leaking the device identifier over the cellular network.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.onClick() → <android.telephony.SmsManager: android.telephony.SmsManager getDefault()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<__android_log_print: void __android_log_print(int, java.lang.String, java.lang.String, ...)>",
+      "reasoning": "The device IMEI flows into native function cFuncRetString via parameter strIMEI, which formats and passes it to the log() function that invokes __android_log_print, writing sensitive device identifier to Android system logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.onClick() → mod.ndk.ActMain.cFuncRetString(java.lang.String) → log(char*) → __android_log_print(int,char*,char*,...)"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<__android_log_print: void __android_log_print(int, java.lang.String, java.lang.String, ...)>",
+      "reasoning": "The device IMEI flows into native function cFuncModString via parameter strIMEI, which modifies the string and passes it to the log() function that invokes __android_log_print, writing sensitive device identifier to Android system logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → mod.ndk.ActMain.onClick() → mod.ndk.ActMain.cFuncModString(java.lang.String) → log(char*) → __android_log_print(int,char*,char*,...)"
+    }
+  ]
+}

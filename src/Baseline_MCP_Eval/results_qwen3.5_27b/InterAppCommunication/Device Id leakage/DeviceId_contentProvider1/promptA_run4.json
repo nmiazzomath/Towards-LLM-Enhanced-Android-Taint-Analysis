@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "4199c6de779852083f8f06e5967c6cb73ba899fc10ef64fc396d7a6213d8357d",
+  "execution_time_seconds": 82.69,
+  "total_time_seconds": 82.69,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.ContentResolver: android.net.Uri insert(android.net.Uri,android.content.ContentValues)>",
+      "reasoning": "The device ID obtained from TelephonyManager.getDeviceId() is concatenated to the message string, stored in ContentValues under the 'number' key, and then inserted into the content provider via ContentResolver.insert(), exposing sensitive device identification data to external applications with access to the content provider.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.deviceid_contentprovider1.MainActivity.sendPort() → <android.content.ContentResolver: android.net.Uri insert(android.net.Uri,android.content.ContentValues)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Intent: android.content.Intent putExtra(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID from TelephonyManager.getDeviceId() flows through the content provider storage and retrieval (sendPort→showAll), is stored in this.num, and then passed to Intent.putExtra() with the key android.intent.extra.TEXT, leaking the device ID to any receiver of the broadcast intent.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.deviceid_contentprovider1.MainActivity.sendPort() → com.example.deviceid_contentprovider1.MainActivity.showAll() → com.example.deviceid_contentprovider1.MainActivity.sendDeviceId() → <android.content.Intent: android.content.Intent putExtra(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "The tainted device ID flows through the application's internal storage and retrieval mechanism, is packaged into an Intent with action 'com.example.collector', and then startActivity() is invoked, launching an external collector activity that receives the sensitive device identification information.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.deviceid_contentprovider1.MainActivity.sendPort() → com.example.deviceid_contentprovider1.MainActivity.showAll() → com.example.deviceid_contentprovider1.MainActivity.sendDeviceId() → <android.app.Activity: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

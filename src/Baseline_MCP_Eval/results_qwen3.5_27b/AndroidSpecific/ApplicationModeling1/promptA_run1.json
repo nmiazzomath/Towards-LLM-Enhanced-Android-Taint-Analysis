@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "f0ad141f3765c18f4204c518094dd67707f67aacad02aa3440543cd20099019a",
+  "execution_time_seconds": 46.54,
+  "total_time_seconds": 46.54,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "The device IMEI (IMEI identifier) is obtained from TelephonyManager.getDeviceId() in MainActivity.onCreate(), which is a privacy-sensitive source. This tainted IMEI value is stored in the MyApplication.imei field. Later in AnotherActivity.onCreate(), the tainted IMEI from MyApplication.imei is read and passed directly to Log.i() without sanitization, where it is logged to Logcat. This constitutes a data leakage vulnerability as sensitive device identifiers are exposed through logging.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → edu.mit.application_modeling.MainActivity.onCreate() → edu.mit.application_modeling.MyApplication.imei → edu.mit.application_modeling.AnotherActivity.onCreate() → <android.util.Log: int i(String, String)>"
+    }
+  ]
+}

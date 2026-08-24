@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9ce6887318c66bf8e81b23e11140f824a49c99438135de68800576fb2530d1cf",
+  "execution_time_seconds": 80.37,
+  "total_time_seconds": 155.69,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device IMEI via TelephonyManager.getDeviceId() in MainActivity, passes it to Activity2 through an Intent extra, and then sends it as an SMS message to a hardcoded number '555-4' by calling the send.se() method (via reflection), which invokes SmsManager.sendTextMessage().",
+      "full_path": "TelephonyManager.getDeviceId → MainActivity.onCreate → Activity2.onCreate → send.se → SmsManager.sendTextMessage"
+    }
+  ]
+}

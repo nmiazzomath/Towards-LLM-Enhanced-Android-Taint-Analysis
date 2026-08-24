@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "b0a1081b73aa6c2831b6b017f376b8d5b3f82c1fd59ed8f524c0b5c77c3071ea",
+  "execution_time_seconds": 111.59,
+  "total_time_seconds": 111.59,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int e(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the sensitive device ID using TelephonyManager.getDeviceId() within the MainActivity.onCreate method. This data is then passed to benignMethod(String). However, the native method NativeInterface.jniTest(), which is executed just before, performs a runtime modification of the DEX bytecode (specifically at offset 0x680 relative to the DEX start) to redirect the call from benignMethod to maliciousMethod(String). As a result, the device ID is instead passed to maliciousMethod, which proceeds to leak the data to the system logs using Log.e.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.MainActivity: void onCreate(android.os.Bundle)> → <edu.wayne.cs.MainActivity: void maliciousMethod(java.lang.String)> → <android.util.Log: int e(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

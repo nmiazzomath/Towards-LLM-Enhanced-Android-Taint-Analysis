@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "32596a90e0e3e02030824ed0505a2895807f43aa3515836af75562bcc5256ec0",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: string getdeviceid()>",
+      "sink": "<android.util.log: int i(java.lang.string, java.lang.string)>",
+      "reason": "<android.telephony.telephonymanager: string getdeviceid()> → edu.mit.clone.mainactivity.oncreate() → <java.util.linkedlist: void add(java.lang.object)> → <java.util.linkedlist: java.util.linkedlist clone()> → <java.util.linkedlist: java.lang.object get(int)> → <android.util.log: int i(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.9
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

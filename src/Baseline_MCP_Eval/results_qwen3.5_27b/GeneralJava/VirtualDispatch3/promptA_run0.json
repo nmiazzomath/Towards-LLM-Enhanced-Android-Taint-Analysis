@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8334b217c51bfc574d4abee02170b74249b8516f2c790088c416187788e93983",
+  "execution_time_seconds": 115.17,
+  "total_time_seconds": 115.17,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "Device ID obtained via TelephonyManager.getDeviceId() in MainActivity$A.getString() flows through the factoryTest() method via a polymorphic MyInterface.getString() call to String data, which is then passed as the message body to SmsManager.sendTextMessage() for transmission over SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity$A: java.lang.String getString()> → <de.ecspride.MainActivity: void factoryTest()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

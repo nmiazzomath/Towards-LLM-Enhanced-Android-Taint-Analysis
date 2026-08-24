@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "fa42f0833fb586014798e233fb7d1bfefa16c5398febd760ba16441a300f90b6",
+  "execution_time_seconds": 160.57,
+  "total_time_seconds": 160.57,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<edu.wayne.cs.MainActivity: java.lang.String getSource()>",
+      "sink": "<edu.wayne.cs.MainActivity: void maliciousMethod(java.lang.String)>",
+      "reasoning": "The native method jniTest performs runtime modification of the DEX bytecode in memory. It modifies the onCreate method of MainActivity to replace the call to getOtherThings() with getSource() and the call to benignMethod() with maliciousMethod(). This results in the data returned by getSource() being passed as an argument to maliciousMethod().",
+      "full_path": "edu.wayne.cs.MainActivity.getSource() → edu.wayne.cs.MainActivity.onCreate(android.os.Bundle) → edu.wayne.cs.MainActivity.maliciousMethod(java.lang.String)"
+    }
+  ]
+}

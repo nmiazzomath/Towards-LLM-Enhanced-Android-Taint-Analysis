@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8f2d9616fe10f7a0155df2cc500f1ba79fa33373b764157a3ae4683605389541",
+  "execution_time_seconds": 80.72,
+  "total_time_seconds": 80.72,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "The sensitive device ID is retrieved via TelephonyManager.getDeviceId() and stored as an extra in an Intent. This Intent's destination component is dynamically set from user-controlled input (EditText), and the Intent is then dispatched via startActivity(), potentially leaking the sensitive data to an unintended or malicious component.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.IntentSink2: void startIntent(android.view.View)> → <android.app.Activity: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

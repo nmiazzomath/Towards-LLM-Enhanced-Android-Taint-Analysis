@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "ebf217a347d54f5a68dbc14491b1b915978390a18f0cfd17515640ef4c9f9ccf",
+  "execution_time_seconds": 150.82,
+  "total_time_seconds": 150.82,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<libc: ssize_t write(int, const void*, size_t)>",
+      "reasoning": "Sensitive IMEI data from getDeviceId() is passed to the native JNI function cFuncSendData() without sanitization. The native function receives the tainted data via GetStringUTFChars, then establishes a socket connection to 192.168.43.148 and transmits the tainted data over the network using the write() system call.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <mod.ndk.ActMain: String cFuncSendData(String)> → <libc: ssize_t write(int, const void*, size_t)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.widget.Toast: Toast makeText(Context, CharSequence, int)>",
+      "reasoning": "The IMEI obtained from getDeviceId() is concatenated with a string prefix, passed to the native cFuncSendData() function, and the result is displayed to the user via Toast.makeText(). This exposes sensitive device identifier in a visible toast notification.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <mod.ndk.ActMain: String cFuncSendData(String)> → <android.widget.Toast: Toast makeText(Context, CharSequence, int)>"
+    }
+  ]
+}

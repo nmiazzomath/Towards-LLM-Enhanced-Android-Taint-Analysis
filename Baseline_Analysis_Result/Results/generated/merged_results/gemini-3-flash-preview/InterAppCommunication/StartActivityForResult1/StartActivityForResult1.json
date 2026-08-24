@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "641f4103352cdd393477484ab838c7875e02cfcbfd1dda7f675376bd5a3c2a91",
+  "results": [
+    {
+      "source": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)> → org.cert.writefile.button1listener.getmylocation() → org.cert.writefile.button1listener.onclick(android.view.view) → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.924
+    },
+    {
+      "source": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)>",
+      "sink": "<java.io.fileoutputstream: void write(byte[])>",
+      "reason": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)> → org.cert.writefile.button1listener.getmylocation() → org.cert.writefile.button1listener.onclick(android.view.view) → org.cert.writefile.mainactivity.startactivityforresult(android.content.intent, int) → org.cert.writefile.mainactivity.onactivityresult(int, int, android.content.intent) → <java.io.fileoutputstream: void write(byte[])>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.868
+    },
+    {
+      "source": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)> → org.cert.writefile.button1listener.getmylocation() → org.cert.writefile.button1listener.onclick(android.view.view) → org.cert.writefile.mainactivity.startactivityforresult(android.content.intent, int) → org.cert.writefile.mainactivity.onactivityresult(int, int, android.content.intent) → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.901
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 3
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bb1be5cbf1aa7a72eec3ab534b85531fe048c45dec63a2b11a6377d625721777",
+  "execution_time_seconds": 72.56,
+  "total_time_seconds": 72.56,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The getLongitude() method extracts sensitive longitude coordinates from the Location object. This tainted data is concatenated into a string in MyLocationListener1.onLocationChanged, passed through IDataProvider.setData() which stores it in MultiHandlers1.data field, and finally leaked when Log.d() logs the string 'Location: ' + this.data in MultiHandlers1.onResume.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.MyLocationListener1: void onLocationChanged(android.location.Location)> → <de.ecspride.IDataProvider: void setData(java.lang.String)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The getLatitude() method extracts sensitive latitude coordinates from the Location object. This tainted data is concatenated into a string in MyLocationListener1.onLocationChanged, passed through IDataProvider.setData() which stores it in MultiHandlers1.data field, and finally leaked when Log.d() logs the string 'Location: ' + this.data in MultiHandlers1.onResume.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MyLocationListener1: void onLocationChanged(android.location.Location)> → <de.ecspride.IDataProvider: void setData(java.lang.String)> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

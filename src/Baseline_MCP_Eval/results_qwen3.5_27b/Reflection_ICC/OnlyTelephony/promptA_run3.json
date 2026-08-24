@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6d4b5ced4d8cfcfccb8f245015c31896fe361c31eeb1d34049f547485d1da22d",
+  "execution_time_seconds": 72.58,
+  "total_time_seconds": 72.58,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "Tainted device ID (IMEI) is retrieved from TelephonyManager.getDeviceId() via reflection in MainActivity.onCreate(). The sensitive data flows through the instance field 'id', then is passed as an extra named 'imei' via Intent.putExtra() to Activity2. Activity2.onCreate() retrieves the tainted device ID from the Intent extras and passes it as the message body parameter to SmsManager.sendTextMessage(), causing the device identifier to be transmitted externally via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.onlytelephony.MainActivity.onCreate(android.os.Bundle):void → android.content.Intent.putExtra(java.lang.String,java.lang.String):android.content.Intent → com.example.onlytelephony.Activity2.onCreate(android.os.Bundle):void → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "4199c6de779852083f8f06e5967c6cb73ba899fc10ef64fc396d7a6213d8357d",
+  "execution_time_seconds": 96.25,
+  "total_time_seconds": 96.25,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.ContentResolver: android.net.Uri insert(android.net.Uri,android.content.ContentValues)>",
+      "reasoning": "In MainActivity.sendPort(), getDeviceId() retrieves the device IMEI (sensitive PII), which is concatenated to this.message, stored in ContentValues via values.put(), and then inserted into the shared ContentProvider database via getContentResolver().insert(). This exposes sensitive device identity data through a shared content provider accessible by other applications.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.sendPort() → ContentResolver.insert()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "In MainActivity.sendPort(), getDeviceId() retrieves the device IMEI and stores it in the ContentProvider. Then showAll() reads this tainted data into this.num, which is passed to sendDeviceId(). The method creates an implicit Intent with action \"com.example.collector\" and puts the tainted device ID in the \"android.intent.extra.TEXT\" extra. startActivity() broadcasts this implicit Intent, which can be intercepted by any app with a matching intent filter, causing unauthorized data leakage of device identity.",
+      "full_path": "TelephonyManager.getDeviceId() → MainActivity.sendPort() → MainActivity.showAll() → MainActivity.sendDeviceId() → Activity.startActivity()"
+    }
+  ]
+}

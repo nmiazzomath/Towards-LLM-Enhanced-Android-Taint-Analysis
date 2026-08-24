@@ -1,0 +1,32 @@
+{
+  "apk_sha256": "8b12debd1f8e37823f0720ed91547f7532eaeca207840cb1568c2ee3e96d3823",
+  "execution_time_seconds": 102.39,
+  "total_time_seconds": 102.39,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.content.Intent: java.lang.String getStringExtra(java.lang.String)>",
+      "sink": "<android.widget.TextView: void setText(java.lang.CharSequence)>",
+      "reasoning": "The getStringExtra method retrieves sensitive text content from an Intent shared by another app. This tainted data flows directly into the receivedText variable and is passed unchanged to setText, exposing the received data in the UI display.",
+      "full_path": "<android.content.Intent: java.lang.String getStringExtra(java.lang.String)> → <com.example.collector.MainActivity: void onCreate(android.os.Bundle)> → <android.widget.TextView: void setText(java.lang.CharSequence)>"
+    },
+    {
+      "source": "<android.content.Intent: java.lang.String getStringExtra(java.lang.String)>",
+      "sink": "<java.io.OutputStreamWriter: java.io.OutputStreamWriter append(java.lang.CharSequence)>",
+      "reasoning": "The getStringExtra method retrieves sensitive text content from an Intent shared by another app. This tainted data flows directly into the receivedText variable and is written to /sdcard/LeakFile.txt via append without any sanitization, causing data leakage to external storage.",
+      "full_path": "<android.content.Intent: java.lang.String getStringExtra(java.lang.String)> → <com.example.collector.MainActivity: void onCreate(android.os.Bundle)> → <java.io.OutputStreamWriter: java.io.OutputStreamWriter append(java.lang.CharSequence)>"
+    },
+    {
+      "source": "<android.content.Intent: android.os.Parcelable getParcelableExtra(java.lang.String)>",
+      "sink": "<android.widget.ImageView: void setImageURI(android.net.Uri)>",
+      "reasoning": "The getParcelableExtra method retrieves a Uri object representing shared image content from an Intent. This tainted URI flows directly into the uri variable and is passed unchanged to setImageURI, exposing the received image resource.",
+      "full_path": "<android.content.Intent: android.os.Parcelable getParcelableExtra(java.lang.String)> → <com.example.collector.MainActivity: void onCreate(android.os.Bundle)> → <android.widget.ImageView: void setImageURI(android.net.Uri)>"
+    },
+    {
+      "source": "<android.content.Intent: android.os.Bundle getExtras()>",
+      "sink": "<android.widget.TextView: void setText(java.lang.CharSequence)>",
+      "reasoning": "The getExtras method retrieves the Bundle containing file information from an Intent. The file path is extracted via get() and getPath(), and the filename obtained via getName() flows directly to setText without sanitization, leaking file metadata to the UI.",
+      "full_path": "<android.content.Intent: android.os.Bundle getExtras()> → <com.example.collector.MainActivity: void onCreate(android.os.Bundle)> → <android.widget.TextView: void setText(java.lang.CharSequence)>"
+    }
+  ]
+}

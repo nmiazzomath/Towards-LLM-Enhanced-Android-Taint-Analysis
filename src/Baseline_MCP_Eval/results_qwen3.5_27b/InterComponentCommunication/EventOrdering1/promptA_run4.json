@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "70e565d4f99c7b2ede705480ec394c562114b0a6905a294adff49a1bbd9e8f4b",
+  "execution_time_seconds": 53.16,
+  "total_time_seconds": 53.16,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "In InFlowActivity.writePreferences(), the device IMEI is obtained via TelephonyManager.getDeviceId() and stored in SharedPreferences. In onCreate(), this IMEI is retrieved from SharedPreferences and passed to Log.i() which logs sensitive device identifier data.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → InFlowActivity.writePreferences() → InFlowActivity.onCreate() → <android.util.Log: int i(String, String)>"
+    },
+    {
+      "source": "<android.content.Intent: String extraString(String)>",
+      "sink": "<android.util.Log: int i(String, String)>",
+      "reasoning": "In IsolateActivity.onCreate(), the app receives sensitive data via Intent.getStringExtra(\"DroidBench\") and directly passes this tainted data to Log.i() without sanitization, causing the sensitive data to be logged.",
+      "full_path": "<android.content.Intent: String extraString(String)> → IsolateActivity.onCreate() → <android.util.Log: int i(String, String)>"
+    }
+  ]
+}

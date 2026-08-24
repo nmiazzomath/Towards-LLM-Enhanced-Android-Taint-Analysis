@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4a399b81e32a2510dbdb7e480defcbf6b8cbb658b924efeda5a26302a02ab899",
+  "execution_time_seconds": 46.00,
+  "total_time_seconds": 46.00,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's unique IMEI identifier using TelephonyManager.getDeviceId() and subsequently transmits this sensitive data to a hardcoded phone number (+49 1234) via an SMS message using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.TestReceiver: void onReceive(android.content.Context,android.content.Intent)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

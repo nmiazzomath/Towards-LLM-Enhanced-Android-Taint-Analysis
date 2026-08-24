@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "8eb019569c8f53af32273fcd25b73b32ad41280259c7b80d910101f0a09efde2",
+  "execution_time_seconds": 51.32,
+  "total_time_seconds": 51.32,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI is obtained from getDeviceId() source, stored in SharedPreferences via write.write_pref(), then read by read.leak() which immediately logs it using Log.i() with tag 'DroidBench', exposing the sensitive IMEI to the Android log system.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → edu.mit.shared_preferences.MainActivity.onCreate() → edu.mit.shared_preferences.write.write_pref() → SharedPreferences → edu.mit.shared_preferences.read.leak() → android.util.Log.i()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI from getDeviceId() flows through write.write_pref() to SharedPreferences, is retrieved by read.leak(), returned to AnotherActivity.onCreate(), and then logged via Log.d() with tag 'imeino', creating a second data exposure path.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → edu.mit.shared_preferences.MainActivity.onCreate() → edu.mit.shared_preferences.write.write_pref() → SharedPreferences → edu.mit.shared_preferences.read.leak() → edu.mit.shared_preferences.AnotherActivity.onCreate() → android.util.Log.d()"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "e3badffc3982b93a8fa65b1ef908d91b713fa10066bb0ba8578fb258ec62c97c",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string, java.lang.string, java.lang.string, android.app.pendingresult, android.app.pendingresult)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <edu.mit.dynamic_dispatch.b: java.lang.string f()> → <edu.mit.dynamic_dispatch.test: java.lang.string method(edu.mit.dynamic_dispatch.a)> → <android.telephony.smsmanager: void sendtextmessage(java.lang.string, java.lang.string, java.lang.string, android.app.pendingresult, android.app.pendingresult)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.897
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

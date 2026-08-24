@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "009ab3254991d1acc08684e3d5dbec24cb88836e1a2bb7049082c885869c4477",
+  "execution_time_seconds": 95.05,
+  "total_time_seconds": 95.05,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<edu.wayne.cs.ParentClass:java.lang.String source(android.content.Context)>",
+      "sink": "<edu.wayne.cs.ParentClass:void sink(java.lang.String)>",
+      "reasoning": "The MainActivity dynamically loads ChildClass which overrides ParentClass.source() to return sensitive data (e.g., device ID via READ_PHONE_STATE permission). The tainted data returned from pc.source(this) is passed directly as an argument to pc.sink(), which in turn calls Log.d() to expose the sensitive data.",
+      "full_path": "edu.wayne.cs.ParentClass.source(Context) → edu.wayne.cs.MainActivity.onCreate(Bundle) → edu.wayne.cs.ParentClass.sink(String)"
+    }
+  ]
+}

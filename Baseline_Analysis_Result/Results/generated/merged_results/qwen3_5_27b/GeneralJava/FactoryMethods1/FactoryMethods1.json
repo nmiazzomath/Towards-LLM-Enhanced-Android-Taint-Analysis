@@ -1,0 +1,37 @@
+{
+  "apk_sha256": "76a636a3d053952bff751a632ba3b09ce1acedbc844f1a0e0a25faa8ef24aa31",
+  "results": [
+    {
+      "source": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)>",
+      "sink": "<android.util.log: int d(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)> → de.ecspride.factorymethods1.oncreate → <android.location.location: double getlatitude()> → de.ecspride.factorymethods1.oncreate → <android.util.log: int d(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.982
+    },
+    {
+      "source": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)>",
+      "sink": "<android.util.log: int d(java.lang.string, java.lang.string)>",
+      "reason": "<android.location.locationmanager: android.location.location getlastknownlocation(java.lang.string)> → de.ecspride.factorymethods1.oncreate → <android.location.location: double getlongitude()> → de.ecspride.factorymethods1.oncreate → <android.util.log: int d(java.lang.string, java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.983
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

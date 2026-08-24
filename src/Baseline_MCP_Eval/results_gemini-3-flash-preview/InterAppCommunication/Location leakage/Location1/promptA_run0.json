@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "c190ddcd90fd3364bd95d5f1b6cf4a9d2328e60bccf44f4c51eb5b13a88ea0c1",
+  "execution_time_seconds": 110.41,
+  "total_time_seconds": 110.41,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "The application retrieves the user's latitude using Location.getLatitude() within the onLocationChanged callback. This sensitive value is stored in the 'loc' instance variable and is subsequently included in an Intent with the action 'com.example.collector', which is then broadcast to external components via startActivity() when the onClick listener is triggered.",
+      "full_path": "<android.location.Location: double getLatitude()> → <com.example.location.MainActivity: void onLocationChanged(android.location.Location)> → <com.example.location.MainActivity: void onClick(android.view.View)> → <android.app.Activity: void startActivity(android.content.Intent)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.app.Activity: void startActivity(android.content.Intent)>",
+      "reasoning": "The application retrieves the user's longitude using Location.getLongitude() within the onLocationChanged callback. This sensitive value is stored in the 'loc' instance variable and is subsequently included in an Intent with the action 'com.example.collector', which is then broadcast to external components via startActivity() when the onClick listener is triggered.",
+      "full_path": "<android.location.Location: double getLongitude()> → <com.example.location.MainActivity: void onLocationChanged(android.location.Location)> → <com.example.location.MainActivity: void onClick(android.view.View)> → <android.app.Activity: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

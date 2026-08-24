@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "78e514c99e478e32aa2837ba3a07387eee0686810687a1c731a913c71b1fda8f",
+  "execution_time_seconds": 96.66,
+  "total_time_seconds": 96.66,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The app retrieves the device ID (IMEI) via TelephonyManager.getDeviceId() which is sensitive personal data. This tainted value is stored in the deviceId variable and captured by the anonymous Runnable class. The run() method then passes this tainted deviceId directly to Log.d() which writes it to the Android log system, exposing the device ID to any process with logcat access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity.AnonymousClass1: void run()> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

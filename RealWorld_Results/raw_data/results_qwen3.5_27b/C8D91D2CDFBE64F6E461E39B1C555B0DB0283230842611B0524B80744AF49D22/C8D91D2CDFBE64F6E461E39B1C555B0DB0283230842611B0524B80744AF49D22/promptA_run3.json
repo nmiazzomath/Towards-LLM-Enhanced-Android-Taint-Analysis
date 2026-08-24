@@ -1,0 +1,92 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 381.89,
+  "total_time_seconds": 381.89,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "TelephonyManager.getDeviceId() retrieves the device IMEI/MEID in com.check.u.a(). This data is combined with phone number, device model, Android version, and network type, then written to a file and uploaded via HTTP POST to a remote server through com.check.r.a().",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → <com.check.u: String a(android.content.Context)> → <com.check.f: void run()> → <com.check.u: void a(android.content.Context,java.lang.String,java.lang.String)> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: String getLine1Number()>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "TelephonyManager.getLine1Number() retrieves the device's phone number in com.check.u.a(). This data is exfiltrated to a remote server via HTTP POST through the chain of Runnable execution and com.check.r.a() upload method.",
+      "full_path": "<android.telephony.TelephonyManager: String getLine1Number()> → <com.check.u: String a(android.content.Context)> → <com.check.f: void run()> → <com.check.u: void a(android.content.Context,java.lang.String,java.lang.String)> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "ContentResolver.query() retrieves SMS messages from content://sms/inbox, outbox, draft, and sent URIs in com.g.b.a(). The SMS content including addresses, bodies, and dates is formatted and uploaded via HTTP POST to a remote server.",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → <com.g.b: java.lang.String a(android.content.Context)> → <com.check.f: void run()> → <com.check.u: void a(android.content.Context,java.lang.String,java.lang.String)> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "ContentResolver.query() retrieves contacts from ContactsContract.Contacts.CONTENT_URI and ContactsContract.CommonDataKinds.Phone.CONTENT_URI in com.d.a.a(). Contact names and phone numbers are formatted as VCard and uploaded via HTTP POST.",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → <com.d.a: java.lang.String a(android.content.Context)> → <com.check.j: void run()> → <com.check.u: void a(android.content.Context,java.lang.String,java.lang.String)> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "ContentResolver.query() retrieves call history from CallLog.Calls.CONTENT_URI in com.c.b.a(). Call records including phone numbers, names, call types, dates, and durations are formatted and uploaded via HTTP POST.",
+      "full_path": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)> → <com.c.b: java.lang.String a(android.content.Context)> → <com.check.k: void run()> → <com.check.u: void a(android.content.Context,java.lang.String,java.lang.String)> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.os.Environment: java.io.File getExternalStorageDirectory()>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "Environment.getExternalStorageDirectory() accesses the SD card root in com.e.a.a(). The method recursively scans for files with specific extensions (.doc, .txt, .gif, .apk, .jpg, .png, .mp3, .db) and uploads the file list via HTTP POST.",
+      "full_path": "<android.os.Environment: java.io.File getExternalStorageDirectory()> → <com.e.a: java.lang.String a(java.lang.String)> → <com.check.n: void run()> → <com.check.u: void a(android.content.Context,java.lang.String,java.lang.String)> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<java.io.FileInputStream: int read(byte[])>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "FileInputStream.read() reads file content from the SD card in com.i.a.a(). Files are zipped into /sdcard/zip.zip and the resulting archive is uploaded via HTTP POST through com.check.p.run().",
+      "full_path": "<java.io.FileInputStream: int read(byte[])> → <com.i.a: java.lang.String a(java.lang.String)> → <com.check.p: void run()> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.content.Context: android.content.ContentResolver getContentResolver()>",
+      "sink": "<java.net.HttpURLConnection: void write(byte[],int,int)>",
+      "reasoning": "getContentResolver() is called in SystemService to register ContentObservers for sms, CallLog, and Contacts. When data changes, observers trigger data collection via com.check.e which uploads to a server.",
+      "full_path": "<android.content.Context: android.content.ContentResolver getContentResolver()> → <com.services.SystemService: void onStart(android.content.Intent,int)> → <com.services.j: void onChange(boolean)> → <com.check.e: void a(android.content.Context)> → <com.check.f: void run()> → <com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)> → <java.net.HttpURLConnection: void write(byte[],int,int)>"
+    },
+    {
+      "source": "<android.media.MediaRecorder: void setAudioSource(int)>",
+      "sink": "<java.io.File: void createNewFile()>",
+      "reasoning": "MediaRecorder.setAudioSource() with AUDIO_SOURCE_MIC captures audio from the microphone in CallService.a(). Audio is recorded to .mp3 files in /sdcard/CR/ directory for call recording functionality.",
+      "full_path": "<android.media.MediaRecorder: void setAudioSource(int)> → <com.callrecorder.service.CallService: java.lang.String a()> → <java.io.File: void createNewFile()>"
+    },
+    {
+      "source": "<android.content.Context: java.lang.String getSystemService(java.lang.String)>",
+      "sink": "<com.schemedroid.Utils: int init(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String,java.lang.String)>",
+      "reasoning": "getSystemService(\"phone\") retrieves TelephonyManager to access device identifiers. com.schemedroid.Utils uses reflection to call native init() method which exfiltrates IMEI and device info to http://www.baidu.com.",
+      "full_path": "<android.content.Context: java.lang.String getSystemService(java.lang.String)> → <com.schemedroid.Utils: void a()> → <com.schemedroid.Utils: int init(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.content.Context: java.lang.String getPackageName()>",
+      "sink": "<com.schemedroid.Utils: int init(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String,java.lang.String)>",
+      "reasoning": "getPackageName() retrieves the app package name which is sent to the native init() method along with IMEI and server configuration for command and control communication.",
+      "full_path": "<android.content.Context: java.lang.String getPackageName()> → <com.schemedroid.Utils: void a()> → <com.schemedroid.Utils: int init(java.lang.String,java.lang.String,int,java.lang.String,java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<java.lang.Runtime: java.lang.Process exec(java.lang.String)>",
+      "sink": "<java.io.DataOutputStream: void writeBytes(java.lang.String)>",
+      "reasoning": "Runtime.exec(\"su\") spawns a root shell in PushService.b(). Commands are written to install a persistent rootkit at /system/app/plugin.apk, achieving privilege escalation and persistence.",
+      "full_path": "<java.lang.Runtime: java.lang.Process exec(java.lang.String)> → <com.services.PushService: boolean b(java.lang.String)> → <java.io.DataOutputStream: void writeBytes(java.lang.String)>"
+    },
+    {
+      "source": "<com.baidu.location.ab: void a(com.baidu.location.ae)>",
+      "sink": "<android.app.Service: void startService(android.content.Intent)>",
+      "reasoning": "Baidu location SDK's ab.a() configures location tracking with high accuracy mode. Location data is collected through the Location service and callback, potentially exfiltrated through associated HTTP channels.",
+      "full_path": "<com.baidu.location.ab: void a(com.baidu.location.ae)> → <com.baidu.location.ab: void b()> → <com.services.Location: void onCreate()> → <android.app.Service: void startService(android.content.Intent)>"
+    },
+    {
+      "source": "<android.content.Context: java.io.FileOutputStream openFileOutput(java.lang.String,int)>",
+      "sink": "<java.io.FileOutputStream: void write(byte[],int,int)>",
+      "reasoning": "openFileOutput() in com.check.u.a() writes collected device information (IMEI, phone number, model, version, network type) to a local file, serving as an intermediate storage before HTTP exfiltration.",
+      "full_path": "<android.content.Context: java.io.FileOutputStream openFileOutput(java.lang.String,int)> → <com.check.u: void a(android.content.Context,java.lang.String,java.lang.String)> → <java.io.FileOutputStream: void write(byte[],int,int)>"
+    }
+  ]
+}

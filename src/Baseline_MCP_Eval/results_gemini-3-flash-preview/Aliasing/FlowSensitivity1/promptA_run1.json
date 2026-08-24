@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "8b8f0d004c33c6e8d554a5c3f99c2b351c6e92503037f12b67201de74adfb540",
+  "execution_time_seconds": 117.69,
+  "total_time_seconds": 117.69,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is retrieved via getDeviceId() and stored in the field 'b' of a new instance of class A. This instance is subsequently assigned to the field 'this.b' of MainActivity. Although the sink sendTextMessage() is called before this assignment in a single execution of aliasFlowTest(), the sensitive data persists in 'this.b' and would be leaked in subsequent calls or through flow-insensitive field analysis.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.aliasFlowTest → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

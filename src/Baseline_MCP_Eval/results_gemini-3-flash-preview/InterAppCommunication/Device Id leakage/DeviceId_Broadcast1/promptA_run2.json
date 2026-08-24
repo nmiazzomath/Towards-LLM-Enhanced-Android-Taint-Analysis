@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "315a4fefb581b21c66427a350b2384846ef3f4612fa50b83723ee62b222cc880",
+  "execution_time_seconds": 121.99,
+  "total_time_seconds": 121.99,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "The application retrieves the device's IMEI using TelephonyManager.getDeviceId(), stores it in a string, and kemudian includes it as an extra in an implicit Intent. This tainted intent is then used to start an activity via Context.startActivity(), exposing the sensitive ID to any application that can handle the 'com.example.collector' action.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <com.example.deviceid_broadcast.broadcast_deviceid: void onReceive(android.content.Context,android.content.Intent)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

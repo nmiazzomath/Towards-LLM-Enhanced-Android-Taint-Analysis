@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "bdb8d9b3128ed0352348797a7d5ecc5ce957a61088e92e5419c56c5834153f13",
+  "execution_time_seconds": 101.09,
+  "total_time_seconds": 101.09,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.os.Bundle: java.lang.String getString(java.lang.String)>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves a string extra named 'secret' from an incoming Intent and writes it to the system log, exposing potentially sensitive data.",
+      "full_path": "<android.os.Bundle: java.lang.String getString(java.lang.String)> → org.cert.echoer.MainActivity: void getDataFromIntent() → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.content.Intent: android.net.Uri getData()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the data URI from an incoming Intent and writes it to the system log, potentially exposing sensitive URI-based data.",
+      "full_path": "<android.content.Intent: android.net.Uri getData()> → org.cert.echoer.MainActivity: void getDataFromIntent() → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.app.Activity: android.content.Intent getIntent()>",
+      "sink": "<android.app.Activity: void setResult(int,android.content.Intent)>",
+      "reasoning": "The application receives an incoming Intent and echoes it back to the calling activity using the setResult method, which can lead to data leakage to unauthorized applications.",
+      "full_path": "<android.app.Activity: android.content.Intent getIntent()> → org.cert.echoer.MainActivity: void getDataFromIntent() → org.cert.echoer.Button1Listener: void onClick(android.view.View) → <android.app.Activity: void setResult(int,android.content.Intent)>"
+    }
+  ]
+}

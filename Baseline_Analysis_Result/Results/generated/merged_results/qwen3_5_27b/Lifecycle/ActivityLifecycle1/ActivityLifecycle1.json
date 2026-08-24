@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "0fda3910a95c08297ea31c3fd370451fe997e430fe67171fdfb9de62d9b789c8",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<java.net.httpurlconnection: void connect()>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → de.ecspride.activitylifecycle1.oncreate() → de.ecspride.activitylifecycle1.url (static field) → de.ecspride.activitylifecycle1.connect() → <java.net.httpurlconnection: void connect()>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.975
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

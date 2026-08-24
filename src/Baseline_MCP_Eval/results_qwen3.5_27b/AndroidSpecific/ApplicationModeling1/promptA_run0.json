@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "f0ad141f3765c18f4204c518094dd67707f67aacad02aa3440543cd20099019a",
+  "execution_time_seconds": 41.51,
+  "total_time_seconds": 41.51,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In MainActivity.onCreate(), the sensitive IMEI is obtained via TelephonyManager.getDeviceId() (source) and stored in the MyApplication.imei field. In AnotherActivity.onCreate(), the tainted IMEI is retrieved from the shared MyApplication.imei field and passed directly to Log.i(), which exposes the sensitive data to the Android logcat system (sink).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.application_modeling.MainActivity.onCreate(android.os.Bundle) → edu.mit.application_modeling.MyApplication.imei (field) → edu.mit.application_modeling.AnotherActivity.onCreate(android.os.Bundle) → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

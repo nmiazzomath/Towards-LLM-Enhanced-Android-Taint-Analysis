@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "067affa25b5ec081d091a96a0fb642cc013973099c079f14a1a5caa625b3500a",
+  "execution_time_seconds": 61.29,
+  "total_time_seconds": 61.29,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the unique device ID (IMEI) using TelephonyManager.getDeviceId() and immediately logs it to the system console via Log.d() within the overridden attachBaseContext() method of the MethodOverride1 activity.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MethodOverride1: void attachBaseContext(android.content.Context)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "bb1be5cbf1aa7a72eec3ab534b85531fe048c45dec63a2b11a6377d625721777",
+  "execution_time_seconds": 272.31,
+  "total_time_seconds": 272.31,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "Tainted location data is captured in MyLocationListener1.onLocationChanged and passed to the IDataProvider.setData method. Although MultiHandlers2 uses MyLocationListener1 and has an empty setData implementation, MultiHandlers1 also implements IDataProvider and its setData method stores the tainted string in a field that is later logged in onResume. A taint analysis following the interface implementation identifies this potential leakage path.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MyLocationListener1: void onLocationChanged(android.location.Location)> → <de.ecspride.MultiHandlers1: void setData(java.lang.String)> → <de.ecspride.MultiHandlers1: void onResume()> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

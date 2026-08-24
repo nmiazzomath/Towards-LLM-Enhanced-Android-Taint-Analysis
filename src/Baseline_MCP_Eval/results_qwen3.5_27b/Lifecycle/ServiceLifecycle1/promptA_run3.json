@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "caa124375dc91c46568b8cab8ffa64fc9fa20411c5cb278c033cccc97eff5f50",
+  "execution_time_seconds": 74.02,
+  "total_time_seconds": 74.02,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSimSerialNumber()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "Sensitive SIM serial number is retrieved via getSimSerialNumber() in onStartCommand() and stored in the secret field. This tainted data is then read from the secret field in onLowMemory() and sent via SMS to external number +49 1234, constituting unauthorized data exfiltration.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSimSerialNumber()> → de.ecspride.MainService.onStartCommand() → de.ecspride.MainService.onLowMemory() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

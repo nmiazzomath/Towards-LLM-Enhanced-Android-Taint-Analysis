@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "01783231079d900a12c065e434a38ac8519a88b580566d4e9b42bb33430e92e3",
+  "execution_time_seconds": 88.33,
+  "total_time_seconds": 88.33,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is retrieved using TelephonyManager.getDeviceId() in the static initializer of the inner class StaticInitClass1 and stored in the static field MainActivity.im. This sensitive information is then read in MainActivity.onCreate and sent to an external phone number via SmsManager.sendTextMessage.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity$StaticInitClass1: void <clinit>() → de.ecspride.MainActivity: void onCreate(android.os.Bundle) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "32596a90e0e3e02030824ed0505a2895807f43aa3515836af75562bcc5256ec0",
+  "execution_time_seconds": 154.40,
+  "total_time_seconds": 154.40,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device ID (IMEI) is retrieved via TelephonyManager.getDeviceId() and stored in a LinkedList. This list is then cloned using LinkedList.clone(), which creates a shallow copy containing the same tainted device ID. Finally, the sensitive data is retrieved from the cloned list and passed to Log.i(), leaking the information to the system log.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <java.util.LinkedList: boolean add(java.lang.Object)> → <java.util.LinkedList: java.lang.Object clone()> → <java.util.LinkedList: java.lang.Object get(int)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

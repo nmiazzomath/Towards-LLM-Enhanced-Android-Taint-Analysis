@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "fee813be0990d47fb77b789ab21778f7adbe52e9bb2f32fbbaea71617fd43b6d",
+  "execution_time_seconds": 88.33,
+  "total_time_seconds": 162.46,
+  "attempt_count": 2,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device's unique identifier (IMEI) using TelephonyManager.getDeviceId() within the onReceive method of an internal BroadcastReceiver and subsequently logs this sensitive information to the system console using Log.d().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity$MyReceiver: void onReceive(android.content.Context,android.content.Intent)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "7cad8b1a8ef2e835fe245b0cd9118a984a25aa339c204e4e4f3bf108b1b131cd",
+  "execution_time_seconds": 88.15,
+  "total_time_seconds": 88.15,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the device IMEI using TelephonyManager.getDeviceId() when a list item is clicked in HeadlinesFragment. This sensitive data is passed via an interface callback (OnHeadlineSelectedListener.onArticleSelected) to MainActivity, which then invokes ArticleFragment.updateArticleView with the tainted string. Finally, the IMEI is leaked to the system log via Log.i().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.fragments.HeadlinesFragment: void onListItemClick(android.widget.ListView,android.view.View,int,long)> → <edu.mit.fragments.MainActivity: void onArticleSelected(int,java.lang.String)> → <edu.mit.fragments.ArticleFragment: void updateArticleView(int,java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

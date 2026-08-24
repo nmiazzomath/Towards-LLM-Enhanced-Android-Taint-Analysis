@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "39661b945fd04ef227ca9c1db94a15076f7f3a36c8d0a96b054cf637b5a0361d",
+  "execution_time_seconds": 66.44,
+  "total_time_seconds": 66.44,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The foo() method retrieves the device ID (IMEI) via TelephonyManager.getDeviceId() and returns it. In onCreate(), the returned device ID is passed directly to Log.d() which logs it to Logcat, exposing the sensitive device identifier to anyone with log access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.wayne.cs.MainActivity: java.lang.String foo()> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

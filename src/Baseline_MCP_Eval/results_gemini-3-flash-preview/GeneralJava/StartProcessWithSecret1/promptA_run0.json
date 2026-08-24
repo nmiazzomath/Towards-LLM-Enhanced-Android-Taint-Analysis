@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "2136694d1e243d7952042cd1f9a5d515188c27ce08f0f41e8ad28843a72d66b7",
+  "execution_time_seconds": 81.78,
+  "total_time_seconds": 81.78,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.lang.ProcessBuilder: java.lang.Process start()>",
+      "reasoning": "The application retrieves the device's IMEI using getDeviceId(), which is then passed as an argument to ProcessBuilder.command(). This sensitive information is subsequently leaked to the system's process execution environment when the process is initiated via ProcessBuilder.start().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.non_sink_argument_flow.MainActivity: void onCreate(android.os.Bundle)> → <java.lang.ProcessBuilder: java.lang.ProcessBuilder command(java.lang.String[])> → <java.lang.ProcessBuilder: java.lang.Process start()>"
+    }
+  ]
+}

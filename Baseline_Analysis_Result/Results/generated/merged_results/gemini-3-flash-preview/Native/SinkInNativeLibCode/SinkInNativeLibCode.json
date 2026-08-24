@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "ebf217a347d54f5a68dbc14491b1b915978390a18f0cfd17515640ef4c9f9ccf",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<libc: ssize_t write(int, void*, size_t)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <mod.ndk.actmain$1: void onclick(android.view.view)> → <mod.ndk.actmain: java.lang.string cfuncsenddata(java.lang.string)> → <libc: ssize_t write(int, void*, size_t)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.875
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

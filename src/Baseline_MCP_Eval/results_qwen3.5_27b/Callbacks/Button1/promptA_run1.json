@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "3165af7136e072fc9913d86bb6b028cd4c19f4124d192efc7f53f024470e30ce",
+  "execution_time_seconds": 58.41,
+  "total_time_seconds": 58.41,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The IMEI obtained from TelephonyManager.getDeviceId() is stored in static field 'imei', then later passed as the message content to SmsManager.sendTextMessage(), exfiltrating the device identifier via SMS to hardcoded recipient '+49'",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button1: void onCreate(android.os.Bundle)> [stores to static imei] → <de.ecspride.Button1: void sendMessage(android.view.View)> [reads static imei] → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.widget.Toast: android.widget.Toast makeText(android.content.Context,java.lang.CharSequence,int)>",
+      "reasoning": "The IMEI obtained from TelephonyManager.getDeviceId() is stored in static field 'imei', then later passed to Toast.makeText() for on-screen display, exposing the device identifier in plaintext UI",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Button1: void onCreate(android.os.Bundle)> [stores to static imei] → <de.ecspride.Button1: void sendMessage(android.view.View)> [reads static imei] → <android.widget.Toast: android.widget.Toast makeText(android.content.Context,java.lang.CharSequence,int)>"
+    }
+  ]
+}

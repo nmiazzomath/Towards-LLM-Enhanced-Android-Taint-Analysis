@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "bb1be5cbf1aa7a72eec3ab534b85531fe048c45dec63a2b11a6377d625721777",
+  "execution_time_seconds": 118.44,
+  "total_time_seconds": 118.44,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Longitude from Location object is retrieved in MyLocationListener1.onLocationChanged, concatenated into a string with latitude, passed via IDataProvider.setData() to MultiHandlers1.setData() which stores it in the instance field 'data'. Later in MultiHandlers1.onResume(), this tainted data field is concatenated into a log message and written to Log.d(), exposing the sensitive location data.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.MyLocationListener1: void onLocationChanged(android.location.Location)> → <de.ecspride.IDataProvider: void setData(java.lang.String)> → <de.ecspride.MultiHandlers1: void setData(java.lang.String)> → <de.ecspride.MultiHandlers1: void onResume()> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "Latitude from Location object is retrieved in MyLocationListener1.onLocationChanged, concatenated into a string with longitude, passed via IDataProvider.setData() to MultiHandlers1.setData() which stores it in the instance field 'data'. Later in MultiHandlers1.onResume(), this tainted data field is concatenated into a log message and written to Log.d(), exposing the sensitive location data.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MyLocationListener1: void onLocationChanged(android.location.Location)> → <de.ecspride.IDataProvider: void setData(java.lang.String)> → <de.ecspride.MultiHandlers1: void setData(java.lang.String)> → <de.ecspride.MultiHandlers1: void onResume()> → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

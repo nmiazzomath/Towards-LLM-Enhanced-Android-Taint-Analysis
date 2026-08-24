@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6d4b5ced4d8cfcfccb8f245015c31896fe361c31eeb1d34049f547485d1da22d",
+  "execution_time_seconds": 61.80,
+  "total_time_seconds": 61.80,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "In MainActivity.onCreate(), the IMEI device identifier is retrieved via TelephonyManager.getDeviceId() using reflection. The tainted IMEI is stored in the 'id' field and passed to Activity2 via Intent.putExtra(\"imei\", id). In Activity2.onCreate(), the tainted value is retrieved via getIntent().getExtras().getString(\"imei\") into the 'value' field, then transmitted externally via SmsManager.sendTextMessage() with the IMEI as the message content.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.onlytelephony.MainActivity.onCreate() → com.example.onlytelephony.Activity2.onCreate() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "f8065adb50dddc4bb59382dc9450700e3b4d36a65c7bc1b4dc725065383d9f30",
+  "execution_time_seconds": 22.80,
+  "total_time_seconds": 22.80,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is obtained and passed to obfuscateIMEI, which transforms it using a character-by-character switch-based mapping. The resulting string is then passed to writeToLog and written to the Android log, leaking the transformed sensitive data.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.ImplicitFlow1: void onCreate(android.os.Bundle)> → <de.ecspride.ImplicitFlow1: java.lang.String obfuscateIMEI(java.lang.String)> → <de.ecspride.ImplicitFlow1: void writeToLog(java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The device IMEI is obtained and passed to copyIMEI, where each character of the IMEI is used as an index to lookup a value in an array. This reconstructed string is then passed to writeToLog and logged, leaking sensitive data through an implicit lookup-based flow.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.ImplicitFlow1: void onCreate(android.os.Bundle)> → <de.ecspride.ImplicitFlow1: java.lang.String copyIMEI(java.lang.String)> → <de.ecspride.ImplicitFlow1: void writeToLog(java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "fa42f0833fb586014798e233fb7d1bfefa16c5398febd760ba16441a300f90b6",
+  "execution_time_seconds": 243.86,
+  "total_time_seconds": 243.86,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<edu.wayne.cs.MainActivity: java.lang.String getSource()>",
+      "sink": "<android.util.Log: int e(java.lang.String,java.lang.String)>",
+      "reasoning": "The application uses a native library (libmyjni.so) to modify its own DEX bytecode at runtime. The NativeInterface.jniTest() method modifies the method_ids table in memory to redirect calls in MainActivity.onCreate(): the call to getOtherThings() is replaced with getSource(), and the call to benignMethod() is replaced with maliciousMethod(). This causes data from the source method getSource() to flow into maliciousMethod(), which then logs it via Log.e().",
+      "full_path": "edu.wayne.cs.MainActivity.getSource() → edu.wayne.cs.MainActivity.onCreate(android.os.Bundle) → edu.wayne.cs.MainActivity.maliciousMethod(java.lang.String) → android.util.Log.e(java.lang.String, java.lang.String)"
+    }
+  ]
+}

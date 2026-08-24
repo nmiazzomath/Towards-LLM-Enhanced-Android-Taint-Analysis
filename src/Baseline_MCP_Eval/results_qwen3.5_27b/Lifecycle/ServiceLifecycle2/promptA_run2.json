@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4587bf36ef2e1f1b48a82fea0154af8c811dbf17753169e1840193c32f9735c3",
+  "execution_time_seconds": 60.87,
+  "total_time_seconds": 60.87,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "TelephonyManager.getDeviceId() retrieves the device's IMEI/MEID (sensitive identifier) and stores it in the MyService.value field. This tainted value is then passed to Log.i() which writes it to Android logcat, exposing the device identifier in application logs.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.service_lifecycle.MyService.onStartCommand → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

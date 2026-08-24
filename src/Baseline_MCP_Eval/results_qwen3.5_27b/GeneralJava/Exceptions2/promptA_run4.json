@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "2350a0563fe88fc082d49a9688915202a86bfa071feb891701228eecff830103",
+  "execution_time_seconds": 78.17,
+  "total_time_seconds": 78.17,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The getDeviceId() source method retrieves the sensitive device IMEI and assigns it to the 'imei' variable. An intentional RuntimeException is triggered by accessing arr[32] on a 7-element array. In the catch block, the tainted 'imei' variable is passed as the third argument (message content) to SmsManager.sendTextMessage(), which exfiltrates the IMEI via SMS to the hardcoded number '+49 1234'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.Exceptions2: void onCreate(android.os.Bundle)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "123909db017111a6771b85144087038bdae9d6712e2e1d4f5086b62392a63af4",
+  "execution_time_seconds": 108.02,
+  "total_time_seconds": 108.02,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device ID (IMEI) using TelephonyManager.getDeviceId() inside the onReceive method of a BroadcastReceiver and transmits it to a hardcoded phone number (+49 1234) via SMS using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.newedtester.MainActivity$1.onReceive(android.content.Context, android.content.Intent) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "apk_sha256": "29d345df0bdb04cb038b4f0585dbc59b0a6586c57ee01d7cee9536502525f07e",
+  "results": [
+    {
+      "source": "<android.widget.edittext: android.text.editable gettext()>",
+      "sink": "<android.util.log: int v(java.lang.string,java.lang.string)>",
+      "reason": "<android.widget.edittext: android.text.editable gettext()> → <de.ecspride.privatedataleak2: void oncreate(android.os.bundle)> → <android.util.log: int v(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 0.976
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "3e11eb625e3e5ff29b506c70201fd7eb4d011962a5355db8e92fece39e92a470",
+  "execution_time_seconds": 69.68,
+  "total_time_seconds": 69.68,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The callMe() method retrieves the device IMEI via TelephonyManager.getDeviceId() and stores it in the 'imei' instance field. After triggering an intentional exception (array index out of bounds), the exception handler in onCreate() accesses the tainted 'imei' field and sends it via SMS to +49 1234 using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Exceptions6.callMe() → de.ecspride.Exceptions6.onCreate() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

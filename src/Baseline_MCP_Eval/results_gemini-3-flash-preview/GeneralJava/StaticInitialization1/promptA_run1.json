@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "2b4363a9412333a57b737140254b4e746a583aa873190e9d8c8032a78ce5a0d6",
+  "execution_time_seconds": 77.86,
+  "total_time_seconds": 77.86,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device IMEI via TelephonyManager.getDeviceId() in MainActivity.onCreate and stores it in the static field MainActivity.im. It then initializes the static inner class StaticInitClass1, whose static initializer reads the IMEI from the field and transmits it to a hardcoded number via SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <de.ecspride.MainActivity$StaticInitClass1: void <clinit>()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

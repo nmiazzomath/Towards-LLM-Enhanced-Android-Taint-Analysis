@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "74280937a18d2a357a8d15787b932cdfda0ce9a27b9c56f8ea136314da894037",
+  "execution_time_seconds": 55.12,
+  "total_time_seconds": 55.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingResult, android.app.PendingResult)>",
+      "reasoning": "The TelephonyManager.getDeviceId() method retrieves the device's IMEI (sensitive identifier) in ContentProvider.onCreate(). This tainted IMEI is stored in the static field ApplicationLifecyle3.imei. Later, ApplicationLifecyle3.onCreate() reads this tainted field and passes it as the message parameter to SmsManager.sendTextMessage(), which transmits the IMEI via SMS to an external phone number (+49 1234).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ContentProvider.onCreate() → [static field ApplicationLifecyle3.imei] → de.ecspride.ApplicationLifecyle3.onCreate() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingResult, android.app.PendingResult)>"
+    }
+  ]
+}

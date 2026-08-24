@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4a2727f1b23ca0c425017a8b9459abb3423145b77bcd0d1f595500f9cde22e7c",
+  "execution_time_seconds": 75.81,
+  "total_time_seconds": 75.81,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device's unique identifier (IMEI) using TelephonyManager.getDeviceId() within MainActivity.onCreate and assigns it to the static field MyView.deviceID. When the custom view MyView is subsequently rendered, its onDraw method reads the sensitive value from MyView.deviceID and transmits it to a hardcoded phone number via SMS using SmsManager.sendTextMessage().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <de.ecspride.MyView: void onDraw(android.graphics.Canvas)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

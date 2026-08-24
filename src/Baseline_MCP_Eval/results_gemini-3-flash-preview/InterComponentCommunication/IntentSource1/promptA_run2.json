@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "7c82df959493443dfe828331aef807b56f46170f17c99798441111ddb3d3a32a",
+  "execution_time_seconds": 136.25,
+  "total_time_seconds": 136.25,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.app.Activity: android.content.Intent getIntent()>",
+      "sink": "<android.app.Activity: void startActivityForResult(android.content.Intent,int)>",
+      "reasoning": "The activity retrieves the Intent that started it using getIntent(), which may contain sensitive data from an external application, and subsequently forwards this Intent (with a modified action) to another activity via startActivityForResult, potentially leaking the sensitive data.",
+      "full_path": "<android.app.Activity: android.content.Intent getIntent()> → lu.uni.snt.serval.IntentSource1: void onCreate(android.os.Bundle) → <android.app.Activity: void startActivityForResult(android.content.Intent,int)>"
+    },
+    {
+      "source": "<android.content.Intent: android.os.Bundle getExtras()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "In the onActivityResult callback, the application extracts the extras from the result Intent returned by a called activity. These extras, which can contain sensitive information, are then iterated over and written to the system log using Log.i.",
+      "full_path": "<android.content.Intent: android.os.Bundle getExtras()> → lu.uni.snt.serval.IntentSource1: void onActivityResult(int,int,android.content.Intent) → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

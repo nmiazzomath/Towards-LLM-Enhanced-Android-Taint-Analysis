@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "ebf217a347d54f5a68dbc14491b1b915978390a18f0cfd17515640ef4c9f9ccf",
+  "execution_time_seconds": 120.21,
+  "total_time_seconds": 120.21,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<mod.ndk.ActMain: java.lang.String cFuncSendData(java.lang.String)>",
+      "reasoning": "The application retrieves the device's sensitive IMEI using TelephonyManager.getDeviceId(). This data is then passed as an argument to the native method cFuncSendData. The native implementation of this method in libndkmod.so opens a TCP socket connection to a hardcoded IP address (192.168.43.148) and transmits the IMEI string over the network using the write system call, resulting in a data leak.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → mod.ndk.ActMain$1.onClick(android.view.View) → mod.ndk.ActMain.cFuncSendData(java.lang.String)"
+    }
+  ]
+}

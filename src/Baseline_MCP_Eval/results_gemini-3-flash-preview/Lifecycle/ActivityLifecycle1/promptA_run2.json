@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "0fda3910a95c08297ea31c3fd370451fe997e430fe67171fdfb9de62d9b789c8",
+  "execution_time_seconds": 42.48,
+  "total_time_seconds": 42.48,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.URLConnection: void connect()>",
+      "reasoning": "The application retrieves the device's IMEI using TelephonyManager.getDeviceId() in the onCreate method and appends it to a static URL string. When the activity moves to the onStart state, it calls the connect() method, which uses this modified URL to establish a network connection, thereby leaking the sensitive device ID.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → de.ecspride.ActivityLifecycle1.onCreate(android.os.Bundle) → de.ecspride.ActivityLifecycle1.onStart() → de.ecspride.ActivityLifecycle1.connect() → java.net.URLConnection.connect()"
+    }
+  ]
+}

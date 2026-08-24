@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "fef09d93c361afdde5594bf1324f182a8e896d2a81b9d1c71014b15f9b82b216",
+  "execution_time_seconds": 89.70,
+  "total_time_seconds": 89.70,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>",
+      "reasoning": "The device ID obtained from TelephonyManager.getDeviceId() in Button1Listener.onClick() is stored as tainted data in the variable uid. This tainted uid is then put into an Intent's extras with putExtra(\"secret\", uid), passed via startActivityForResult to MainActivity.onActivityResult(), retrieved via getExtras().getString(\"secret\"), and ultimately sent as the message parameter to SmsManager.sendTextMessage(), leaking the device ID externally via SMS to phone number 1234567890.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → org.cert.sendsms.Button1Listener.onClick → org.cert.sendsms.MainActivity.onActivityResult → org.cert.sendsms.MainActivity.sendSMSMessage → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, java.util.List, java.util.List)>"
+    }
+  ]
+}

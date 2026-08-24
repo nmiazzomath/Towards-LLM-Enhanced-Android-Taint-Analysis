@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "c11b1a45603b16854c90a99b074b9a5728ef733ac63ddf3dca6b5fc4f64820c1",
+  "execution_time_seconds": 57.35,
+  "total_time_seconds": 57.35,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves the sensitive device IMEI through TelephonyManager.getDeviceId() in MainActivity and persists it into SharedPreferences. This tainted data is subsequently retrieved in AnotherActivity and leaked to the system logs via Log.i().",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.shared_preferences.MainActivity: void onCreate(android.os.Bundle)> → <android.content.SharedPreferences$Editor: android.content.SharedPreferences$Editor putString(java.lang.String,java.lang.String)> → <android.content.SharedPreferences$Editor: boolean commit()> → <edu.mit.shared_preferences.AnotherActivity: void onCreate(android.os.Bundle)> → <android.content.SharedPreferences: java.lang.String getString(java.lang.String,java.lang.String)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

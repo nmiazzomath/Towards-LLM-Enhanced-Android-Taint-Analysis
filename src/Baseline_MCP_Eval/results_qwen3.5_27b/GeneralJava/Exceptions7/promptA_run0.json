@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "efdd4fe01bd01d05b5557d646cb6d30833da4ac05d22b3a69d7a0cc330bcfc00",
+  "execution_time_seconds": 62.15,
+  "total_time_seconds": 62.15,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The TelephonyManager.getDeviceId() source returns the device's IMEI, which is stored in the 'imei' field by Exceptions7.callMe(). The onCreate method calls callMe(), then in its catch block reads this.imei and passes it as the message parameter to SmsManager.sendTextMessage(), causing the sensitive IMEI to be exfiltrated via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.Exceptions7.callMe() → de.ecspride.Exceptions7.onCreate() → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

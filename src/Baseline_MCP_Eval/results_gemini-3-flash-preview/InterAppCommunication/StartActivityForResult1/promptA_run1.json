@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "641f4103352cdd393477484ab838c7875e02cfcbfd1dda7f675376bd5a3c2a91",
+  "execution_time_seconds": 87.32,
+  "total_time_seconds": 87.32,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "Location data is retrieved via getLastKnownLocation, converted to a string, and logged using Log.i in the Button1Listener.onClick method.",
+      "full_path": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> → org.cert.WriteFile.Button1Listener.getMyLocation() → org.cert.WriteFile.Button1Listener.onClick(android.view.View) → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<java.io.FileOutputStream: void write(byte[])>",
+      "reasoning": "Location data is retrieved, passed as an extra in an Intent to an external activity via startActivityForResult, received back in onActivityResult, and written to a local file using FileOutputStream.write().",
+      "full_path": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> → org.cert.WriteFile.Button1Listener.getMyLocation() → org.cert.WriteFile.Button1Listener.onClick(android.view.View) → org.cert.WriteFile.MainActivity.startActivityForResult(android.content.Intent, int) → org.cert.WriteFile.MainActivity.onActivityResult(int, int, android.content.Intent) → <java.io.FileOutputStream: void write(byte[])>"
+    },
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "Location data received back from an external activity result in onActivityResult is logged using Log.i.",
+      "full_path": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> → org.cert.WriteFile.Button1Listener.getMyLocation() → org.cert.WriteFile.Button1Listener.onClick(android.view.View) → org.cert.WriteFile.MainActivity.startActivityForResult(android.content.Intent, int) → org.cert.WriteFile.MainActivity.onActivityResult(int, int, android.content.Intent) → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

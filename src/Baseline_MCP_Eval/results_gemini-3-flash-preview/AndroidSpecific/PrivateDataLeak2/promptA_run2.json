@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "29d345df0bdb04cb038b4f0585dbc59b0a6586c57ee01d7cee9536502525f07e",
+  "execution_time_seconds": 107.13,
+  "total_time_seconds": 107.13,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int v(java.lang.String,java.lang.String)>",
+      "reasoning": "The application retrieves sensitive user input from an EditText field (pwField) which is configured as a password input (textPassword). This tainted data is obtained via the getText() method, converted to a string, and then passed to the Log.v() method, which writes the sensitive information to the system log.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → <android.text.Editable: java.lang.String toString()> → <android.util.Log: int v(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

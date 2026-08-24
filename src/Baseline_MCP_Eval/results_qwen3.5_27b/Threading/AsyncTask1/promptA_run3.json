@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "88cab75bd578d610cf5931082b9592405fad8459241a441a60b814a83590e53e",
+  "execution_time_seconds": 113.75,
+  "total_time_seconds": 113.75,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The device ID (IMEI) obtained from TelephonyManager.getDeviceId() in MainActivity.onCreate() is passed as a parameter to MyAsyncTask.execute(). The task's doInBackground() method receives this tainted data as params[0] and directly passes it to Log.d() without any sanitization, leaking the sensitive device identifier to the Android logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.onCreate(android.os.Bundle):void → de.ecspride.MainActivity.MyAsyncTask.doInBackground(java.lang.String[]):java.lang.String → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

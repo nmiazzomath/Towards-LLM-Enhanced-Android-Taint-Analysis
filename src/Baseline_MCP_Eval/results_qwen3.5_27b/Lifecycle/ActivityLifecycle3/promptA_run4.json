@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "4b19b169012196405e8d743ec312e421572df20e5a53d4dc299259b73833ff68",
+  "execution_time_seconds": 79.61,
+  "total_time_seconds": 79.61,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>",
+      "reasoning": "The getSubscriberId() method returns the IMSI (International Mobile Subscriber Identity), which is sensitive PII. This tainted data is stored in the instance field 's' in onSaveInstanceState(). Later, in onRestoreInstanceState(), the tainted field 's' is passed as the message payload to sendTextMessage(), exfiltrating the IMSI via SMS to the phone number '+49 1234'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getSubscriberId()> → de.ecspride.MainActivity.onSaveInstanceState(android.os.Bundle):void → de.ecspride.MainActivity.onRestoreInstanceState(android.os.Bundle):void → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 208.20,
+  "total_time_seconds": 208.20,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Sensitive device information, including the device ID, is collected by com.check.u.a, Base64 encoded by com.check.a.a, and transmitted to a remote server via an HTTP POST request.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → com.check.u.a(Context) → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getLine1Number()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The user's phone number is retrieved from the TelephonyManager, aggregated into a device info string, and exfiltrated through a network connection.",
+      "full_path": "android.telephony.TelephonyManager.getLine1Number() → com.check.u.a(Context) → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "SMS messages are queried from content://sms content provider, cached in a local file 'sms.txt', and subsequently uploaded to a remote server.",
+      "full_path": "android.content.ContentResolver.query(Uri, ...) → com.g.b.a(Context) → com.check.f.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application retrieves the device's call history via ContentResolver, stores it in 'callhistory.txt', and leaks it to an external server.",
+      "full_path": "android.content.ContentResolver.query(Uri, ...) → com.c.b.a(Context) → com.check.k.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "User contacts are read from the Contacts provider, formatted as VCards in 'contact.txt', and transmitted to a remote endpoint.",
+      "full_path": "android.content.ContentResolver.query(Uri, ...) → com.d.a.a(Context) → com.check.j.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.content.ContentResolver: android.database.Cursor query(android.net.Uri,java.lang.String[],java.lang.String,java.lang.String[],java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Browser bookmarks and history are queried using the browser content URI, saved to a temporary 'browser' file, and exfiltrated via HTTP POST.",
+      "full_path": "android.content.ContentResolver.query(Uri, ...) → com.b.a.a(Context) → com.check.h.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.accounts.AccountManager: android.accounts.Account[] getAccounts()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application collects the names and types of accounts configured on the device and uploads this information to a remote server.",
+      "full_path": "android.accounts.AccountManager.getAccounts() → com.a.a.a(Context) → com.check.i.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<com.baidu.location.BDLocation: double b()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Precise location latitude is obtained from the Baidu Location SDK and immediately sent to a remote server within an HTTP request body.",
+      "full_path": "com.baidu.location.BDLocation.b() → com.services.a.a(BDLocation) → com.services.b.run() → com.check.r.a(String, String) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.hardware.Camera$PictureCallback: void onPictureTaken(byte[],android.hardware.Camera)>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "Images captured by the camera are processed, saved to the app's internal storage, and then uploaded to a remote server via a dedicated upload thread.",
+      "full_path": "android.hardware.Camera.PictureCallback.onPictureTaken(byte[], ...) → com.check.e.g(Context) → com.check.g.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    },
+    {
+      "source": "<android.os.Environment: java.io.File getExternalStorageDirectory()>",
+      "sink": "<java.net.HttpURLConnection: java.io.OutputStream getOutputStream()>",
+      "reasoning": "The application crawls the external storage directory to list user files and uploads the directory structure to a remote server.",
+      "full_path": "android.os.Environment.getExternalStorageDirectory() → com.e.a.a(String) → com.check.n.run() → com.check.r.a(String, String, String, Context) → java.net.HttpURLConnection.getOutputStream()"
+    }
+  ]
+}

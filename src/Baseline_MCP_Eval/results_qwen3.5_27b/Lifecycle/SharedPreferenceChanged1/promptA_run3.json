@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "00030955c0d359b3503fc348a7d76d242ba3ffa52ba151578bf9bff9b5b0647c",
+  "execution_time_seconds": 43.51,
+  "total_time_seconds": 43.51,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In onCreate(), the app obtains the device IMEI via TelephonyManager.getDeviceId() (sensitive source) and stores it in SharedPreferences. Later, the onSharedPreferenceChanged() callback retrieves this stored IMEI from SharedPreferences and passes it to Log.i(), which logs the sensitive device identifier to the Android logcat (sink). This creates a direct source-to-sink leakage path for the device IMEI.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → edu.mit.event_context_shared_pref_listener.MainActivity.onCreate() → edu.mit.event_context_shared_pref_listener.MainActivity.onSharedPreferenceChanged() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

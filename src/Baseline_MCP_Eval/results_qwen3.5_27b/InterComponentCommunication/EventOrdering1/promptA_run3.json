@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "70e565d4f99c7b2ede705480ec394c562114b0a6905a294adff49a1bbd9e8f4b",
+  "execution_time_seconds": 111.30,
+  "total_time_seconds": 111.30,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "IMEI retrieved by getDeviceId() in writePreferences() is stored in SharedPreferences, then read by onCreate() and logged via Log.i(), exposing sensitive device identifier to external log output",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → writePreferences() → onCreate() → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

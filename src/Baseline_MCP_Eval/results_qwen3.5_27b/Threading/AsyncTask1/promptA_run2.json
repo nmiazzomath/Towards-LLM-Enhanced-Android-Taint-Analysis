@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "88cab75bd578d610cf5931082b9592405fad8459241a441a60b814a83590e53e",
+  "execution_time_seconds": 79.42,
+  "total_time_seconds": 79.42,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int d(java.lang.String, java.lang.String)>",
+      "reasoning": "The device ID (IMEI) obtained from TelephonyManager.getDeviceId() is a source of sensitive private data. This tainted data is passed to MyAsyncTask.execute(), which invokes doInBackground(String... params). In doInBackground(), the first parameter params[0] contains the tainted device ID, which is then logged via Log.d(\"DroidBench\", params[0]). This constitutes a data leakage vulnerability as the sensitive device identifier is exposed in the log output.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.MainActivity.onCreate() → de.ecspride.MainActivity$MyAsyncTask.execute() → de.ecspride.MainActivity$MyAsyncTask.doInBackground() → <android.util.Log: int d(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

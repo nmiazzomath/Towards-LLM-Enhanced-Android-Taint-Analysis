@@ -1,0 +1,56 @@
+{
+  "apk_sha256": "7aa379cf1a2a759d621fbe0a126ac2e5111050a5f6ee00d1e837b8bbee1a9ace",
+  "execution_time_seconds": 231.38,
+  "total_time_seconds": 1859.02,
+  "attempt_count": 6,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<com.fyvhxny.iviuhpy100486.o: void a(java.lang.String)>",
+      "reasoning": "In Validation.InfoData.a(), the IMEI device ID is retrieved via TelephonyManager.getDeviceId(), then stored in static fields via w.a() and subsequently logged when Validation.b() calls o.a() with StringBuilder containing device identifier information.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → com.fyvhxny.iviuhpy100486.Validation.InfoData.a() → com.fyvhxny.iviuhpy100486.w.a() → com.fyvhxny.iviuhpy100486.o.a() → android.util.Log.i()"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "The IMEI retrieved from TelephonyManager.getDeviceId() is hashed via MD5/SHA1 in Validation.InfoData.setImeiInMd5(), stored in w class static fields, then transmitted via HttpURLConnection in Url and v classes for remote exfiltration.",
+      "full_path": "android.telephony.TelephonyManager.getDeviceId() → com.fyvhxny.iviuhpy100486.Validation.InfoData.a() → com.fyvhxny.iviuhpy100486.Validation.InfoData.setImeiInMd5() → com.fyvhxny.iviuhpy100486.w.b()/w.c() → com.fyvhxny.iviuhpy100486.v.run() → java.net.HttpURLConnection.connect()"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: java.lang.String getId()>",
+      "sink": "<com.fyvhxny.iviuhpy100486.o: void a(java.lang.String)>",
+      "reasoning": "In Validation.b(), the advertising ID is retrieved via AdvertisingIdClient.getAdvertisingIdInfo().getId(), then the tainted ID is appended to StringBuilder and logged directly via o.a() method.",
+      "full_path": "com.google.android.gms.ads.identifier.AdvertisingIdClient.Info.getId() → com.fyvhxny.iviuhpy100486.Validation.b() → java.lang.StringBuilder.append() → com.fyvhxny.iviuhpy100486.o.a() → android.util.Log.i()"
+    },
+    {
+      "source": "<com.google.android.gms.ads.identifier.AdvertisingIdClient$Info: boolean isLimitAdTrackingEnabled()>",
+      "sink": "<com.fyvhxny.iviuhpy100486.o: void a(java.lang.String)>",
+      "reasoning": "In Validation.b(), the ad tracking preference is retrieved via isLimitAdTrackingEnabled(), then appended to StringBuilder and exposed via o.a() logging call.",
+      "full_path": "com.google.android.gms.ads.identifier.AdvertisingIdClient.Info.isLimitAdTrackingEnabled() → com.fyvhxny.iviuhpy100486.Validation.b() → java.lang.StringBuilder.append() → com.fyvhxny.iviuhpy100486.o.a() → android.util.Log.i()"
+    },
+    {
+      "source": "<android.provider.Settings$Secure: java.lang.String getString(android.content.ContentResolver,java.lang.String)>",
+      "sink": "<com.fyvhxny.iviuhpy100486.o: void a(java.lang.String)>",
+      "reasoning": "In w.c() and w.d(), the Android ID is retrieved via Settings.Secure.getString() with key android_id, then appended to StringBuilder and logged via o.a() before being hashed and stored.",
+      "full_path": "android.provider.Settings.Secure.getString() → com.fyvhxny.iviuhpy100486.w.c() → java.lang.StringBuilder.append() → com.fyvhxny.iviuhpy100486.o.a() → android.util.Log.i()"
+    },
+    {
+      "source": "<android.location.Geocoder: java.util.List<android.location.Address> getFromLocation(double,double,int)>",
+      "sink": "<com.fyvhxny.iviuhpy100486.o: void a(java.lang.String)>",
+      "reasoning": "In w.l() and w.m(), the Geocoder.getFromLocation() method resolves latitude/longitude to address information; the country name and postal code are extracted and logged via o.a() calls.",
+      "full_path": "android.location.Geocoder.getFromLocation() → com.fyvhxny.iviuhpy100486.w.l() → android.location.Address.getCountryName()/getPostalCode() → java.lang.StringBuilder.append() → com.fyvhxny.iviuhpy100486.o.a() → android.util.Log.i()"
+    },
+    {
+      "source": "<android.accounts.AccountManager: android.accounts.Account[] getAccountsByType(java.lang.String)>",
+      "sink": "<com.fyvhxny.iviuhpy100486.o: void a(java.lang.String)>",
+      "reasoning": "In w.b(Context), user accounts are retrieved via AccountManager.getAccountsByType() and the account name is returned and subsequently logged when used in Validation.b() through o.a() calls.",
+      "full_path": "android.accounts.AccountManager.getAccountsByType() → com.fyvhxny.iviuhpy100486.w.b() → android.accounts.Account.name → java.lang.StringBuilder.append() → com.fyvhxny.iviuhpy100486.o.a() → android.util.Log.i()"
+    },
+    {
+      "source": "<android.accounts.AccountManager: android.accounts.Account[] getAccountsByType(java.lang.String)>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "Account information retrieved via AccountManager.getAccountsByType() in w.b() is stored in static fields and eventually transmitted via HTTP requests in Url and v classes.",
+      "full_path": "android.accounts.AccountManager.getAccountsByType() → com.fyvhxny.iviuhpy100486.w.b() → com.fyvhxny.iviuhpy100486.w static fields → com.fyvhxny.iviuhpy100486.v.run() → java.net.HttpURLConnection.connect()"
+    }
+  ]
+}

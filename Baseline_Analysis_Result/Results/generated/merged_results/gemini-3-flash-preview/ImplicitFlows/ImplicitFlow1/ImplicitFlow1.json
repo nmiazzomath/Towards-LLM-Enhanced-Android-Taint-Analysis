@@ -1,0 +1,33 @@
+{
+  "apk_sha256": "f8065adb50dddc4bb59382dc9450700e3b4d36a65c7bc1b4dc725065383d9f30",
+  "results": [
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <de.ecspride.implicitflow1: void oncreate(android.os.bundle)> → <de.ecspride.implicitflow1: java.lang.string obfuscateimei(java.lang.string)> → <de.ecspride.implicitflow1: void writetolog(java.lang.string)> → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 1.0
+    },
+    {
+      "source": "<android.telephony.telephonymanager: java.lang.string getdeviceid()>",
+      "sink": "<android.util.log: int i(java.lang.string,java.lang.string)>",
+      "reason": "<android.telephony.telephonymanager: java.lang.string getdeviceid()> → <de.ecspride.implicitflow1: void oncreate(android.os.bundle)> → <de.ecspride.implicitflow1: java.lang.string copyimei(java.lang.string)> → <de.ecspride.implicitflow1: void writetolog(java.lang.string)> → <android.util.log: int i(java.lang.string,java.lang.string)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2"
+      ],
+      "avg_similarity": 1.0
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 2,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 2
+  }
+}

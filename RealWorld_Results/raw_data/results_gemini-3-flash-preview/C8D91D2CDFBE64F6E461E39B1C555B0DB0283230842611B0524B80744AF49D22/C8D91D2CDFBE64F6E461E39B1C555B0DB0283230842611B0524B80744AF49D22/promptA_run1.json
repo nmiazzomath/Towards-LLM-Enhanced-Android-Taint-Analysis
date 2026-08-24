@@ -1,0 +1,44 @@
+{
+  "apk_sha256": "c8d91d2cdfbe64f6e461e39b1c555b0db0283230842611b0524b80744af49d22",
+  "execution_time_seconds": 122.39,
+  "total_time_seconds": 122.39,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<com.check.u: java.lang.String a(android.content.Context)>",
+      "sink": "<com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)>",
+      "reasoning": "Device information including IMEI and phone number is collected in com.check.u.a(Context), Base64 encoded, and then used as a multipart boundary in an HTTP POST request header within com.check.r.a, thereby leaking sensitive identifiers to a remote server.",
+      "full_path": "com.check.u.a(android.content.Context) → com.services.InternetService.onStart(android.content.Intent,int) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)"
+    },
+    {
+      "source": "<com.g.b: java.lang.String a(android.content.Context)>",
+      "sink": "<com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)>",
+      "reasoning": "SMS messages (inbox, outbox, etc.) are retrieved from the device's content resolver in com.g.b.a(Context), saved to a temporary local file 'sms.txt', and then the contents of this file are read and uploaded to a remote server in a POST request within com.check.r.a.",
+      "full_path": "com.g.b.a(android.content.Context) → com.check.f.run() → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)"
+    },
+    {
+      "source": "<com.d.a: java.lang.String a(android.content.Context)>",
+      "sink": "<com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)>",
+      "reasoning": "The device's contact list is retrieved in com.d.a.a(Context), formatted, written to a local file 'contact.txt', and subsequently transmitted to a remote server via an HTTP POST request in com.check.r.a.",
+      "full_path": "com.d.a.a(android.content.Context) → com.check.j.run() → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)"
+    },
+    {
+      "source": "<com.b.a: java.lang.String a(android.content.Context)>",
+      "sink": "<com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)>",
+      "reasoning": "Browser history and bookmarks are accessed via a content provider in com.b.a.a(Context), saved to a local file, and then uploaded to an external server in the com.check.r.a method.",
+      "full_path": "com.b.a.a(android.content.Context) → com.check.h.run() → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)"
+    },
+    {
+      "source": "<com.baidu.location.BDLocation: double b()>",
+      "sink": "<com.check.r: java.lang.String a(java.lang.String,java.lang.String)>",
+      "reasoning": "Geographic location coordinates (latitude and longitude) are obtained from the Baidu Location API and then sent to a remote server via an HTTP POST request in com.check.r.a(String, String).",
+      "full_path": "com.baidu.location.BDLocation.b() → com.services.a.a(com.baidu.location.BDLocation) → com.services.b.run() → com.check.r.a(java.lang.String,java.lang.String)"
+    },
+    {
+      "source": "<com.a.a: java.lang.String a(android.content.Context)>",
+      "sink": "<com.check.r: java.lang.Boolean a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)>",
+      "reasoning": "User account information is retrieved via the AccountManager in com.a.a.a(Context), written to a local file, and then uploaded to a remote server by com.check.r.a.",
+      "full_path": "com.a.a.a(android.content.Context) → com.check.i.run() → com.check.u.a(android.content.Context,java.lang.String,java.lang.String) → com.check.r.a(java.lang.String,java.lang.String,java.lang.String,android.content.Context)"
+    }
+  ]
+}

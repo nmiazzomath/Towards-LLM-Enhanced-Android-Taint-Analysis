@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "6d7cecf68d985c8e36036e99aac3aaa9a5e00b80c22d4f72e2e797be2b0f373a",
+  "execution_time_seconds": 89.28,
+  "total_time_seconds": 89.28,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>",
+      "reasoning": "MainActivity.onCreate() uses reflection to dynamically invoke TelephonyManager.getDeviceId() via Class.forName('android.telephony.TelephonyManager').getMethod('getDeviceId', ...) to retrieve the device's IMEI. The tainted IMEI value is stored in the instance field 'id'. MainActivity then creates an Intent and passes this sensitive data via i.putExtra('imei', this.id) to Activity2. In Activity2.onCreate(), the tainted IMEI is retrieved from Intent extras via getIntent().getExtras().getString('imei') and stored in 'value'. Finally, Activity2 sends this tainted IMEI externally by calling SmsManager.getDefault().sendTextMessage(this.phoneNo, null, this.value, null, null), transmitting the sensitive device identifier via SMS to the phone number '555-4'.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → com.example.onlytelephony.MainActivity.onCreate → com.example.onlytelephony.Activity2.onCreate → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,java.util.List,java.util.List)>"
+    }
+  ]
+}

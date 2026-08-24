@@ -1,0 +1,24 @@
+{
+  "apk_sha256": "f41fbaf2d4a93042bdd7b030de65625f5b0643ecd34047d2f556ed9733c141dd",
+  "results": [
+    {
+      "source": "<mod.ndk.actmain: string cfuncgetimei(android.content.context)>",
+      "sink": "<android.telephony.smsmanager: void sendtextmessage(java.lang.string, java.lang.string, java.lang.string, android.app.pendingintent, android.app.pendingintent)>",
+      "reason": "<mod.ndk.actmain: string cfuncgetimei(context)> → mod.ndk.actmain$1.onclick(view) → <android.telephony.smsmanager: void sendtextmessage(string, string, string, pendingintent, pendingintent)>",
+      "support_runs": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "avg_similarity": 0.946
+    }
+  ],
+  "metadata": {
+    "aggregation": "majority_similarity",
+    "required_run_support": 3,
+    "similarity_threshold": 0.62,
+    "total_majority_flows": 1
+  }
+}

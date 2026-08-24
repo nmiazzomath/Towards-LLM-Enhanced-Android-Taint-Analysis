@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "32596a90e0e3e02030824ed0505a2895807f43aa3515836af75562bcc5256ec0",
+  "execution_time_seconds": 33.05,
+  "total_time_seconds": 33.05,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: void i(java.lang.String, java.lang.String)>",
+      "reasoning": "The IMEI (sensitive device identifier) is obtained via getDeviceId() from TelephonyManager, added to a LinkedList, then the list is cloned, the value is retrieved from the cloned list, and finally passed to Log.i() which logs the sensitive data to Android logcat where it can be intercepted or observed by other apps/users with logcat access.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → LinkedList.add(String) → LinkedList.clone() → LinkedList.get(int) → <android.util.Log: void i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

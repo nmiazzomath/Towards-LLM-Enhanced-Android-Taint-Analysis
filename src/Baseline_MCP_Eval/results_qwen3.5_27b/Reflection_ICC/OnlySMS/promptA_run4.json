@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "9ce6887318c66bf8e81b23e11140f824a49c99438135de68800576fb2530d1cf",
+  "execution_time_seconds": 126.62,
+  "total_time_seconds": 126.62,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(String,String,String,PendingIntent,PendingIntent)>",
+      "reasoning": "The IMEI (device ID) is collected via TelephonyManager.getDeviceId() in MainActivity.onCreate(), stored in the id field, then passed via Intent putExtra(\"imei\", id) to Activity2. Activity2 retrieves the tainted IMEI from Intent extras into the value field, which is then passed through reflection to the send.se() method with obj array containing {\"555-4\", this.value}. Finally, send.se() calls SmsManager.sendTextMessage() with the tainted IMEI as the message body, exfiltrating sensitive device identification data via SMS.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> → com.example.sms.MainActivity.onCreate → com.example.sms.Activity2.onCreate → com.example.sms.send.se → <android.telephony.SmsManager: void sendTextMessage(String,String,String,PendingIntent,PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "a112dc4acbe2faa50d7dfecf337637b962ba2f504ac721e082a1ec528e7a6a17",
+  "execution_time_seconds": 104.92,
+  "total_time_seconds": 104.92,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The IMEI obtained from TelephonyManager.getDeviceId() is passed to the native method cFuncSendSMS(), which uses JNI to invoke SmsManager.getDefault() and sendTextMessage(), exfiltrating the sensitive device identifier via SMS to the hardcoded number +4923243234423.",
+      "full_path": "<android.telephony.TelephonyManager: String getDeviceId()> -> <mod.ndk.ActMain$1: void onClick(android.view.View)> -> <mod.ndk.ActMain: boolean cFuncSendSMS(java.lang.String)> -> <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

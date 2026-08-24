@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "5f21ff8b97d1418cb3e4a09049d8ede86a069c8397cbc34f44433eefa2748598",
+  "execution_time_seconds": 109.71,
+  "total_time_seconds": 109.71,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The sensitive password obtained from the EditText via getText() is passed to the lookup() method, where its value determines the return boolean. This result controls a conditional branch in checkUsernamePassword() that logs either 'password correct' or 'password not correct' to the system log, implicitly leaking the password's validity.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → de.ecspride.ImplicitFlow4.checkUsernamePassword(android.view.View) → de.ecspride.ImplicitFlow4.lookup(java.lang.String, java.lang.String) → de.ecspride.ImplicitFlow4.checkUsernamePassword(android.view.View) → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.widget.EditText: android.text.Editable getText()>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "The username obtained from the EditText via getText() is passed to the lookup() method, where it determines whether the method returns a value or throws an exception. This control flow dependency causes either a 'password correct/incorrect' log or a 'username not available' log in the caller, implicitly leaking information about the username to the system log.",
+      "full_path": "<android.widget.EditText: android.text.Editable getText()> → de.ecspride.ImplicitFlow4.checkUsernamePassword(android.view.View) → de.ecspride.ImplicitFlow4.lookup(java.lang.String, java.lang.String) → de.ecspride.ImplicitFlow4.checkUsernamePassword(android.view.View) → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

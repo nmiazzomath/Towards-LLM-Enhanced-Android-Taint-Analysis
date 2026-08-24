@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "a112dc4acbe2faa50d7dfecf337637b962ba2f504ac721e082a1ec528e7a6a17",
+  "execution_time_seconds": 81.22,
+  "total_time_seconds": 81.22,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the device IMEI (sensitive hardware identifier) via TelephonyManager.getDeviceId() in ActMain.onClick(). This tainted IMEI string is passed as a parameter to the native method cFuncSendSMS(). In the native library (libndkmod.so), the function Java_mod_ndk_ActMain_cFuncSendSMS receives the IMEI and invokes SmsManager.sendTextMessage() via JNI, transmitting the IMEI to the hardcoded phone number +4923243234423 over the cellular network. The data flows: getDeviceId() returns IMEI → ActMain.onClick() captures IMEI → cFuncSendSMS(IMEI) native call → SmsManager.sendTextMessage() transmits sensitive data externally.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <mod.ndk.ActMain: void onClick(android.view.View)> → <mod.ndk.ActMain: boolean cFuncSendSMS(java.lang.String)> (native) → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

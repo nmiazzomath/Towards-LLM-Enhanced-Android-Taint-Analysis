@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "ec57d1c3eabcae35eb0184bff45da4146aef3c79b630a7c6064a70c5a3ac1bfe",
+  "execution_time_seconds": 107.31,
+  "total_time_seconds": 107.31,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.Location: double getLatitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application obtains the device's latitude in the onLocationChanged callback of an anonymous LocationListener registered in onDestroy. The value is stored in the latitude instance field of MainActivity. When the activity is recreated, the onCreate method reads this field and logs it using Log.d, creating a source-to-sink leakage path across lifecycle events.",
+      "full_path": "<android.location.Location: double getLatitude()> → <de.ecspride.MainActivity$1: void onLocationChanged(android.location.Location)> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.location.Location: double getLongitude()>",
+      "sink": "<android.util.Log: int d(java.lang.String,java.lang.String)>",
+      "reasoning": "The application obtains the device's longitude in the onLocationChanged callback of an anonymous LocationListener registered in onDestroy. The value is stored in the longtitude instance field of MainActivity. When the activity is recreated, the onCreate method reads this field and logs it using Log.d, creating a source-to-sink leakage path across lifecycle events.",
+      "full_path": "<android.location.Location: double getLongitude()> → <de.ecspride.MainActivity$1: void onLocationChanged(android.location.Location)> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int d(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

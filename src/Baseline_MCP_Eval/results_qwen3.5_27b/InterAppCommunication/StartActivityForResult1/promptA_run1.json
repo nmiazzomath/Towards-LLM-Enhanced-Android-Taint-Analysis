@@ -1,0 +1,26 @@
+{
+  "apk_sha256": "641f4103352cdd393477484ab838c7875e02cfcbfd1dda7f675376bd5a3c2a91",
+  "execution_time_seconds": 79.54,
+  "total_time_seconds": 79.54,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<java.io.FileOutputStream: void write(byte[])>",
+      "reasoning": "Sensitive GPS location data retrieved by getLastKnownLocation flows through getMyLocation which extracts latitude/longitude coordinates, onClick passes it via Intent extra named 'secret', onActivityResult retrieves the tainted data and writes it to sinkFile.txt via FileOutputStream.write() without sanitization.",
+      "full_path": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> → <org.cert.WriteFile.Button1Listener: java.lang.String getMyLocation()> → <org.cert.WriteFile.Button1Listener: void onClick(android.view.View)> → <org.cert.WriteFile.MainActivity: void onActivityResult(int,int,android.content.Intent)> → <java.io.FileOutputStream: void write(byte[])>"
+    },
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "Location data from getLastKnownLocation is formatted into a string in getMyLocation, then directly logged via Log.i in onClick with the message 'Sending implicit Intent with MIME data type text/plain: Current Location' exposing the coordinates to logcat.",
+      "full_path": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> → <org.cert.WriteFile.Button1Listener: java.lang.String getMyLocation()> → <org.cert.WriteFile.Button1Listener: void onClick(android.view.View)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    },
+    {
+      "source": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)>",
+      "sink": "<android.util.Log: int i(java.lang.String,java.lang.String)>",
+      "reasoning": "Location data flows through the complete chain: retrieved by getLastKnownLocation, formatted in getMyLocation, passed via Intent in onClick, retrieved in onActivityResult from the 'secret' extra, and logged via Log.i with tag 'sinkFile.txt' exposing the raw location data.",
+      "full_path": "<android.location.LocationManager: android.location.Location getLastKnownLocation(java.lang.String)> → <org.cert.WriteFile.Button1Listener: java.lang.String getMyLocation()> → <org.cert.WriteFile.Button1Listener: void onClick(android.view.View)> → <org.cert.WriteFile.MainActivity: void onActivityResult(int,int,android.content.Intent)> → <android.util.Log: int i(java.lang.String,java.lang.String)>"
+    }
+  ]
+}

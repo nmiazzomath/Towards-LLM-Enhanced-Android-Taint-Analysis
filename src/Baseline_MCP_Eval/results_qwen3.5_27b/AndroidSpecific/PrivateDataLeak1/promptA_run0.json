@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "3c595ae6d6ec1e78187db308324e6894dbdbb84221aa9c2c0ceebb094b0e32aa",
+  "execution_time_seconds": 104.20,
+  "total_time_seconds": 104.20,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<de.ecspride.data.Password: java.lang.String getPassword()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The user's password is retrieved via Password.getPassword(), passed to PrivateDateLeakage.getPassword(), then obfuscated and concatenated into a message string. This message containing the sensitive password data is transmitted via SMS to external recipient +49 1234",
+      "full_path": "Password.getPassword() → PrivateDateLeakage.getPassword() → PrivateDateLeakage.sendMessage() → SmsManager.sendTextMessage()"
+    },
+    {
+      "source": "<de.ecspride.data.User: java.lang.String getUsername()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The user's username is retrieved via User.getUsername() and concatenated with the obfuscated password into a message string. This message containing the sensitive username data is transmitted via SMS to external recipient +49 1234",
+      "full_path": "User.getUsername() → PrivateDateLeakage.sendMessage() → SmsManager.sendTextMessage()"
+    }
+  ]
+}

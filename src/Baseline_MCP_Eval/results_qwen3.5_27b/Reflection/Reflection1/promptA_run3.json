@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "40a67d4aaf9610a055bfee659b434464f06510a456e01ee3b25cacce3de521db",
+  "execution_time_seconds": 41.36,
+  "total_time_seconds": 41.36,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>",
+      "reasoning": "The device IMEI is retrieved from TelephonyManager.getDeviceId() (source) and stored in BaseClass.imei field. This tainted data is then passed directly as the message content to SmsManager.sendTextMessage() which exfiltrates it via SMS to phone number +49 1234.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.BaseClass.imei field assignment → <android.telephony.SmsManager: void sendTextMessage(java.lang.String, java.lang.String, java.lang.String, android.app.PendingIntent, android.app.PendingIntent)>"
+    }
+  ]
+}

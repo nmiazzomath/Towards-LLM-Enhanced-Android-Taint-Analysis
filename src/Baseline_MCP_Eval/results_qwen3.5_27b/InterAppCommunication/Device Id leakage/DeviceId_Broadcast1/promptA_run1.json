@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "315a4fefb581b21c66427a350b2384846ef3f4612fa50b83723ee62b222cc880",
+  "execution_time_seconds": 91.60,
+  "total_time_seconds": 91.60,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.content.Context: void startActivity(android.content.Intent)>",
+      "reasoning": "The device ID obtained from TelephonyManager.getDeviceId() is sensitive PII data that is concatenated with a string prefix, then passed to Intent.putExtra() with key 'android.intent.extra.TEXT', and finally transmitted externally via context.startActivity() to the 'com.example.collector' component, exposing the device identifier.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → broadcast_deviceid.onReceive() → <android.content.Intent: void putExtra(String,String)> → <android.content.Context: void startActivity(android.content.Intent)>"
+    }
+  ]
+}

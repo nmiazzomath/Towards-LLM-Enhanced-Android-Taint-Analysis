@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "05f2664153087bddddaca42ac4ed55e69bcb104b082b28c3416c3c351d60acb0",
+  "execution_time_seconds": 105.11,
+  "total_time_seconds": 105.11,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "In OutFlowActivity.onCreate(), the IMEI obtained from TelephonyManager.getDeviceId() is stored in variable imei, then passed to Intent.putExtra(\"DroidBench\", imei). The Intent is sent via startActivity() with action edu.mit.icc_action_string_operations.ACTION. InFlowActivity receives this Intent via its intent-filter, extracts the tainted IMEI through getIntent().getStringExtra(\"DroidBench\"), and immediately leaks it by passing to Log.i(\"DroidBench\", imei).",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_pass_action_string_through_api.OutFlowActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: void startActivity(android.content.Intent)> → <edu.mit.icc_pass_action_string_through_api.InFlowActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: int i(java.lang.String, java.lang.String)>",
+      "reasoning": "IsolateActivity contains a similar sink pattern to InFlowActivity. It receives the IMEI from Intent.getStringExtra(\"DroidBench\") and logs it via Log.i(\"DroidBench\", imei). This activity is triggered via action edu.mit.icc_action_string_operations.EDIT, representing a potential source-to-sink path if the source data were transmitted with this action.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.mit.icc_pass_action_string_through_api.OutFlowActivity: void onCreate(android.os.Bundle)> → <android.content.Intent: void startActivity(android.content.Intent)> → <edu.mit.icc_pass_action_string_through_api.IsolateActivity: void onCreate(android.os.Bundle)> → <android.util.Log: int i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "0d3ad09de63165621c4e22b806e76e0e9139b8135c35ea0738b7acf216da3d85",
+  "execution_time_seconds": 89.12,
+  "total_time_seconds": 89.12,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The application retrieves the sensitive device ID via TelephonyManager.getDeviceId() in the onUserLeaveHint callback. This value is stored in a class field, moved to another field in a subsequent lifecycle event, and then persisted into the activity's state bundle via onSaveInstanceState. Upon restoration, the value is retrieved from the bundle in onRestoreInstanceState and finally transmitted out of the device via SMS in the onResume method.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <edu.uta.ActivityEventSequence3: void onUserLeaveHint()> → <edu.uta.ActivityEventSequence3: void onSaveInstanceState(android.os.Bundle)> → <edu.uta.ActivityEventSequence3: void onRestoreInstanceState(android.os.Bundle)> → <edu.uta.ActivityEventSequence3: void onResume()> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

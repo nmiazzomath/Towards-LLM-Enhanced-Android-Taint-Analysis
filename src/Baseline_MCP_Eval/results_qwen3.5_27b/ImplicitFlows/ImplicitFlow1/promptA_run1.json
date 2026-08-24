@@ -1,0 +1,20 @@
+{
+  "apk_sha256": "f8065adb50dddc4bb59382dc9450700e3b4d36a65c7bc1b4dc725065383d9f30",
+  "execution_time_seconds": 100.07,
+  "total_time_seconds": 100.07,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: java.lang.String i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI from getDeviceId() is transformed via obfuscateIMEI (mapping digits 0-9 to letters a-j) and passed to writeToLog, which logs it via Log.i(), exposing sensitive device identifier to logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ImplicitFlow1.obfuscateIMEI(java.lang.String):java.lang.String → de.ecspride.ImplicitFlow1.writeToLog(java.lang.String):void → <android.util.Log: java.lang.String i(java.lang.String, java.lang.String)>"
+    },
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.util.Log: java.lang.String i(java.lang.String, java.lang.String)>",
+      "reasoning": "The device IMEI from getDeviceId() is passed through copyIMEI (character encoding transformation) and to writeToLog, which logs it via Log.i(), exposing the device identifier to logcat.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → de.ecspride.ImplicitFlow1.copyIMEI(java.lang.String):java.lang.String → de.ecspride.ImplicitFlow1.writeToLog(java.lang.String):void → <android.util.Log: java.lang.String i(java.lang.String, java.lang.String)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "b248ad2cde9f8c91454ed27b045ded87d888ba0bb1aef356fb63b4d36111bf0d",
+  "execution_time_seconds": 53.26,
+  "total_time_seconds": 53.26,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>",
+      "reasoning": "The device ID is obtained via getDeviceId() and assigned to the 'message' variable because a constant condition (33 == 76) evaluates to false. This tainted 'message' is then passed to the sendSMS method, which transmits it as the text content of an SMS message using sendTextMessage.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.MainActivity: void onCreate(android.os.Bundle)> → <de.ecspride.MainActivity: void sendSMS(java.util.Set,java.lang.String)> → <android.telephony.SmsManager: void sendTextMessage(java.lang.String,java.lang.String,java.lang.String,android.app.PendingIntent,android.app.PendingIntent)>"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "0fda3910a95c08297ea31c3fd370451fe997e430fe67171fdfb9de62d9b789c8",
+  "execution_time_seconds": 62.41,
+  "total_time_seconds": 62.41,
+  "attempt_count": 1,
+  "results": [
+    {
+      "source": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()>",
+      "sink": "<java.net.HttpURLConnection: void connect()>",
+      "reasoning": "The application retrieves the device's IMEI using TelephonyManager.getDeviceId() in the onCreate method and appends it to a static string field. This field is later accessed in the connect() method, which is invoked during the onStart lifecycle stage, and the sensitive information is transmitted over the network when HttpURLConnection.connect() is called.",
+      "full_path": "<android.telephony.TelephonyManager: java.lang.String getDeviceId()> → <de.ecspride.ActivityLifecycle1: void onCreate(android.os.Bundle)> → <de.ecspride.ActivityLifecycle1: void onStart()> → <de.ecspride.ActivityLifecycle1: void connect()> → <java.net.HttpURLConnection: void connect()>"
+    }
+  ]
+}
